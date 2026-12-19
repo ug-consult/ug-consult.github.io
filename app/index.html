@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261219164309">
+<meta name="build" content="20261219164830">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -979,10 +979,10 @@ html.light ::-webkit-scrollbar-thumb{background:rgba(120,90,40,.35);background-c
 </form></dialog>
 <dialog id="npdlg" class="small"><div class="hdw">
   <h2>Уведомления</h2>
-  <p class="sm" style="margin-top:0">Кабинет сообщает о движениях в реферальной программе:</p>
-  <ul class="npul"><li>студент пригласил друга;</li><li>друг подтвердил или отклонил приглашение;</li><li>приглашение сгорело — друг не ответил за 14 дней;</li><li>друг внёс первую оплату и засчитан;</li><li>у студента выросла скидка.</li></ul>
+  <p class="sm" style="margin-top:0">Что сообщает кабинет:</p>
+  <ul class="npul"><li><b>реферальная программа</b> — приглашения, ответы друзей, первые оплаты, рост скидки;</li><li><b>утренняя сводка</b> в 9:00 — сдачи, оплаты и правки на сегодня;</li><li><b>резервная копия</b> давно не сохранялась;</li><li><b>доступ</b> к кабинету скоро заканчивается;</li><li><b>студент зашёл</b> в свой кабинет;</li><li><b>кабинет обновился</b> — что нового.</li></ul>
   <p class="sm"><b>Где их видно.</b> Всегда — в колокольчике в кабинете. А если разрешите — ещё и всплывающим уведомлением на этом телефоне или компьютере, когда кабинет свёрнут или открыта другая вкладка.</p>
-  <p class="sm"><b>Где настроить.</b> Меню → Настройки → Уведомления: что присылать и на каком устройстве.</p>
+  <p class="sm"><b>Где настроить.</b> Меню → Настройки → Уведомления: у каждого вида свой тумблер, там же — уведомления на этом устройстве.</p>
   <p class="npq">Включить уведомления на этом устройстве?</p>
   <div class="acts"><button type="button" id="np-no">Не сейчас</button><button type="button" class="pri" id="np-yes">Да, включить</button></div></div></dialog>
 <dialog id="nidlg" class="small"><div class="hdw">
@@ -1211,7 +1211,8 @@ const stL=r=>{const off=STUD.kindOff(CFG.stud,r.kind);return STUD.sortKind(CFG.s
 // реферальная программа (update6.sql): приглашения студентов друг друга и скидка
 let REFS=null,hasMg=false;
 function refSw(){ntfRender();const w=$('x-refb');if(!w)return;w.hidden=REFS===null;$('x-refset').hidden=REFS===null||!CFG.ref;$('x-ref').checked=!!CFG.ref;$('x-refs').textContent=CFG.ref?'Студенты видят скидки':'Студенты не видят'}
-async function loadRefs(){try{const pm=await sb.from('students').select('id,ref_mg').limit(1);hasMg=!pm.error;const q=await sb.from('refs').select('id,from_code,to_code,status,created_at,decided_at');REFS=q.error?null:q.data||[]}catch{REFS=null}refSw();if($('vdlg').open)renderView()}
+async function loadRefs(){try{const pm=await sb.from('students').select('id,ref_mg').limit(1);hasMg=!pm.error;const q=await sb.from('refs').select('id,from_code,to_code,status,created_at,decided_at');REFS=q.error?null:q.data||[]}catch{REFS=null}
+  if(hasSeen)try{const v=await sb.from('students').select('id,seen_at').not('seen_at','is',null);if(!v.error){SEEN={};for(const x of v.data||[])SEEN[String(x.id)]=Date.parse(x.seen_at)||0}}catch{}refSw();if($('vdlg').open)renderView()}
 $('vbody').addEventListener('click',async e=>{const b=e.target.closest('[data-refdel]');if(!b)return;
   if(!confirm('Отменить это приглашение? Оно перестанет засчитываться, а этот студент не сможет пригласить этого друга повторно.'))return;
   try{const{error}=await sb.from('refs').update({status:'del',decided_at:new Date().toISOString()}).eq('id',+b.dataset.refdel||b.dataset.refdel);if(error)throw error;await loadRefs();toast('Приглашение отменено')}catch(x){oops(x)}});
@@ -1251,7 +1252,7 @@ async function load1(){
     $('sub').innerHTML=esc(errText(s.error))+' <button class="sm" id="sub-re">Повторить</button>';$('sub').hidden=false;$('sub-re').onclick=()=>load();return}
   $('sub').hidden=true;
   await loadSettings();
-  rows=s.data.map(clean);
+  rows=s.data.map(clean);if(s.data.length)hasSeen='seen_at' in s.data[0];SEEN={};for(const x of s.data)if(x.seen_at)SEEN[String(x.id)]=Date.parse(x.seen_at)||0;
   const pr=await sb.from('students').select('id,kind,steps').limit(1);hasV3=!pr.error;
   const ps=await sb.from('students').select('id,sup').limit(1);hasSup=!ps.error;
   const pu=await sb.from('students').select('id,upd').limit(1);hasUpd=!pu.error;const pc=await sb.from('students').select('id,scode,scode_pay,st_since,sneed').limit(1);hasSc=!pc.error;const pmg=await sb.from('students').select('id,smsg').limit(1);hasMsg=!pmg.error;$('f-sup').disabled=!hasSup;$('f-suph').hidden=hasSup;
@@ -1399,12 +1400,34 @@ function renderUrgent(scope){
   $('ubox').innerHTML=g.filter(x=>x[2].length).map(([c,t,l])=>`<div class="ug"><h3 class="ugh ${c}">${t}<span>${l.length}</span></h3><div class="tbl ul">${srt(l).map(e=>`<div class="ui" data-id="${esc(e.r.id)}" tabindex="0"><span class="udate">${e.d?`<b>${pd(e.d).getDate()}</b><small>${esc(mo(e.d))}</small>`:'<b>—</b>'}</span><div><div class="nm">${esc(e.r.name)}${ktag(e.r)}</div>${links(e.r.contact)?`<div class="qa uqa">${links(e.r.contact)}</div>`:''}<div class="what${e.fixall||e.pdf?' fx':''}">${esc(e.text)}</div></div><div class="udesc">${e.fixall?(e.sub?`<div class="sm">${esc(e.sub)}</div>`:''):udesc(e)}</div><div class="ur">${e.d?dlab(e.d):''}${e.pdf?`<button data-pdfok="${esc(e.r.id)}" title="ПДФ собран — статус станет «Готовится к защите», студент останется в работе">✓ ПДФ собран</button>`:e.fixall?`<button data-fall="${esc(e.r.id)}">✓ Закрыть все правки</button>`:e.step?(e.pay&&days(e.d)<=0?`<button data-pmove="${esc(e.r.id)}" title="Перенести срок оплаты на неделю">+7 дней</button>`:'')+`<button data-sdone="${esc(e.r.id)}" data-sid="${esc(e.id)}">✓ Готово</button>`:e.work?`<span class="ubt"><button data-sent="${esc(e.r.id)}" title="${BIG(e.r.kind)?'Работа отправлена студенту — статус «Ждём ответ», строка уйдёт из срочных':'Работа сдана — студент уйдёт в архив (если нет долга и открытых правок)'}">✓ Отправлено</button><button data-wdone="${esc(e.r.id)}" title="Работа полностью сдана — студент уйдёт в архив">✓ Сдано</button></span>`:''}</div></div>`).join('')}</div></div>`).join('');
 }
 // ── Уведомления: движения по реферальной программе. Собираются из приглашений (refs) и первых оплат друзей ──
-const ntfOn=()=>CFG.ntfRef!==false;
+const nOn=k=>CFG[k]!==false,ntfOn=()=>nOn('ntfRef');
+// виды уведомлений: ключ настройки, категория, заголовок всплывающего уведомления
+const NTK=[['ntfRef','ref','Реферальная программа'],['ntfDay','day','Утренняя сводка'],['ntfBackup','bk','Резервная копия'],['ntfAccess','acc','Доступ к кабинету'],['ntfVisit','vis','Кабинеты студентов'],['ntfUpd','upd','Кабинет обновился']];
+const ntfAny=()=>NTK.some(k=>nOn(k[0]));
+// «Кабинет обновился»: дата выхода и что нового. Новая запись — при каждой публикации заметных изменений
+const RELS=[{t:'2026-12-19T16:50:00Z',tx:'колокольчик уведомлений, переход на сайт по аватарке, обучение и реферальная программа — в меню'}];
+let SEEN={},hasSeen=false,ACCU=null;
+function ntfMore(E,N){const now=Date.now(),D2=t=>new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+  // утренняя сводка: каждый день в 9:00 — что на сегодня
+  if(nOn('ntfDay')&&loaded&&rows.length){const t9=new Date();t9.setHours(9,0,0,0);if(now>=+t9){let s=0,p=0,f=0,l=0;for(const r of rows)for(const e of events(r)){const n=days(e.d);if(n===0){if(e.pay)p++;else if(e.fix)f++;else s++}else if(n!==null&&n<0)l++}
+    const a=[s&&`${s} ${dPl(s,'сдача','сдачи','сдач')}`,p&&`${p} ${dPl(p,'оплата','оплаты','оплат')}`,f&&`${f} ${dPl(f,'правка','правки','правок')}`].filter(Boolean);
+    E.push({c:'day',t:+t9,i:'☀',go:'urgent',tx:a.length?`Сегодня: <b>${a.join(', ')}</b>`:'Сегодня сроков нет',sm:(l?`просрочено: ${l} · `:'')+'нажмите — откроются «Срочные»'})}}
+  // резервная копия давно не сохранялась (срок — «Напоминать о резервной копии» во вкладке «Прочее»)
+  if(nOn('ntfBackup')&&loaded&&rows.length&&+CFG.backupDays>0){let lb=0,st=0;try{lb=+localStorage.getItem('lastBackup')||0;st=+localStorage.getItem('bkFirst')||0;if(!st){st=now;localStorage.setItem('bkFirst',String(st))}}catch{}
+    const due=(lb||st)+CFG.backupDays*864e5;if(now>=due)E.push({c:'bk',t:due,i:'⤓',go:'backup',tx:lb?`Резервная копия давно не сохранялась — последняя <b>${D2(lb)}</b>`:'Резервная копия на этом устройстве ещё не сохранялась',sm:'нажмите — откроется «Данные» → «Сохранить копию»'})}
+  // доступ: коллеге — свой, владельцу — доступ коллег
+  if(nOn('ntfAccess')){const one=(u,who,go)=>{if(!u)return;const n=dLeft(u),end=+new Date(u+'T00:00:00');if(n<0){if(n>=-30)E.push({c:'acc',t:end+864e5,i:'⚠',go,tx:`${who.a} закончился <b>${dRu(u)}</b>`,sm:who.s})}else if(n<=3)E.push({c:'acc',t:Math.min(now,end-3*864e5+9*36e5),i:'⚠',go,tx:`${who.b} <b>${dRu(u)}</b> · ${n?`осталось ${n} ${dPl(n,'день','дня','дней')}`:'последний день'}`,sm:who.s})};
+    if(!ISOWN)one(ACCU,{a:'Ваш доступ',b:'Ваш доступ заканчивается',s:'чтобы продлить, напишите владельцу кабинета'});
+    else for(const c of TM)one(c.until,{a:`Доступ коллеги <b>${esc(c.email||'')}</b>`,b:`Доступ коллеги <b>${esc(c.email||'')}</b> заканчивается`,s:'нажмите — откроется «Коллеги»'},'team')}
+  // студент зашёл в свой кабинет (время входа отмечает сама база, update8.sql)
+  if(nOn('ntfVisit')){const u=new Set();for(const r of rows){const t=SEEN[r.id];if(!t||!r.scode||u.has(r.scode))continue;u.add(r.scode);E.push({c:'vis',t,i:'◉',id:r.id,tx:`<b>${esc(String(r.name).split(/\s+/).slice(0,2).join(' '))}</b> заходит в свой кабинет`})}}
+  // кабинет обновился
+  if(nOn('ntfUpd'))for(const x of RELS){const t=Date.parse(x.t)||0;if(t)E.push({c:'upd',t,i:'★',go:'upd',tx:`Кабинет обновился: ${esc(x.tx)}`,sm:'нажмите — покажу, что нового'})}}
 const NSK=()=>'ntfSeen:'+((typeof user!=='undefined'&&user&&user.id)||'');
 function ntfClr(){let l=0;try{l=+localStorage.getItem('ntfClr:'+((typeof user!=='undefined'&&user&&user.id)||''))||0}catch{}return Math.max(+CFG.ntfClr||0,l)}
 function ntfSeen(){let l=0;try{l=+localStorage.getItem(NSK())||0}catch{}const v=Math.max(+CFG.ntfSeen||0,l);return v||Date.now()-7*864e5}
-function ntfList(){if(!ntfOn()||!Array.isArray(REFS))return[];const E=[],T=x=>Date.parse(x||'')||0,R=c=>rows.find(y=>y.scode===c),N=c=>{const r=R(c);return r?esc(String(r.name).split(/\s+/).slice(0,2).join(' ')):'студент с кодом '+esc(c)};const paid={};
-  for(const x of REFS){const A=N(x.from_code),B=N(x.to_code),a=R(x.from_code),b=R(x.to_code);
+function ntfList(){const E=[],T=x=>Date.parse(x||'')||0,R=c=>rows.find(y=>y.scode===c),N=c=>{const r=R(c);return r?esc(String(r.name).split(/\s+/).slice(0,2).join(' ')):'студент с кодом '+esc(c)};const paid={};
+  if(ntfOn()&&Array.isArray(REFS))for(const x of REFS){const A=N(x.from_code),B=N(x.to_code),a=R(x.from_code),b=R(x.to_code);
     const W=x.status==='wait'&&!refExp(x),pd=b&&b.payments.some(p=>+p.sum>0);
     if(x.status!=='del')E.push({t:T(x.created_at),i:'✉',id:a&&a.id,tx:`Новое приглашение: <b>${A}</b> → <b>${B}</b>`,sm:W?'ждём, когда друг подтвердит у себя в кабинете':''});
     if(x.status==='ok'&&x.decided_at)E.push({t:T(x.decided_at),i:'✓',id:b&&b.id,tx:`<b>${B}</b> подтверждает приглашение. Пригласил(а): <b>${A}</b>`,sm:pd?'':'засчитается после первой оплаты друга'});
@@ -1412,12 +1435,13 @@ function ntfList(){if(!ntfOn()||!Array.isArray(REFS))return[];const E=[],T=x=>Da
     if(x.status==='exp'||refExp(x))E.push({t:x.decided_at?T(x.decided_at):T(x.created_at)+14*864e5,i:'⌛',id:a&&a.id,tx:`Приглашение сгорело: <b>${A}</b> → <b>${B}</b>`,sm:'друг не ответил за 14 дней'});
     if(x.status==='ok'&&b){const d=b.payments.filter(p=>+p.sum>0&&p.d).map(p=>p.d).sort()[0];if(d){const t=Math.max(T(d+'T12:00:00'),T(x.decided_at));E.push({t:t+1,i:'₽',id:a&&a.id,tx:`Первая оплата: <b>${B}</b>. Друг засчитан — <b>${A}</b>`});(paid[x.from_code]=paid[x.from_code]||[]).push(t)}}}
   for(const [c,L] of Object.entries(paid)){L.sort((p,q)=>p-q);const a=R(c);L.forEach((t,k)=>{if((k+1)%3===0)E.push({t:t+1,i:'%',id:a&&a.id,tx:`Скидка выросла: <b>${N(c)}</b> — +5% за ${k+1} друзей`,sm:'итог с учётом максимума — в карточке студента'})})}
+  try{ntfMore(E,N)}catch(e){}
   const cl=ntfClr();return E.filter(e=>e.t&&e.t>cl&&e.t<=Date.now()+6e4).sort((p,q)=>q.t-p.t).slice(0,40)}
 const nAgo=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<1)return 'только что';if(m<60)return m+' мин назад';const h=Math.round(m/60);if(h<24)return h+' ч назад';const d=new Date(t);return d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+', '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})};
 function ntfRender(){const b=$('nbd');if(!b)return;const L=ntfList();try{npTick(L)}catch(e){}const sn=ntfSeen(),n=L.filter(e=>e.t>sn).length;b.hidden=!n;b.textContent=n>9?'9+':n;$('ntf').title=n?'Уведомления: новых — '+n:'Уведомления';
   if($('npan').hidden)return;$('nclr').hidden=!L.some(e=>e.t<=NSHOW);
-  $('npl').innerHTML=!ntfOn()?`<div class="npe">Уведомления о реферальной программе выключены.<br>Включить: Меню → Настройки → Уведомления.</div>`:!Array.isArray(REFS)?`<div class="npe">Реферальная программа ещё не подключена в базе.</div>`:!L.length?`<div class="npe">Пусто</div>`:
-    L.map(e=>`<button type="button" class="ni${e.t>NSHOW?' un':''}"${e.id?` data-nid="${esc(e.id)}"`:''}><span class="nic" aria-hidden="true">${e.i}</span><span>${e.tx}${e.sm?`<small>${esc(e.sm)} · ${esc(nAgo(e.t))}</small>`:`<small>${esc(nAgo(e.t))}</small>`}</span></button>`).join('')}
+  $('npl').innerHTML=!ntfAny()?`<div class="npe">Все уведомления выключены.<br>Включить: Меню → Настройки → Уведомления.</div>`:!L.length?`<div class="npe">Пусто</div>`:
+    L.map(e=>`<button type="button" class="ni${e.t>NSHOW?' un':''}"${e.id?` data-nid="${esc(e.id)}"`:''}${e.go?` data-ngo="${e.go}"`:''}><span class="nic" aria-hidden="true">${e.i}</span><span>${e.tx}${e.sm?`<small>${esc(e.sm)} · ${esc(nAgo(e.t))}</small>`:`<small>${esc(nAgo(e.t))}</small>`}</span></button>`).join('')}
 var NSHOW=0;
 async function nSeenNow(){const t=Date.now();try{localStorage.setItem(NSK(),String(t))}catch{}if(!RO&&hasSet)try{await saveSettings({...CFG,ntfSeen:t})}catch{}ntfRender()}
 const nOpen=o=>{const P=$('npan');P.hidden=!o;$('ntf').setAttribute('aria-expanded',o);if(o){mOpen(false);oOpen(false);NSHOW=ntfSeen();ntfRender();
@@ -1454,16 +1478,17 @@ $('ni-re').onclick=async()=>{const st=npState();if(st==='off'&&'Notification' in
 $('np-no').onclick=e=>{e.stopPropagation();$('npdlg').close();nOpen(true)};
 $('np-yes').onclick=async e=>{e.stopPropagation();$('npdlg').close();await npEnable();if(!$('nidlg').open)nOpen(true)};
 // новые события, пока кабинет открыт в фоне (свёрнут или другая вкладка) — всплывающим уведомлением
-async function npTick(L){if(npState()!=='on'||!ntfOn())return;const last=+lsG('npLast')||Date.now();const N=L.filter(e=>e.t>last);if(!N.length)return;lsS('npLast',String(Math.max(...N.map(e=>e.t))));if(!document.hidden)return;
+async function npTick(L){if(npState()!=='on'||!ntfAny())return;const last=+lsG('npLast')||Date.now();const N=L.filter(e=>e.t>last);if(!N.length)return;lsS('npLast',String(Math.max(...N.map(e=>e.t))));if(!document.hidden)return;
   const txt=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
-  if(N.length>3)npShow('Учёт студентов',`Новых событий в реферальной программе: ${N.length}`,'np-many');else for(const e of N.reverse())await npShow('Реферальная программа',txt(e.tx),'np-'+e.t)}
+  if(N.length>3)npShow('Учёт студентов',`Новых уведомлений: ${N.length}`,'np-many');else for(const e of N.reverse())await npShow((NTK.find(k=>k[1]===(e.c||'ref'))||NTK[0])[2],txt(e.tx),'np-'+e.t)}
 // «Очистить прочитанные»: убираем всё, что было прочитано до этого открытия; новые остаются
 $('nclr').addEventListener('click',async e=>{e.stopPropagation();const t=NSHOW;try{localStorage.setItem('ntfClr:'+((user&&user.id)||''),String(t))}catch{}if(!RO&&hasSet)try{await saveSettings({...CFG,ntfClr:t})}catch{}ntfRender()});
-$('npan').addEventListener('click',e=>{e.stopPropagation();const x=e.target.closest('[data-nid]');if(x){nOpen(false);openView(x.dataset.nid)}});
+$('npan').addEventListener('click',e=>{e.stopPropagation();const x=e.target.closest('[data-nid],[data-ngo]');if(!x)return;nOpen(false);if(x.dataset.nid){openView(x.dataset.nid);return}const g=x.dataset.ngo;
+  if(g==='urgent'){const k=document.querySelector('.kpi[data-page=urgent]');if(k)k.click();else{page='urgent';render()}}else if(g==='backup'){mOpen(true);dOpen(true)}else if(g==='team')$('x-team').click();else if(g==='upd')tStart('upd')});
 document.addEventListener('click',e=>{if(!$('npan').hidden&&!e.target.closest('#ntfw'))nOpen(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('npan').hidden){nOpen(false);$('ntf').focus()}});
 // новые события от студентов приходят без перезагрузки: раз в 2 минуты, пока вкладка открыта
-setInterval(()=>{if((!document.hidden||npState()==='on')&&typeof user!=='undefined'&&user&&Array.isArray(REFS))loadRefs()},120000);
+setInterval(()=>{if((!document.hidden||npState()==='on')&&typeof user!=='undefined'&&user&&loaded)loadRefs()},120000);
 // аватарка в шапке → сайт (с вопросом, если нажали случайно)
 {const g=$('gosite'),d=$('gsdlg');const ask=()=>d.showModal();g.addEventListener('click',ask);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ask()}});
   $('gs-stay').onclick=()=>d.close();$('gs-go').onclick=()=>{d.close();window.open('../','_blank','noopener')};d.addEventListener('click',e=>{if(e.target===d)d.close()})}
@@ -1736,7 +1761,7 @@ $('vbody').addEventListener('click',async e=>{const b=e.target.closest('[data-sc
   if(k==='nreset'){try{await put({...r,sneed:{}});renderView();toast('Как в настройках')}catch(x){oops(x)}return}
   if(k==='make'){const n=await scMake(r);if(n)toast(n>1?`Код создан — один на все работы студента (${n}). Скопируйте ссылку и отправьте студенту`:'Код создан. Нажмите «Скопировать ссылку» и отправьте студенту')}
   if(k==='link')scCopy(`Ваш кабинет: здесь видно, на каком этапе работа. ${scLink(r.scode)}`,'Ссылка скопирована — отправьте её студенту');
-  if(k==='see'){const w=window.open(scLink(r.scode),'_blank','noopener');if(!w)location.href=scLink(r.scode)}
+  if(k==='see'){const u=scLink(r.scode)+'&pv=1',w=window.open(u,'_blank','noopener');if(!w)location.href=u}
   if(k==='code')scCopy(STUD.fmtCode(r.scode),'Код скопирован');
   if(k==='new'){if(!confirm('Сделать новый код? Старая ссылка и старый код перестанут работать — студенту нужно будет отправить новую ссылку.'))return;const old=r.scode;try{const c=STUD.newCode();for(const x of rows.filter(x=>x.scode===old||x.id===r.id))await put({...x,scode:c});toast('Новый код создан, старый больше не работает')}catch(x){oops(x)}}
 });
@@ -1902,7 +1927,14 @@ function renderCf(){
       <div class="sneedh"><b>Что нужно от студента</b>Включите тумблер у пункта — и каждый раз, когда студент на этом этапе, он автоматически увидит этот пункт в «Что нужно от вас». Ничего не включено — студент видит «На данном этапе ничего не требуется.» или вашу фразу (она в самом низу).</div>${x.need.map((n,i)=>`<div class="stp"><span>•</span><input data-sst="${esc(st.id)}|need|${i}" value="${esc(n.t)}" maxlength="80" placeholder="Например: Прислать замечания руководителя" aria-label="Пункт ${i+1}"><label class="sauto" title="Показывать студенту на этом этапе"><input type="checkbox" class="sw" data-sauto="${esc(st.id)}|${i}"${n.auto?' checked':''} aria-label="Показывать студенту на этом этапе"></label><button type="button" class="ghost" data-ssdel="${esc(st.id)}|need|${i}" aria-label="Убрать пункт">×</button></div>`).join('')}<button type="button" class="sm" data-ssadd="${esc(st.id)}|need">+ Пункт</button></details>`}).join('')+
       `<div class="sst snone"><div class="hd">Если ничего не включено</div><label>Студент видит в «Что нужно от вас»</label><input data-sx="none" value="${esc(SD.stud.none)}" maxlength="120" placeholder="${esc(STUD.NONE)}"></div>`}
   if(cfTab==='ntf')h=`<div class="sst"><div class="hd">Уведомления в кабинете</div>
-    <label class="swr"><span class="swt"><b>Уведомлять о движениях в реферальной программе</b><small>Колокольчик вверху: кто кого пригласил, кто подтвердил или отклонил, сгоревшие приглашения, первые оплаты друзей и рост скидок</small></span><input type="checkbox" class="sw" data-b="ntfRef"${SD.ntfRef!==false?' checked':''}></label></div>
+    <p class="cfhelp" style="margin:0 0 4px">Что приходит в колокольчик вверху. Включённое здесь приходит и всплывающим уведомлением, если оно разрешено на устройстве (ниже).</p>${[
+      ['ntfRef','Движения в реферальной программе','Кто кого пригласил, кто подтвердил или отклонил, сгоревшие приглашения, первые оплаты друзей и рост скидок'],
+      ['ntfDay','Утренняя сводка','Каждый день в 9:00: сколько сегодня сдач, оплат и правок и сколько просрочено'],
+      ['ntfBackup','Резервная копия давно не сохранялась','Когда пройдёт срок из «Прочее» → «Напоминать о резервной копии»'],
+      ['ntfAccess',ISOWN?'Доступ коллег заканчивается':'Мой доступ заканчивается',ISOWN?'За 3 дня до конца доступа коллеги и когда он закончился':'За 3 дня до конца вашего доступа к кабинету'],
+      ['ntfVisit','Студент зашёл в свой кабинет',hasSeen||!rows.length?'Не чаще раза в 10 минут на студента. Ваш просмотр через «Как видит студент» не считается':'Нужно один раз обновить базу: выполните update8.sql в Supabase (SQL Editor → Run)'],
+      ['ntfUpd','Кабинет обновился','Что нового появилось в кабинете — с кнопкой «Посмотреть»']
+    ].map(([k,t,d])=>`<label class="swr"><span class="swt"><b>${t}</b><small>${d}</small></span><input type="checkbox" class="sw" data-b="${k}"${SD[k]!==false?' checked':''}></label>`).join('')}</div>
     <div class="sst"><div class="hd">На этом устройстве</div><p class="cfhelp" style="margin:0">Всплывающие уведомления на этом телефоне или компьютере. У каждого устройства — своя настройка.</p>${(st=>`<div class="npdev"><span class="swt"><b>${({on:'Включены',off:'Выключены',denied:'Запрещены в настройках браузера',ios:'Нужен значок на экране «Домой»',none:'Этот браузер не умеет'})[st]}</b><small>${({on:'Новые события приходят всплывающим уведомлением',off:'Нажмите «Включить» и разрешите уведомления',denied:'Кабинет не может спросить ещё раз — разрешить можно вручную',ios:'На iPhone уведомления работают только у кабинета, добавленного на экран «Домой»',none:'Откройте кабинет в Chrome, Edge или Safari'})[st]}</small></span><span class="b2">${st==='on'?'<button type="button" data-np="test">Проверить</button><button type="button" data-np="off">Выключить</button>':st==='off'?'<button type="button" class="pri" data-np="on">Включить</button>':'<button type="button" class="pri" data-np="help">Как включить</button>'}</span></div>`)(npState())}</div>`;
   if(cfTab==='other')h=`<div class="cfo">
     <label>Сколько дней считать срочным<select data-o="urgentDays">${[3,5,7,10,14].map(n=>`<option value="${n}"${+SD.urgentDays===n?' selected':''}>${n} дней</option>`).join('')}</select></label>
@@ -2183,6 +2215,11 @@ function refSteps(L){
  L.push({t:'Правила скидки',d:'+5% за каждые 3 друга, которые подтвердили приглашение и внесли первую оплату. Пригласить можно того, кто пришёл позже и не раньше чем 30 дней назад. Без ответа приглашение сгорает через 14 дней. +5% «по рекомендации» — ваша галочка в карточке. Скидку в оплате учитываете вы.'});
  L.push({img:'primer-cg.webp',t:'Поздравление',d:'Когда скидка выросла, студент один раз видит поздравление с конфетти.'});
  return L}
+function updSteps(){const L=[{s:'#ntfw',t:'Колокольчик уведомлений',d:'Здесь всё, что произошло: движения в реферальной программе, утренняя сводка, резервная копия, доступ, входы студентов в свои кабинеты и обновления кабинета. Нажмите на уведомление — откроется нужное место.'},
+  {s:'#gosite',t:'Переход на сайт',d:'Кнопки «домик» больше нет: нажмите на аватарку — кабинет спросит, перейти ли на сайт. Сайт откроется в новой вкладке.'},
+  {v:'menu',s:'#help',t:'Обучение — в меню',d:'Кнопка обучения теперь в меню, рядом с вашим именем.'}];
+ if(REFS!==null)L.push({v:'menuref',s:'#x-refb',t:'Реферальная программа',d:'Свёрнута в одну кнопку: внутри тумблер «Включена» и настройки программы.'});
+ L.push({v:'cf',tab:'ntf',s:'#cfbody',t:'Настройки уведомлений',d:'Меню → Настройки → Уведомления: у каждого вида свой тумблер. Там же можно включить всплывающие уведомления на телефоне или компьютере.'});return L}
 function newSteps(){const L=[];nySteps(L);L.push({v:'cf',tab:'kinds',s:'#cftabs',t:'Новые настройки',d:'У настроек новое оформление: окно стало больше, вкладки — слева, появились новые вкладки «Для студентов» и «Оформление» (заголовок, своё фото, тёмная или светлая тема).'});L.push({v:'cf',tab:'kinds',s:()=>{const x=$('cfhint');return x&&x.closest('label')},t:'Подсказки',d:'Внизу настроек — переключатель «Подсказки». Включён — под каждым пунктом настроек есть пояснение. Пояснения мешают — выключите, и останутся только сами настройки.'});L.push({v:'menu',s:'#help',t:'Обучение — кнопка «?»',d:'Обучение теперь всегда под рукой: кнопка «?» в «Меню», справа от вашей почты. Можно пройти всё «По всему кабинету» или только «Что нового» — как сейчас.'});L.push({img:'primer-moya.webp',t:'Что нового: кабинет студента',d:'Теперь студент может сам открыть на сайте страницу «Моя работа», ввести код и увидеть, на каком этапе его работа, что от него нужно и сколько оплачено. Меньше вопросов «ну как там?». Шкала этапов и все надписи в кабинете студента настраиваются один раз — у каждого коллеги отдельно, под себя. Покажу всё по шагам.'});
  L.push({img:'primer-vhod.webp',t:'Отдельно от сайта',d:'Студент не увидит ни данных сайта, ни сведений про группу владельца. Кабинет студента — отдельное веб-приложение без опознавательных знаков и логотипов: только «Кабинет студента» и поле для кода. Каждый видит лишь свою работу — и только по личному коду.'});
  L.push({img:'primer-pd.webp',t:'Персональные данные',d:'Внизу страницы студента — согласие на обработку персональных данных по 152-ФЗ: нажимая «Открыть», студент его даёт. Студент видит только своё: имя, вид работы, этап, что от него нужно, а оплату — если вы её показываете. Данные нигде не публикуются. Захочет отозвать согласие — нажмите «Новый код», и старая ссылка перестанет открываться.'});
@@ -2215,7 +2252,7 @@ function tShow(){const st=TS[TI],T=$('tour'),sp=$('tspot'),c=$('tcard');tState(s
   sp.style.cssText=`left:${r.left-p}px;top:${r.top-p}px;width:${r.width+2*p}px;height:${r.height+2*p}px`;
   const ch=c.offsetHeight,cw=c.offsetWidth;let top=r.bottom+p+14,left=Math.min(Math.max(12,r.left),innerWidth-cw-12);if(top+ch>innerHeight-12){top=r.top-p-14-ch;if(top<12){top=Math.max(12,Math.min(r.top,innerHeight-ch-12));if(r.right+p+14+cw<innerWidth-12)left=r.right+p+14;else if(r.left-p-14-cw>12)left=r.left-p-14-cw;else top=Math.max(12,top)}}
   c.style.top=top+'px';c.style.left=left+'px'})}
-function tStart(kind){TKIND=kind||'all';mOpen(false);for(const d of document.querySelectorAll('dialog[open]'))d.close();page='list';mode='cur';filter='all';folder='all';$('q').value='';render();TS=kind==='new'?newSteps():tourSteps();TI=0;tShow();$('tNext').focus()}
+function tStart(kind){TKIND=kind||'all';mOpen(false);for(const d of document.querySelectorAll('dialog[open]'))d.close();page='list';mode='cur';filter='all';folder='all';$('q').value='';render();TS=kind==='new'?newSteps():kind==='upd'?updSteps():tourSteps();TI=0;tShow();$('tNext').focus()}
 async function tEnd(){const T=$('tour');if(TBUSY)await TBUSY;try{T.hidePopover()}catch{}T.hidden=true;document.body.appendChild(T);tState({});await tUndemo();try{localStorage.setItem(TOURK(),'1');localStorage.setItem(NEWK(),'1')}catch{};if(!RO&&(!CFG.welcomed||CFG.newSeen!==NEWV))try{await saveSettings({...CFG,welcomed:true,newSeen:NEWV})}catch{}}
 $('tNext').addEventListener('click',async()=>{const st=TS[TI];if(st.fn){$('tNext').disabled=true;TBUSY=Promise.resolve(st.fn()).catch(()=>{});await TBUSY;TBUSY=null;$('tNext').disabled=false;if($('tour').hidden)return}if(TI>=TS.length-1)return tEnd();TI++;tShow()});
 $('tPrev').addEventListener('click',()=>{if(TI>0){TI--;tShow()}});
@@ -2267,8 +2304,8 @@ const dPl=(n,a,b,c)=>n%10==1&&n%100!=11?a:[2,3,4].includes(n%10)&&(n%100<10||n%1
 function setAcc(cls,t,tip){const b=$('accl');b.className='accl'+(cls?' '+cls:'');b.innerHTML='<i></i>'+esc(t);b.title=tip||'';b.hidden=false}
 async function loadAccess(){RO=false;document.body.classList.remove('ro');$('accb').hidden=true;$('accl').hidden=true;if(!user)return;
  try{const o=await sb.rpc('is_owner');if(!o.error&&typeof o.data==='boolean'){ISOWN=o.data;$('ownw').hidden=!ISOWN;$('x-team').hidden=!ISOWN}}catch(e){}
- if(ISOWN)return;
- let until=null;try{const r=await sb.from('access').select('until').eq('user_id',user.id).maybeSingle();if(r.error)return;until=r.data&&r.data.until}catch(e){return}
+ if(ISOWN){try{const c=await sb.rpc('colleagues');if(!c.error){TM=c.data||[];ntfRender()}}catch(e){}return}
+ let until=null;try{const r=await sb.from('access').select('until').eq('user_id',user.id).maybeSingle();if(r.error)return;until=r.data&&r.data.until;ACCU=until||null;ntfRender()}catch(e){return}
  const tip='Чтобы продлить доступ, напишите владельцу кабинета.';
  if(!until||dLeft(until)<0){RO=true;document.body.classList.add('ro');const B=$('accb');B.className='accb x';$('accI').textContent='🔒';$('accT').textContent=until?`Доступ закрыт с ${dRu(until)} — включён режим просмотра`:'Доступ ещё не открыт — включён режим просмотра';$('accS').textContent='Ваши данные сохранены: их можно смотреть, но не менять. '+tip;B.hidden=false;render();return}
  const n=dLeft(until);setAcc(n<=3?'w':'',`Доступ до ${dRu(until)} · ${n?`осталось ${n} ${dPl(n,'день','дня','дней')}`:'последний день'}`,n<=3?tip:'');render()}

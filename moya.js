@@ -15,7 +15,7 @@ const IC={
   book:'<svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>',
   ok:'<svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>',
   msg:'<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>'};
-let fails=0,lockUntil=0,D=null,code='',cur=0;
+let fails=0,lockUntil=0,D=null,code='',cur=0,PV=false;
 
 async function fetchCard(c){
   const r=await fetch(`${C.url}/rest/v1/rpc/student_card`,{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:c})});
@@ -35,6 +35,8 @@ async function open(c,fromForm){
   if(!d||!Array.isArray(d.works)||!d.works.length){fails++;if(fails>=5){lockUntil=Date.now()+60e3;fails=0}try{localStorage.removeItem(KEY)}catch{}showIn(fromForm?'Код не найден. Проверьте его или напишите своему консультанту.':'');return}
   fails=0;try{localStorage.setItem(KEY,c)}catch{}
   D=d;code=c;cur=0;await loadRef();render();discCheck();
+  // отметка «студент зашёл в кабинет» для консультанта (update8.sql). Просмотр консультантом (&pv=1) не считается
+  if(!PV)rpc('student_seen',{p_code:c}).catch(()=>{});
 }
 function greet(){const h=new Date().getHours();return h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер'}
 function ring(p,txt){const C2=2*Math.PI*80;return `<div class="ring"><svg viewBox="0 0 190 190" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e2a6"/><stop offset="1" stop-color="#c99a45"/></linearGradient></defs><circle class="tr" cx="95" cy="95" r="80" fill="none" stroke-width="12"/><circle class="pr" cx="95" cy="95" r="80" fill="none" stroke-width="12" stroke-dasharray="${reduce?(C2*p/100).toFixed(1):0} ${C2.toFixed(1)}" data-to="${(C2*p/100).toFixed(1)}"/></svg><div class="c"><b>${p}%</b><span>путь пройден</span></div></div>`}
@@ -67,24 +69,29 @@ function work(w,cfg,statuses){
   const dl=pd(w.deadline);
   if(dt&&dl){const n=Math.round((dl-today())/DAY);stats.push(`<div class="st"><small>До сдачи работы</small><b>${n>0?`<em>${n}</em> ${plural(n,'день','дня','дней')}`:n===0?'<em>сегодня</em>':'<em>скоро</em>'}</b><span>срок — ${esc(S.dmy(dl))}</span></div>`)}
   // путь работы уже показан шкалой в верхнем блоке
-  if(pay)stats.push(`<div class="st"><small>Оплачено</small><b><em>${esc(rub(pay.pdd))}</em></b><span>${pay.left?'из '+esc(rub(pay.pr))+(dt&&w.pay.next?' · платёж до '+esc(S.dmy(pd(w.pay.next))):''):'оплачено полностью'}</span><div class="mini"><i style="width:${pay.pc}%"></i></div></div>`);
+  // оплата — под кружком: «внесено / всего»
+  const payMini=pay?`<div class="rpay"><small>Оплачено</small><b>${esc(rub(pay.pdd).replace(/\s?₽$/,''))} <i>/</i> ${esc(rub(pay.pr))}</b><div class="mini"><i style="width:${pay.pc}%"></i></div>${pay.left?(dt&&w.pay.next?`<span>платёж до ${esc(S.dmy(pd(w.pay.next)))}</span>`:''):'<span>оплачено полностью</span>'}</div>`:'';
   const near=[];
   if(dt){if(pay&&pay.left&&w.pay.next)near.push([pd(w.pay.next),`Платёж ${rub(pay.left)}`]);if(dl)near.push([dl,'Сдача работы'])}
   const nr=near.filter(x=>x[0]&&x[0]>=today()).sort((a,b)=>a[0]-b[0]).slice(0,3);
   const nearCard=nr.length?`<div class="cd"><div class="lbl">Ближайшее</div>${nr.map((x,i)=>`<div class="row2${i?'':' f'}"><span>${esc(S.dmy(x[0]))}</span><b>${esc(x[1])}</b></div>`).join('')}</div>`:'';
-  return `<div class="hero2${v.pct==null?' one':''}">${v.pct!=null?ring(v.pct):''}<div class="now2"><div class="lbl">Сейчас</div><h2>${esc(big)}</h2>${sub?`<p>${esc(sub)}</p>`:''}${tl}${inc}</div></div>
+  const lft=(v.pct!=null?ring(v.pct):'')+payMini;
+  // «Что нужно от вас» слева, комментарий консультанта справа; кнопка связи — в комментарии, если он есть
+  const cb=contactBtn(cfg),needCard=`<div class="cd"><div class="lbl">Что нужно от вас</div><div class="todo2${v.need.length?' has':''}"><span class="ic">${v.need.length?'!':IC.ok}</span><div class="tx">${v.need.length?`<ul class="need">${v.need.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:`<p>${esc(cfg.none)}</p>`}</div>${!w.msg&&cb?`<div class="ctc">${cb}</div>`:''}</div></div>`;
+  const cmt=w.msg?`<div class="cd cmt cmt2"><div class="lbl">Комментарий консультанта</div><p>${esc(w.msg)}</p>${cb?`<div class="ctc">${cb}</div>`:''}</div>`:'';
+  return `<div class="hero2${lft?'':' one'}">${lft?`<div class="lft">${lft}</div>`:''}<div class="now2"><div class="lbl">Сейчас</div><h2>${esc(big)}</h2>${sub?`<p>${esc(sub)}</p>`:''}${tl}${inc}</div></div>
   ${stats.length?`<div class="stats n${stats.length}">${stats.join('')}</div>`:''}
-  ${msgCard}<div class="g2${nearCard?'':' one'}">${todoCard('Что нужно от вас')}${nearCard}</div>`;
+  <div class="g2 even${cmt||nearCard?'':' one'}">${needCard}${cmt||nearCard}</div>${cmt&&nearCard?`<div class="g2 one">${nearCard}</div>`:''}`;
 }
 const RST={wait:'ждёт подтверждения',ok:'засчитан',okw:'подтвердил(а) · засчитается после первой оплаты',no:'отклонил(а)',exp:'не ответил(а) за 14 дней',del:'отменено консультантом'};
+let RFT='';
 function refBody(){const r=D.ref||{},it=Array.isArray(r.items)?r.items:[],inv=r.in,out=Array.isArray(r.out)?r.out:[];
   $('dsBody').innerHTML=(inv&&inv.status==='wait'?`<div class="rfin"><p><b>${esc(inv.name)}</b> указал(а), что пригласил(а) вас. Это так?</p><div class="rfb"><button type="button" class="b g" data-ra="1">Подтвердить</button><button type="button" class="b" data-ra="0">Нет, это не так</button></div></div>`:'')+
   `<div class="dsnow">${it.length?`<div class="lbl2">Из чего складывается ваша скидка</div>${it.map(x=>`<div class="dsr"><b>+${+x.p}%</b><span>${esc(x.t||'')}</span></div>`).join('')}`:''}<div class="dsr${it.length?' dst':''}"><b>${+r.disc||0}%</b><span>ваша скидка сейчас${r.max!=null&&+r.sum>+r.disc?` — это максимум`:''}</span></div></div>
   <div class="rfinv"><button type="button" class="b g" id="rfOpen">Пригласить друга</button><div class="rfmy"><span>Ваш код для друзей</span><b>${esc(r.code||'')}</b><small>Назовите его другу, если он пригласил вас</small></div></div>
-  <p class="rfnote">Пригласить можно только того, кто уже начал работу с консультантом: личный кабинет открывается вместе с началом работы, зарегистрироваться в нём самостоятельно нельзя. Если друг только собирается обратиться, расскажите ему о консультанте — пригласить его здесь получится, как только у него появится кабинет.</p>
-  ${out.length?`<div class="lbl2">Ваши приглашения</div><div class="rfl">${out.map(x=>`<div class="rfr ${esc(x.status)}"><span>${esc(x.name||'Друг')}</span><small>${RST[x.status]||''}</small></div>`).join('')}</div>`:''}
-  <div class="lbl2">Как это работает</div>
-  <ol class="dso"><li><b>Пригласите друга</b> — нажмите «Пригласить друга» и введите его код для друзей (он есть у друга в кабинете, в «Реферальной программе»). Пригласить можно того, кто начал заниматься позже вас — в течение 30 дней.</li><li><b>Друг подтверждает</b> приглашение у себя в кабинете в течение 14 дней. Засчитывается друг, который подтвердил и внёс первую оплату.</li><li><b>Каждые 3 таких друга — +5%</b> к вашей скидке. Скидка действует на ваши следующие оплаты.</li>${r.max!=null?`<li><b>Максимальная скидка — ${+r.max}%.</b> Больше неё скидка не вырастет, сколько бы друзей вы ни пригласили.</li>`:''}</ol>`;
+  <div class="rftg">${out.length?`<button type="button" class="rft" data-rft="inv" aria-expanded="${RFT==='inv'}">Ваши приглашения<i>${out.length}</i><span aria-hidden="true">▾</span></button>`:''}<button type="button" class="rft" data-rft="how" aria-expanded="${RFT==='how'}">Как это работает<span aria-hidden="true">▾</span></button></div>
+  ${out.length?`<div class="rfp" data-rfp="inv"${RFT==='inv'?'':' hidden'}><div class="rfl">${out.map(x=>`<div class="rfr ${esc(x.status)}"><span>${esc(x.name||'Друг')}</span><small>${RST[x.status]||''}</small></div>`).join('')}</div></div>`:''}
+  <div class="rfp" data-rfp="how"${RFT==='how'?'':' hidden'}><ol class="dso"><li><b>Пригласите друга</b> — нажмите «Пригласить друга» и введите его код для друзей (он есть у друга в кабинете, в «Реферальной программе»). Пригласить можно того, кто начал заниматься позже вас — в течение 30 дней.</li><li><b>Друг подтверждает</b> приглашение у себя в кабинете в течение 14 дней. Засчитывается друг, который подтвердил и внёс первую оплату.</li><li><b>Каждые 3 таких друга — +5%</b> к вашей скидке. Скидка действует на ваши следующие оплаты.</li>${r.max!=null?`<li><b>Максимальная скидка — ${+r.max}%.</b> Больше неё скидка не вырастет, сколько бы друзей вы ни пригласили.</li>`:''}</ol></div>`;
   if(inv&&inv.status==='ok')$('dsBody').insertAdjacentHTML('afterbegin',`<p class="rfok">✓ Вы подтвердили приглашение от <b>${esc(inv.name)}</b></p>`)}
 async function refReload(){await loadRef();const y=scrollY;render();scrollTo(0,y);if($('dsd').open)refBody();discCheck()}
 // разовое поздравление, когда скидка выросла
@@ -113,13 +120,14 @@ $('s-card').addEventListener('click',e=>{const t=e.target.closest('[data-w]');if
 $('sc').addEventListener('input',e=>{const c=clean(e.target.value).slice(0,8);e.target.value=c.length>4?c.slice(0,4)+'-'+c.slice(4):c});
 $('sf').addEventListener('submit',e=>{e.preventDefault();open($('sc').value,true)});
 // код из ссылки (?c=...) — запоминаем и убираем из адресной строки
-const q=new URLSearchParams(location.search).get('c');
+const q=new URLSearchParams(location.search).get('c');PV=new URLSearchParams(location.search).has('pv');
 if(q){history.replaceState(null,'',location.pathname);open(q,true)}
 else{let k='';try{k=localStorage.getItem(KEY)||''}catch{}if(k)open(k,false)}
 // «Выход» в шапке: забыть код и вернуться ко входу
 document.getElementById('nout').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch{}$('sc').value='';showIn('');scrollTo(0,0);$('sc').focus()});
 // окно программы: подтверждение и приглашение
-$('dsBody').addEventListener('click',async e=>{const a=e.target.closest('[data-ra]');if(a){const inv=D.ref&&D.ref.in;if(!inv)return;a.disabled=true;
+$('dsBody').addEventListener('click',async e=>{const t=e.target.closest('[data-rft]');if(t){RFT=RFT===t.dataset.rft?'':t.dataset.rft;for(const b of $('dsBody').querySelectorAll('[data-rft]'))b.setAttribute('aria-expanded',b.dataset.rft===RFT);for(const p of $('dsBody').querySelectorAll('[data-rfp]'))p.hidden=p.dataset.rfp!==RFT;return}
+  const a=e.target.closest('[data-ra]');if(a){const inv=D.ref&&D.ref.in;if(!inv)return;a.disabled=true;
     try{const r=await rpc('ref_answer',{p_code:code,p_id:inv.id,p_ok:a.dataset.ra==='1'});if(r&&r.err)alert(r.err)}catch{alert('Не удалось связаться с сервером')}await refReload();return}
   if(e.target.closest('#rfOpen')){$('rfc').value='';$('rfe').hidden=true;$('rfd').showModal();$('rfc').focus()}});
 $('rfc').addEventListener('input',e=>{e.target.value=clean(e.target.value).slice(0,6);$('rfe').hidden=true});
