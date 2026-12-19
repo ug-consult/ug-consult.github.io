@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261219182926">
+<meta name="build" content="20261219183410">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -22,8 +22,7 @@ fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text(
 <meta name="apple-mobile-web-app-title" content="Учёт студентов">
 <title>Учёт студентов</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link href="../fonts/fonts.css" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0b1630;--ink:#f3ecdc;--mut:#a9b3c9;--line:rgba(217,180,106,.32);--line2:rgba(160,180,220,.16);--gold:#d9b46a;--gold2:#f0d595;--panel:linear-gradient(180deg,rgba(28,48,92,.62),rgba(13,26,54,.62));--solid:#11214a;--soft:rgba(255,255,255,.04);--acc2:#ff8c7c;--ok:#86d9a0;--warn:#f2c46b;--serif:"PT Serif",Georgia,"Times New Roman",serif}
 *{box-sizing:border-box;min-width:0}
@@ -1041,7 +1040,7 @@ html.light ::-webkit-scrollbar-thumb{background:rgba(120,90,40,.35);background-c
 <script>
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document.body,{childList:true,subtree:true});
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="../vendor/supabase-js-2.119.2.js"></script>
 <script src="../config.js?v=2"></script>
 <script src="../stud.js?v=6"></script>
 <script src="../ny.js?v=24" data-cab data-behind="header.hero" data-count="#h-sub" data-gnome=".srch" data-gnome-mob=".kpi.pay" data-front=".tbl,.srch,#folders,#tabs,#chips" data-snowin="main.band"></script>
