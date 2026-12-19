@@ -410,7 +410,7 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}body>
 .nout{display:none;align-items:center;gap:8px;font:600 14px "PT Sans",sans-serif;color:var(--ink);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;transition:background .2s,transform .2s}.nout:hover{background:rgba(216,178,103,.1);transform:translateY(-1px)}
 .nout svg{width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 body.inn .safe{display:none}body.inn .nout{display:inline-flex}
-.pdn{font-size:13px;color:var(--mut);text-align:center;flex:1;padding:0 12px}.pdn a,.fl a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(216,178,103,.45)}
+.pdd ul.pdl{margin:-4px 0 10px;padding-left:22px}.pdd ul.pdl li{margin:2px 0}.pdn{font-size:13px;color:var(--mut);text-align:center;flex:1;padding:0 12px}.pdn a,.fl a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(216,178,103,.45)}
 .fl{display:flex;gap:18px;flex-wrap:wrap}.fl a:hover,.pdn a:hover{color:var(--gold2)}
 .pdd{max-width:620px}.pdd h3{margin-top:0}.pdd .txt{text-align:left;font-size:14.5px;line-height:1.5;margin:0 0 10px}
 @media(max-width:560px){.safe{display:none}footer .w{flex-direction:column;gap:10px;text-align:center}.fl{justify-content:center}}
@@ -460,11 +460,22 @@ html.light ::-webkit-scrollbar-thumb{background:rgba(120,90,40,.35);background-c
 <div class="lgb"><button class="b g" id="rfgo" type="submit">Отправить приглашение</button><button class="b" id="rfx" type="button">Закрыть</button></div></form></dialog>
 <dialog id="pdd" class="nmod pdd"><h3>Обработка персональных данных</h3>
 <p class="txt">Ваши персональные данные обрабатывает консультант, который выдал вам код доступа (далее — оператор), для исполнения договора о консультационном сопровождении, стороной которого вы являетесь (п.&nbsp;5 ч.&nbsp;1 ст.&nbsp;6 Федерального закона от 27.07.2006 №&nbsp;152&#8209;ФЗ «О персональных данных»). Отдельное согласие для этого не требуется.</p>
-<p class="txt"><b>Какие данные:</b> фамилия и имя; вид работы и этап её подготовки; сведения о том, что требуется от вас; сроки и сведения об оплате консультаций — если оператор их показывает; участие в реферальной программе.</p>
+<p class="txt"><b>Какие данные обрабатываются:</b></p>
+<ul class="txt pdl">
+<li>фамилия, имя, отчество;</li>
+<li>контакты, которые вы сообщили: телефон, мессенджер, электронная почта;</li>
+<li>учебная группа, вид и тема работы, научный руководитель;</li>
+<li>этап работы, сроки, замечания и что требуется от вас;</li>
+<li>стоимость консультаций, сведения об оплатах и скидках, в том числе по реферальной программе;</li>
+<li>заметки консультанта о ходе сопровождения;</li>
+<li>код доступа к этой странице и дата её последнего открытия;</li>
+<li>технические сведения в журналах сервера: IP-адрес и тип браузера.</li>
+</ul>
+<p class="txt">Другие данные не собираются. На этой странице вы видите только своё: имя, вид работы, этап, что от вас нужно, а оплату — если консультант её показывает.</p>
 <p class="txt"><b>Цель:</b> исполнение договора — информирование вас о ходе консультационного сопровождения, сроках и оплате.</p>
 <p class="txt"><b>Действия с данными:</b> сбор, запись, систематизация, хранение, уточнение, использование, удаление и уничтожение, в том числе с использованием средств автоматизации. Данные не публикуются: страница открывается только по личному коду.</p>
 <p class="txt"><b>Срок:</b> пока действует договор и до завершения расчётов по нему.</p>
-<p class="txt"><b>Ваши права:</b> узнать, какие данные о вас обрабатываются, потребовать их уточнить, заблокировать или удалить (ст.&nbsp;14 152&#8209;ФЗ). Для этого достаточно сообщить консультанту, который выдал код. Закрыть доступ к странице можно в любой момент — код будет удалён, и страница перестанет открываться.</p>
+<p class="txt"><b>Ваши права:</b> потребовать уточнить, заблокировать или удалить ваши данные (ст.&nbsp;14&nbsp;152&#8209;ФЗ). Для этого достаточно сообщить консультанту, который выдал код. Закрыть доступ к странице можно в любой момент — код будет удалён, и страница перестанет открываться.</p>
 <div class="lgb"><button class="b g" id="pdOk" type="button">Понятно</button></div></dialog>
 <script>
 {
