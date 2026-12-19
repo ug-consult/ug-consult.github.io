@@ -25,6 +25,16 @@ h1{font:700 clamp(30px,5vw,44px)/1.1 var(--serif);margin:34px 0 6px}.sh{color:va
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 14px}.gal a:first-child{grid-column:1/-1}.gal img{display:block;width:100%;height:130px;object-fit:cover;border-radius:12px;border:1px solid var(--line2)}.gal a:first-child img{height:auto;max-height:440px}@media(max-width:560px){.gal img{height:84px}}
 .ndt{color:var(--mut);font-size:13px}.empty{color:var(--mut);text-align:center;padding:40px 0}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 0 40px}
+
+/* полосы прокрутки в стиле сайта: тонкие, золотые, без стрелок (Chrome, Edge, Safari — ::-webkit-scrollbar; Firefox — scrollbar-color) */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(242,216,152,.55),rgba(184,140,62,.55));border-radius:999px;border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,rgba(242,216,152,.85),rgba(184,140,62,.85));background-clip:padding-box;border:2px solid transparent}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar-corner{background:transparent}
+html.light ::-webkit-scrollbar-thumb{background:rgba(120,90,40,.35);background-clip:padding-box}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:rgba(216,178,103,.55) transparent}html.light *{scrollbar-color:rgba(120,90,40,.4) transparent}}
 </style></head><body><div class="w">
 <header><a class="lg" href="./"><img src="emblem.jpg" alt=""><span>Консультации студентов<small>уголовного профиля</small></span></a><a class="b" href="./">← На главную</a></header>
 <h1>Новости и объявления</h1><p class="sh">Важное о записи, сроках и подготовке.</p>

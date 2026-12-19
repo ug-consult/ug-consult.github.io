@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261219162127">
+<meta name="build" content="20261219162854">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -158,7 +158,7 @@ tbody tr:last-child td{border-bottom:0}
 .mwho svg{width:22px;height:18px;flex:none}
 .mwho small{display:block;font-size:12px;color:#9aa5bb}
 #ntf{position:relative}.nbd{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#e8735f;color:#fff;font:700 11.5px/20px "PT Sans",sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--bg,#0b0a08)}.nbd[hidden]{display:none}
-.npan{width:min(360px,calc(100vw - 24px));padding:12px 10px}.nph{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2px 8px 10px;border-bottom:1px solid var(--line)}.nph b{font-size:16px;color:var(--ink)}.nph small{font-size:12px;color:var(--mut)}
+.npan{width:min(360px,calc(100vw - 24px));padding:12px 10px}.nph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px 10px 8px;border-bottom:1px solid var(--line)}.nph b{display:block;font-size:16px;color:var(--ink)}.nph small{display:block;font-size:12px;color:var(--mut);margin-top:1px}.npan #nclr{all:unset;box-sizing:border-box;flex:none;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--gold2,#f2d898);font:600 12.5px 'PT Sans',sans-serif;white-space:nowrap}.npan #nclr:hover{background:rgba(216,178,103,.1)}.npan #nclr[hidden]{display:none}
 .npl{display:flex;flex-direction:column;gap:2px;max-height:min(60vh,440px);overflow-y:auto;overscroll-behavior:contain;margin-top:6px}
 .npan .ni{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:9px 8px;border-radius:12px;cursor:pointer;font-size:14px;line-height:1.35;color:var(--mut)}.npan .ni:hover,.npan .ni:focus-visible{background:rgba(216,178,103,.07)}
 .npan .ni b{color:var(--ink);font-weight:600}.npan .ni small{display:block;font-size:12px;margin-top:3px;color:var(--mut);opacity:.8}.npan .ni .nic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:rgba(216,178,103,.1);color:var(--gold2,#f2d898)}
@@ -672,6 +672,16 @@ html.light dialog{box-shadow:0 30px 80px rgba(0,0,0,.18)!important}
 html.light .waves{display:none!important}
 .toast{background:#f1eadb!important}
 .usr{margin:0 0 18px;display:block}
+
+/* полосы прокрутки в стиле сайта: тонкие, золотые, без стрелок (Chrome, Edge, Safari — ::-webkit-scrollbar; Firefox — scrollbar-color) */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(242,216,152,.55),rgba(184,140,62,.55));border-radius:999px;border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,rgba(242,216,152,.85),rgba(184,140,62,.85));background-clip:padding-box;border:2px solid transparent}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar-corner{background:transparent}
+html.light ::-webkit-scrollbar-thumb{background:rgba(120,90,40,.35);background-clip:padding-box}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:rgba(216,178,103,.55) transparent}html.light *{scrollbar-color:rgba(120,90,40,.4) transparent}}
 </style>
 </head>
 <body>
@@ -755,7 +765,7 @@ html.light .waves{display:none!important}
     <div class="acts">
       <button class="gold" id="add"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить студента</button>
       <div class="menu" id="ntfw"><button id="ntf" type="button" title="Уведомления" aria-label="Уведомления" aria-haspopup="true" aria-expanded="false" aria-controls="npan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="nbd" id="nbd" hidden></i></button>
-        <div class="mpan npan" id="npan" hidden><div class="nph"><b>Уведомления</b><small id="nps">Реферальная программа</small></div><div class="npl" id="npl"></div></div></div>
+        <div class="mpan npan" id="npan" hidden><div class="nph"><span><b>Уведомления</b><small id="nps">Реферальная программа</small></span><button type="button" id="nclr" hidden>Очистить прочитанные</button></div><div class="npl" id="npl"></div></div></div>
 <div class="menu" id="ownw" hidden><button id="obtn" type="button" title="Для владельца: новости и коллеги" aria-label="Для владельца" aria-haspopup="true" aria-expanded="false" aria-controls="opan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/></svg></button>
         <div class="mpan" id="opan" hidden><div class="mwho"><span><small>Только в вашем кабинете</small><span>Для владельца</span></span></div><button id="x-news"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Новости на сайте</button><button id="x-team" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.8.2 5 2.5 5 5.8"/></svg>Коллеги и доступ</button><label class="otg" title="Кастомный (новогодний) стиль сам включается на сайте и на странице студента с 15 декабря по 15 января. В кабинетах каждый включает его сам в «Оформлении»"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 12.5v6M9.4 14l5.2 3M9.4 17l5.2-3"/></svg><span>Кастомный стиль<small>на сайте, с 15 декабря по 15 января</small></span><input type="checkbox" class="sw" id="x-nyauto"></label></div></div>
       <div class="menu">
@@ -1370,6 +1380,7 @@ function renderUrgent(scope){
 // ── Уведомления: движения по реферальной программе. Собираются из приглашений (refs) и первых оплат друзей ──
 const ntfOn=()=>CFG.ntfRef!==false;
 const NSK=()=>'ntfSeen:'+((typeof user!=='undefined'&&user&&user.id)||'');
+function ntfClr(){let l=0;try{l=+localStorage.getItem('ntfClr:'+((typeof user!=='undefined'&&user&&user.id)||''))||0}catch{}return Math.max(+CFG.ntfClr||0,l)}
 function ntfSeen(){let l=0;try{l=+localStorage.getItem(NSK())||0}catch{}const v=Math.max(+CFG.ntfSeen||0,l);return v||Date.now()-7*864e5}
 function ntfList(){if(!ntfOn()||!Array.isArray(REFS))return[];const E=[],T=x=>Date.parse(x||'')||0,R=c=>rows.find(y=>y.scode===c),N=c=>{const r=R(c);return r?esc(String(r.name).split(/\s+/).slice(0,2).join(' ')):'студент с кодом '+esc(c)};const paid={};
   for(const x of REFS){const A=N(x.from_code),B=N(x.to_code),a=R(x.from_code),b=R(x.to_code);
@@ -1380,10 +1391,10 @@ function ntfList(){if(!ntfOn()||!Array.isArray(REFS))return[];const E=[],T=x=>Da
     if(x.status==='exp'||refExp(x))E.push({t:x.decided_at?T(x.decided_at):T(x.created_at)+14*864e5,i:'⌛',id:a&&a.id,tx:`Приглашение сгорело: <b>${A}</b> → <b>${B}</b>`,sm:'друг не ответил за 14 дней'});
     if(x.status==='ok'&&b){const d=b.payments.filter(p=>+p.sum>0&&p.d).map(p=>p.d).sort()[0];if(d){const t=Math.max(T(d+'T12:00:00'),T(x.decided_at));E.push({t:t+1,i:'₽',id:a&&a.id,tx:`Первая оплата: <b>${B}</b>. Друг засчитан — <b>${A}</b>`});(paid[x.from_code]=paid[x.from_code]||[]).push(t)}}}
   for(const [c,L] of Object.entries(paid)){L.sort((p,q)=>p-q);const a=R(c);L.forEach((t,k)=>{if((k+1)%3===0)E.push({t:t+1,i:'%',id:a&&a.id,tx:`Скидка выросла: <b>${N(c)}</b> — +5% за ${k+1} друзей`,sm:'итог с учётом максимума — в карточке студента'})})}
-  return E.filter(e=>e.t&&e.t<=Date.now()+6e4).sort((p,q)=>q.t-p.t).slice(0,40)}
+  const cl=ntfClr();return E.filter(e=>e.t&&e.t>cl&&e.t<=Date.now()+6e4).sort((p,q)=>q.t-p.t).slice(0,40)}
 const nAgo=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<1)return 'только что';if(m<60)return m+' мин назад';const h=Math.round(m/60);if(h<24)return h+' ч назад';const d=new Date(t);return d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+', '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})};
 function ntfRender(){const b=$('nbd');if(!b)return;const L=ntfList(),sn=ntfSeen(),n=L.filter(e=>e.t>sn).length;b.hidden=!n;b.textContent=n>9?'9+':n;$('ntf').title=n?'Уведомления: новых — '+n:'Уведомления';
-  if($('npan').hidden)return;$('nps').textContent=ntfOn()?'Реферальная программа':'выключены';
+  if($('npan').hidden)return;$('nps').textContent=ntfOn()?'Реферальная программа':'выключены';$('nclr').hidden=!L.some(e=>e.t<=NSHOW);
   $('npl').innerHTML=!ntfOn()?`<div class="npe">Уведомления о реферальной программе выключены.<br>Включить: Меню → Настройки → Уведомления.</div>`:!Array.isArray(REFS)?`<div class="npe">Реферальная программа ещё не подключена в базе.</div>`:!L.length?`<div class="npe">Пока ничего нового.<br>Здесь появятся приглашения друзей, ответы на них и первые оплаты.</div>`:
     L.map(e=>`<button type="button" class="ni${e.t>NSHOW?' un':''}"${e.id?` data-nid="${esc(e.id)}"`:''}><span class="nic" aria-hidden="true">${e.i}</span><span>${e.tx}${e.sm?`<small>${esc(e.sm)} · ${esc(nAgo(e.t))}</small>`:`<small>${esc(nAgo(e.t))}</small>`}</span></button>`).join('')}
 var NSHOW=0;
@@ -1392,6 +1403,8 @@ const nOpen=o=>{const P=$('npan');P.hidden=!o;$('ntf').setAttribute('aria-expand
   // на узком экране список не должен уходить за левый край
   P.style.right='';const r=P.getBoundingClientRect();if(r.left<10)P.style.right=((parseFloat(getComputedStyle(P).right)||0)-(10-r.left))+'px';nSeenNow()}};
 $('ntf').addEventListener('click',e=>{e.stopPropagation();nOpen($('npan').hidden)});
+// «Очистить прочитанные»: убираем всё, что было прочитано до этого открытия; новые остаются
+$('nclr').addEventListener('click',async e=>{e.stopPropagation();const t=NSHOW;try{localStorage.setItem('ntfClr:'+((user&&user.id)||''),String(t))}catch{}if(!RO&&hasSet)try{await saveSettings({...CFG,ntfClr:t})}catch{}ntfRender()});
 $('npan').addEventListener('click',e=>{e.stopPropagation();const x=e.target.closest('[data-nid]');if(x){nOpen(false);openView(x.dataset.nid)}});
 document.addEventListener('click',e=>{if(!$('npan').hidden&&!e.target.closest('#ntfw'))nOpen(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('npan').hidden){nOpen(false);$('ntf').focus()}});
