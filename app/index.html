@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261219174024">
+<meta name="build" content="20261219180246">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -123,8 +123,12 @@ tbody tr:last-child td{border-bottom:0}
 .sm{color:var(--mut);font-size:14px}
 .stl{display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);border:1px solid color-mix(in srgb,var(--c) 38%,transparent);white-space:nowrap}
 .stl::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
-.fpick .pre{margin-top:6px}.flb{font-size:13px;font-weight:600}
-#f-fchips .chip.new{border-style:dashed;color:var(--gold2)}
+#dlg .g{align-items:start}.fkw{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:end}.fkw>label{min-width:0}.fkw .fph2{grid-column:1/-1;font-size:12px;color:var(--mut);margin-top:5px}.fkw .fph2 b{color:var(--ink);font-weight:600}.nov3 .fkw{grid-template-columns:auto 1fr}.nov3 .fkw .fph2{grid-column:2;grid-row:1;align-self:center;margin:0}
+.fpick{position:relative}.fpb{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:12px}.fpb svg{width:21px;height:21px;opacity:.75}.fpb.on{border-color:var(--gold);background:rgba(216,178,103,.1)}.fpb.on svg{opacity:1;filter:drop-shadow(0 0 6px rgba(244,220,160,.5))}
+.fpop{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:220px;max-width:min(300px,80vw);max-height:300px;overflow:auto;padding:6px;border:1px solid var(--line2);border-radius:14px;background:var(--bg2,#181512);box-shadow:0 14px 36px rgba(0,0,0,.5)}.fpop[hidden]{display:none}.fph{font-size:11.5px;color:var(--mut);padding:4px 8px 6px;text-transform:uppercase;letter-spacing:.06em}
+.fpi{all:unset;box-sizing:border-box;display:block;width:100%;padding:8px 10px;border-radius:9px;cursor:pointer;font-size:14px;color:var(--ink)}.fpi:hover{background:rgba(216,178,103,.08)}.fpi[aria-pressed=true]{background:rgba(216,178,103,.16);color:var(--gold2,#f2d898);font-weight:600}.fpi[aria-pressed=true]:before{content:'✓ '}.fpi.new{color:var(--gold2,#f2d898);border-top:1px solid var(--line);border-radius:0 0 9px 9px;margin-top:4px}
+.cfkf{display:inline-flex!important;align-items:center;gap:6px;margin:0!important}.cfkf svg{width:16px;height:16px;flex:none;opacity:.7}.cfkf select{max-width:170px;padding:6px 26px 6px 9px!important;font-size:13px!important;min-height:0!important;height:auto!important}.flb{font-size:13px;font-weight:600}
+
 .pdue{font-size:12.5px;color:var(--gold2)}
 .pdue.late{color:#ff8a7a}
 .qs{width:auto;min-height:34px;padding:2px 28px 2px 12px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid currentColor;background:rgba(0,0,0,.2);cursor:pointer}
@@ -855,10 +859,9 @@ html.light ::-webkit-scrollbar-thumb{background:rgba(120,90,40,.35);background-c
   <div class="g">
     <label class="w">ФИО<input id="f-name" required autocomplete="off"></label>
     <div class="w fdup" id="f-dup" hidden></div>
-    <div class="w fpick"><span class="flb">Папка</span><div class="pre" id="f-fchips"></div><input type="hidden" id="f-folder"></div>
-    <label class="v3">Тип работы<select id="f-kind"></select></label>
-    <label class="w">Научный руководитель<input id="f-sup" autocomplete="off" placeholder="Фамилия, если нужно (например: Смирнов)"><span class="sm" id="f-suph" hidden>Поле включится после шага в «Меню → Настройки» (один SQL-запрос).</span></label>
     <div class="w"><span class="flb">Контакты (телефон, Telegram, ВК, MAX, почта)</span><input id="f-contact" type="hidden"><div id="f-cts" class="cts"></div><button type="button" class="sm addct" id="f-ctadd">+ Добавить контакт</button></div>
+    <label>Научный руководитель<input id="f-sup" autocomplete="off" placeholder="Фамилия, если нужно (например: Смирнов)"><span class="sm" id="f-suph" hidden>Поле включится после шага в «Меню → Настройки» (один SQL-запрос).</span></label>
+    <div class="fkw"><label class="v3">Тип работы<select id="f-kind"></select></label><div class="fpick"><button type="button" class="fpb" id="f-fbtn" aria-haspopup="true" aria-expanded="false" title="Папка" aria-label="Выбрать папку"><svg aria-hidden="true"><use href="#i-folder"/></svg></button><div class="fpop" id="f-fpop" hidden><div class="fph">Папка</div><div id="f-fchips"></div></div><input type="hidden" id="f-folder"></div><small class="fph2" id="f-fhint"></small></div>
     <label>Статус<select id="f-status"></select></label>
     <label><span class="dlrow"><span id="f-dlab">Срок сдачи работы</span><button type="button" class="qdue" id="f-qdue" hidden></button></span><input id="f-deadline" type="date"></label>
     <input id="f-def" type="hidden">
@@ -1630,7 +1633,7 @@ function open(r){
   setCts($('f-contact').value);fStOpts();
   {const td=ymd(new Date()),dv=$('f-deadline').value;$('f-deadline').min=dv&&dv<td?'':td;$('f-deadline').setCustomValidity('')}
   $('f-folder').value=r?(r.folder_id&&folders.some(f=>f.id===r.folder_id)?r.folder_id:''):(folder!=='all'&&folder!=='none'?folder:'');
-  renderFChips();
+  fAuto=false;fpOpen(false);renderFChips();
   $('f-def').value=(draft.steps.find(x=>x.def&&!x.done)||{}).d||'';
   $('s-text').value='';$('s-date').value='';$('p-amt').value='';$('p-due').value='';$('p-duerow').hidden=true;$('x-text').value='';$('x-due').value='';$('x-box').hidden=true;$('x-open').hidden=false;
   renderDraft();checkDup();
@@ -1662,12 +1665,18 @@ $('f-ctadd').addEventListener('click',()=>ctRow().querySelector('input').focus()
 $('f-qdue').addEventListener('click',()=>{$('f-deadline').value=CFG.quickDue;$('f-deadline').setCustomValidity('')});
 $('f-deadline').addEventListener('input',()=>$('f-deadline').setCustomValidity(''));
 function fStOpts(){const sel=$('f-status'),v=sel.value,off=STUD.kindOff(CFG.stud,$('f-kind').value);[...sel.options].forEach(o=>{o.hidden=o.disabled=off.includes(o.value)&&o.value!==v})}
-$('f-kind').addEventListener('change',()=>{fStOpts();const k=KB[$('f-kind').value];if(k&&+k.price>0&&!(+$('f-price').value))$('f-price').value=k.price;draft&&renderDraft()});
+$('f-kind').addEventListener('change',()=>{fStOpts();const k=KB[$('f-kind').value];if(k&&k.folder&&folders.some(f=>f.id===k.folder)){$('f-folder').value=k.folder;fAuto=true;renderFChips()}if(k&&+k.price>0&&!(+$('f-price').value))$('f-price').value=k.price;draft&&renderDraft()});
 $('f-status').addEventListener('change',()=>$('f-status').setCustomValidity(''));$('f-price').addEventListener('input',()=>$('f-status').setCustomValidity(''));$('p-add').addEventListener('click',()=>$('f-status').setCustomValidity(''));$('x-list').addEventListener('change',()=>$('f-status').setCustomValidity(''));$('save').addEventListener('click',()=>$('f-status').setCustomValidity(''));
-function renderFChips(){const v=$('f-folder').value;
-  $('f-fchips').innerHTML=[['','Без папки'],...folders.map(f=>[f.id,f.name])].map(([id,n])=>`<button type="button" class="chip" data-ff="${esc(id)}" aria-pressed="${v===id}">${esc(n)}</button>`).join('')+($('mig').hidden?'<button type="button" class="chip new" id="f-newf">+ Новая папка</button>':'')}
-$('f-fchips').addEventListener('click',e=>{if(e.target.id==='f-newf'){fromForm=true;openFolder();return}
-  const b=e.target.closest('[data-ff]');if(b){$('f-folder').value=b.dataset.ff;renderFChips()}});
+let fAuto=false;
+function renderFChips(){const v=$('f-folder').value,f=folders.find(x=>x.id===v);
+  $('f-fchips').innerHTML=[['','Без папки'],...folders.map(f=>[f.id,f.name])].map(([id,n])=>`<button type="button" class="fpi" data-ff="${esc(id)}" aria-pressed="${v===id}">${esc(n)}</button>`).join('')+($('mig').hidden?'<button type="button" class="fpi new" id="f-newf">+ Новая папка</button>':'');
+  $('f-fbtn').classList.toggle('on',!!f);$('f-fbtn').title=f?'Папка: '+f.name:'Без папки';
+  $('f-fhint').innerHTML=f?`Папка: <b>${esc(f.name)}</b>${fAuto?' · по типу работы':''}`:'Без папки'}
+const fpOpen=o=>{$('f-fpop').hidden=!o;$('f-fbtn').setAttribute('aria-expanded',String(!!o))};
+$('f-fbtn').addEventListener('click',()=>fpOpen($('f-fpop').hidden));
+document.addEventListener('click',e=>{if(!$('f-fpop').hidden&&!e.target.closest('#dlg .fpick'))fpOpen(false)});
+$('f-fchips').addEventListener('click',e=>{if(e.target.id==='f-newf'){fpOpen(false);fromForm=true;openFolder();return}
+  const b=e.target.closest('[data-ff]');if(b){$('f-folder').value=b.dataset.ff;fAuto=false;renderFChips();fpOpen(false)}});
 $('p-duebtn').addEventListener('click',()=>{const w=$('p-duerow');w.hidden=!w.hidden;if(!w.hidden){const d=draft.steps.find(x=>x.pay&&!x.done);$('p-due').value=d?d.d:'';$('p-due').focus();try{$('p-due').showPicker()}catch{}}});
 $('p-dueok').addEventListener('click',()=>{const d=$('p-due').value;if(!d){$('p-due').focus();return}
   draft.steps=draft.steps.filter(x=>!x.pay);draft.steps.push({id:uid(),text:'Оплата',d,done:false,pay:true});$('p-duerow').hidden=true;renderDraft()});
@@ -1961,7 +1970,7 @@ const cfBtns=(i,del=true)=>`<div class="cfb"><button type="button" data-cup="${i
 function renderCf(){
   $('cftabs').innerHTML=CFT.map(([k,t])=>`<button type="button" class="chip" data-cft="${k}" aria-pressed="${cfTab===k}">${t}${(k==='stud'||k==='look')&&nwOn(k)?'<i class="nw">new</i>':''}</button>`).join('');
   let h='';
-  if(cfTab==='kinds')h=`<div class="cfhelp cfnote">Цена подставится сама при выборе типа — её можно изменить у студента. Срок сдачи любой работы попадает в «Срочные» заранее (сколько дней — во вкладке «Прочее»).<br>☑ <b>Длинная работа</b> — после «✓ Отправлено» студент остаётся в работе со статусом «Ждём ответ».<br>☐ Без галочки — студент сразу уходит в архив (если нет долга и открытых правок).</div>`+SD.kinds.map((k,i)=>`<div class="cfrow"><div class="cff cfk"><input data-i="${i}" data-f="name" value="${esc(k.name)}" placeholder="Название" aria-label="Название типа"><input class="cfp" type="number" min="0" inputmode="numeric" data-i="${i}" data-f="price" value="${+k.price||''}" placeholder="Цена, ₽" aria-label="Цена по умолчанию"><label class="cfchk" title="После «✓ Отправлено» остаётся в работе («Ждём ответ»), а не уходит в архив"><input type="checkbox" data-i="${i}" data-f="big"${k.big?' checked':''}>Длинная работа</label></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить тип работы</button>`;
+  if(cfTab==='kinds')h=`<div class="cfhelp cfnote">Цена подставится сама при выборе типа — её можно изменить у студента. Срок сдачи любой работы попадает в «Срочные» заранее (сколько дней — во вкладке «Прочее»).<br>☑ <b>Длинная работа</b> — после «✓ Отправлено» студент остаётся в работе со статусом «Ждём ответ».<br>☐ Без галочки — студент сразу уходит в архив (если нет долга и открытых правок).<br>📁 <b>Папка</b> — при выборе этого типа в анкете студент сам попадёт в эту папку. «Любая» — папку выбираете сами.</div>`+SD.kinds.map((k,i)=>`<div class="cfrow"><div class="cff cfk"><input data-i="${i}" data-f="name" value="${esc(k.name)}" placeholder="Название" aria-label="Название типа"><input class="cfp" type="number" min="0" inputmode="numeric" data-i="${i}" data-f="price" value="${+k.price||''}" placeholder="Цена, ₽" aria-label="Цена по умолчанию"><label class="cfchk" title="После «✓ Отправлено» остаётся в работе («Ждём ответ»), а не уходит в архив"><input type="checkbox" data-i="${i}" data-f="big"${k.big?' checked':''}>Длинная работа</label><label class="cfkf" title="Новый студент с этим типом сам попадёт в эту папку"><svg aria-hidden="true"><use href="#i-folder"/></svg><select data-i="${i}" data-f="folder" aria-label="Папка для этого типа"><option value="">Папка: любая</option>${folders.map(f=>`<option value="${esc(f.id)}"${k.folder===f.id?' selected':''}>${esc(f.name)}</option>`).join('')}</select></label></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить тип работы</button>`;
   if(cfTab==='statuses')h=`<p class="cfhelp">«Начало», «В работе», «Сдано» и «Отмена / отчисление» удалить нельзя: «Начало» ставится новому студенту само, «Сдано» и «Отмена / отчисление» переносят студента в архив. Цвет — кружок слева.</p>`+SD.statuses.map((s,i)=>`<div class="cfrow"><div class="cff"><input type="color" data-i="${i}" data-f="color" value="${esc(s.color)}" aria-label="Цвет"><input data-i="${i}" data-f="name" value="${esc(s.name)}" placeholder="Название" aria-label="Название статуса"></div>${cfBtns(i,s.id!=='work'&&!ARC.has(s.id)&&!s.start)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить статус</button>`;
   if(cfTab==='fixes')h=`<p class="cfhelp">Частые правки. В окне студента и в форме они появятся кнопками — правка добавляется в одно нажатие.</p>`+SD.fixTpl.map((t,i)=>`<div class="cfrow"><div class="cff"><input data-i="${i}" value="${esc(t)}" placeholder="Текст правки" aria-label="Текст правки"></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить шаблон</button>`;
   if(cfTab==='msgs')h=`<p class="cfhelp">В окне студента нажмите на шаблон — сообщение скопируется с подставленными данными. Можно использовать: {имя} (второе слово ФИО), {ФИО}, {долг}, {сумма}, {оплачено}, {дата оплаты}, {срок}, {тип}. Часть в [квадратных скобках] пропадёт, если для неё нет данных — например, [ до {дата оплаты}] без назначенного срока оплаты.</p>`+SD.msgTpl.map((m,i)=>`<div class="cfrow"><div class="cff cfm"><input data-i="${i}" data-f="name" value="${esc(m.name)}" placeholder="Название кнопки" aria-label="Название"><textarea data-i="${i}" data-f="text" rows="3" placeholder="Текст сообщения" aria-label="Текст">${esc(m.text)}</textarea></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить шаблон сообщения</button>`;
@@ -2244,10 +2253,9 @@ function tourSteps(){const ro=RO,L=[
  if(!ro){L.push({s:'#add',t:'Добавить студента',d:'С этой кнопки начинается работа. Откроем анкету и пройдём по всем полям.',go:'Открыть анкету'});
   const F=(s,t,d,x)=>L.push({v:'form',s,t,d,...(x||{})});
   F(()=>{const x=document.querySelector('#f-name');return x&&(x.closest('label')||x.parentElement)},'ФИО','Имя студента. Можно писать в любом порядке — фамилия сама встанет первой (это меняется в настройках). Если такой студент уже есть, кабинет предупредит.');
-  F('#dlg .fpick','Папка','Выберите папку или создайте новую прямо здесь. Можно оставить «Без папки».');
-  F(()=>{const x=document.querySelector('#f-kind');return x&&(x.closest('label')||x.parentElement)},'Тип работы','Диплом, курсовая, магистерская… Цена подставится сама. Список типов и цены — в настройках.');
-  F(()=>{const x=document.querySelector('#f-sup');return x&&(x.closest('label')||x.parentElement)},'Научный руководитель','Фамилия руководителя — по ней удобно искать и группировать студентов.');
   F(()=>{const x=document.querySelector('#f-cts');return x&&(x.closest('label')||x.parentElement)},'Контакты','Телефон, Telegram, ВК, MAX или почта. «+ Добавить контакт» — если их несколько. По контактам в списке появятся кнопки «Позвонить», «MAX» и другие.');
+  F(()=>{const x=document.querySelector('#f-sup');return x&&(x.closest('label')||x.parentElement)},'Научный руководитель','Фамилия руководителя — по ней удобно искать и группировать студентов.');
+  F(()=>{const x=document.querySelector('#f-kind');return x&&(x.closest('.fkw')||x.parentElement)},'Тип работы и папка','Диплом, курсовая, магистерская… Цена подставится сама. Если тип привязан к папке в настройках — студент сам попадёт в неё. Кнопка с папкой рядом — выбрать папку вручную. Список типов и цены — в настройках.');
   F(()=>{const x=document.querySelector('#f-status');return x&&(x.closest('label')||x.parentElement)},'Статус','В работе, правки, ждём ответ… Свои статусы и цвета — в настройках.');
   F(()=>{const x=document.querySelector('#f-deadline');return x&&(x.closest('label')||x.parentElement)},'Срок сдачи работы','Дата сдачи. Маленькая кнопка «→ 28 февр.» ставит быстрый срок одним нажатием (дату можно поменять в настройках). За несколько дней до срока студент появится в «Срочных».');
   F(()=>{const x=document.querySelector('#f-note');return x&&(x.closest('label')||x.parentElement)},'Заметки','Всё остальное: договорённости, пожелания, особенности кафедры.');
