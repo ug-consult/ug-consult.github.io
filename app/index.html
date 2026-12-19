@@ -1436,7 +1436,7 @@ const nOn=k=>CFG[k]!==false,ntfOn=()=>nOn('ntfRef');
 const NTK=[['ntfRef','ref','Реферальная программа'],['ntfDay','day','Утренняя сводка'],['ntfBackup','bk','Резервная копия'],['ntfAccess','acc','Доступ к кабинету'],['ntfVisit','vis','Кабинеты студентов'],['ntfUpd','upd','Кабинет обновился']];
 const ntfAny=()=>NTK.some(k=>nOn(k[0]));
 // «Кабинет обновился»: дата выхода и что нового. Новая запись — при каждой публикации заметных изменений
-const RELS=[{t:'2026-12-19T16:50:00Z',tx:'уведомления, сайт по аватарке, новый вид кабинета студента'}];
+const RELS=[{t:'2026-12-19T17:49:00Z',tx:'уведомления и утренняя сводка, сайт по аватарке, новый вид кабинета студента'}];
 let SEEN={},hasSeen=false,ACCU=null;
 function ntfMore(E,N){const now=Date.now(),D2=t=>new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
   // утренняя сводка: каждый день в 9:00 — что на сегодня
