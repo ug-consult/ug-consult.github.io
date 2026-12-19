@@ -79,7 +79,7 @@ function work(w,cfg,statuses){
   // «Что нужно от вас» слева, комментарий консультанта справа; кнопка связи — в комментарии, если он есть
   const cb=contactBtn(cfg),needCard=`<div class="cd"><div class="lbl">Что нужно от вас</div><div class="todo2${v.need.length?' has':''}"><span class="ic">${v.need.length?'!':IC.ok}</span><div class="tx">${v.need.length?`<ul class="need">${v.need.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:`<p>${esc(cfg.none)}</p>`}</div>${!w.msg&&cb?`<div class="ctc">${cb}</div>`:''}</div></div>`;
   const cmt=w.msg?`<div class="cd cmt cmt2"><div class="lbl">Комментарий консультанта</div><p>${esc(w.msg)}</p>${cb?`<div class="ctc">${cb}</div>`:''}</div>`:'';
-  return `<div class="hero2${lft?'':' one'}">${lft?`<div class="lft">${lft}</div>`:''}<div class="now2"><div class="lbl">Сейчас</div><h2>${esc(big)}</h2>${sub?`<p>${esc(sub)}</p>`:''}${tl}${inc}</div></div>
+  return `<div class="hero2${lft?'':' one'}">${lft?`<div class="lft">${lft}</div>`:''}<div class="now2"><div class="nowh"><div class="lbl">Сейчас</div><h2>${esc(big)}</h2>${sub?`<p>${esc(sub)}</p>`:''}</div>${tl}${inc}</div></div>
   ${stats.length?`<div class="stats n${stats.length}">${stats.join('')}</div>`:''}
   <div class="g2 even${cmt||nearCard?'':' one'}">${needCard}${cmt||nearCard}</div>${cmt&&nearCard?`<div class="g2 one">${nearCard}</div>`:''}`;
 }
