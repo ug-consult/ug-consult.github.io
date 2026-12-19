@@ -25,6 +25,9 @@ async function fetchCard(c){
 // реферальная программа: свои функции в базе (update6.sql). Нет функций — блок скидки просто не показывается
 async function rpc(n,body){const r=await fetch(`${C.url}/rest/v1/rpc/${n}`,{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error('net');return await r.json()}
 async function loadRef(){try{D.ref=await rpc('student_ref',{p_code:code})}catch{D.ref=null}}
+// «Проект на стопе»: владелец закрыл кабинеты студентов (site_flags k='stud_on' = false; update10.sql закрывает и сами функции)
+async function stopped(){try{const r=await fetch(`${C.url}/rest/v1/site_flags?k=eq.stud_on&select=k,v`,{headers:{apikey:C.key}});if(!r.ok)return false;const a=await r.json();return Array.isArray(a)&&a.some(x=>x.k==='stud_on'&&x.v===false)}catch{return false}}
+function showStop(){document.body.classList.remove('inn');document.body.classList.add('stop');for(const id of ['s-in','s-ld','s-card'])$(id).hidden=true;$('s-stop').hidden=false}
 function showIn(msg){document.body.classList.remove('inn');$('s-card').hidden=true;$('s-ld').hidden=true;$('s-in').hidden=false;$('se').hidden=!msg;$('se').textContent=msg||''}
 async function open(c,fromForm){
   c=clean(c);
@@ -32,6 +35,7 @@ async function open(c,fromForm){
   if(Date.now()<lockUntil){showIn('Слишком много попыток. Подождите минуту и попробуйте снова.');return}
   $('s-in').hidden=true;$('s-ld').hidden=false;
   let d;try{d=await fetchCard(c)}catch(e){showIn('Не удалось связаться с сервером. Проверьте интернет и попробуйте ещё раз.');return}
+  if(d&&d.stop){showStop();return}
   if(!d||!Array.isArray(d.works)||!d.works.length){fails++;if(fails>=5){lockUntil=Date.now()+60e3;fails=0}try{localStorage.removeItem(KEY)}catch{}showIn(fromForm?'Код не найден. Проверьте его или напишите своему консультанту.':'');return}
   fails=0;try{localStorage.setItem(KEY,c)}catch{}
   D=d;code=c;cur=0;await loadRef();render();discCheck();
@@ -126,8 +130,10 @@ $('sc').addEventListener('input',e=>{const c=clean(e.target.value).slice(0,8);e.
 $('sf').addEventListener('submit',e=>{e.preventDefault();open($('sc').value,true)});
 // код из ссылки (?c=...) — запоминаем и убираем из адресной строки
 const q=new URLSearchParams(location.search).get('c');PV=new URLSearchParams(location.search).has('pv');
-if(q){history.replaceState(null,'',location.pathname);open(q,true)}
-else{let k='';try{k=localStorage.getItem(KEY)||''}catch{}if(k)open(k,false)}
+if(q)history.replaceState(null,'',location.pathname);
+$('s-in').hidden=true;$('s-ld').hidden=false;
+stopped().then(st=>{if(st){showStop();return}$('s-ld').hidden=true;$('s-in').hidden=false;
+  if(q)open(q,true);else{let k='';try{k=localStorage.getItem(KEY)||''}catch{}if(k)open(k,false)}});
 // «Выход» в шапке: забыть код и вернуться ко входу
 document.getElementById('nout').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch{}$('sc').value='';showIn('');scrollTo(0,0);$('sc').focus()});
 // окно программы: подтверждение и приглашение

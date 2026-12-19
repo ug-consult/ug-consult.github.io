@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261219194453">
+<meta name="build" content="20261219212810">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -529,6 +529,7 @@ html.light .cdp-t{color:#1f1f1d}html.light .cdp-a{color:#3a3833}html.light .cdp-
 html.light .cdp-d.we,html.light .cdp-w.we{color:#b4473b}html.light .cdp-d.td{box-shadow:inset 0 0 0 1.5px #3a3833}
 html.light .cdp-d.sel{background:#1f1f1d;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.2)}html.light .cdp-f{border-color:rgba(0,0,0,.1)}html.light .cdp-f button{color:#1f1f1d}html.light .cdp-f .cl{color:#77716a}
 html.light input[type=date].cd-open{border-color:#3a3833!important;box-shadow:0 0 0 3px rgba(0,0,0,.08)!important}
+.nost .stonly,.nost [data-nw="ref"],.nost [data-nw="site"]{display:none!important}
 .otg{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border-radius:12px;cursor:pointer;font-size:15px;font-weight:500;border-top:1px solid var(--line);margin-top:4px}.otg:hover{background:rgba(216,178,103,.08)}.otg>span{flex:1;display:flex;flex-direction:column;line-height:1.2}.otg small{font-size:12px;color:var(--mut);font-weight:400}
 .otg input.sw{appearance:none;-webkit-appearance:none;flex:none;width:48px!important;height:28px!important;min-height:0!important;border-radius:999px;background:rgba(127,127,127,.35)!important;border:1px solid var(--line2);position:relative;cursor:pointer;transition:background .2s;margin:0;padding:0}.otg input.sw:after{width:20px;height:20px}.otg input.sw:checked{background:linear-gradient(180deg,#f2d898,#d2a957)!important;border-color:transparent}.otg input.sw:checked:after{transform:translateX(20px)}
 .cfl .nyt{grid-column:1/-1;padding:14px 16px;border:1px solid var(--line2);border-radius:14px;background:linear-gradient(135deg,rgba(216,178,103,.10),transparent 60%)}
@@ -789,8 +790,8 @@ html.light ::-webkit-scrollbar-thumb{background:rgba(120,90,40,.35);background-c
       <button class="gold" id="add"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить студента</button>
       <div class="menu" id="ntfw"><button id="ntf" type="button" title="Уведомления" aria-label="Уведомления" aria-haspopup="true" aria-expanded="false" aria-controls="npan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="nbd" id="nbd" hidden></i></button>
         <div class="mpan npan" id="npan" hidden><div class="nph"><b>Уведомления</b><button type="button" id="nclr" hidden>Очистить прочитанные</button></div><div class="npl" id="npl"></div></div></div>
-<div class="menu" id="ownw" hidden><button id="obtn" type="button" title="Для владельца: новости и коллеги" aria-label="Для владельца" aria-haspopup="true" aria-expanded="false" aria-controls="opan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/></svg></button>
-        <div class="mpan" id="opan" hidden><div class="mwho"><span><small>Только в вашем кабинете</small><span>Для владельца</span></span></div><button id="x-news"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Новости на сайте</button><button id="x-team" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.8.2 5 2.5 5 5.8"/></svg>Коллеги и доступ</button><label class="otg" title="Кастомный (новогодний) стиль сам включается на сайте и на странице студента с 15 декабря по 15 января. В кабинетах каждый включает его сам в «Оформлении»"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 12.5v6M9.4 14l5.2 3M9.4 17l5.2-3"/></svg><span>Кастомный стиль<small>на сайте, с 15 декабря по 15 января</small></span><input type="checkbox" class="sw" id="x-nyauto"></label></div></div>
+<div class="menu" id="ownw" hidden><button id="obtn" type="button" title="Для владельца: новости, коллеги, кабинеты студентов" aria-label="Для владельца" aria-haspopup="true" aria-expanded="false" aria-controls="opan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/></svg></button>
+        <div class="mpan" id="opan" hidden><div class="mwho"><span><small>Только в вашем кабинете</small><span>Для владельца</span></span></div><button id="x-news"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Новости на сайте</button><button id="x-team" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.8.2 5 2.5 5 5.8"/></svg>Коллеги и доступ</button><label class="otg" title="Выключите — у студентов вместо кабинета будет «Проект на стопе», а у вас и у коллег пропадут кабинет студента, скидки и реферальная программа. Данные не удаляются: включите снова — всё вернётся"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg><span>Кабинеты студентов<small id="x-studs">открыты: страница студента и реферальная программа</small></span><input type="checkbox" class="sw" id="x-studon" checked></label><label class="otg" title="Кастомный (новогодний) стиль сам включается на сайте и на странице студента с 15 декабря по 15 января. В кабинетах каждый включает его сам в «Оформлении»"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 12.5v6M9.4 14l5.2 3M9.4 17l5.2-3"/></svg><span>Кастомный стиль<small>на сайте, с 15 декабря по 15 января</small></span><input type="checkbox" class="sw" id="x-nyauto"></label></div></div>
       <div class="menu">
         <button id="mbtn" aria-haspopup="true" aria-expanded="false" aria-controls="mpan" title="Меню"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="ml">Меню</span><i class="nw" data-nw="any" hidden>new</i></button>
         <div class="mpan" id="mpan" hidden>
@@ -1238,8 +1239,11 @@ const staleTag=r=>{const n=staleN(r);return n?`<span class="stale" title="По �
 const dlab=d=>{const n=days(d);return n===null?'':n<0?`<span class="late">просрочено ${-n} дн.</span>`:n===0?`<span class="late">сегодня</span>`:n===1?`<span class="soon">завтра</span>`:n<=7?`<span class="soon">через ${n} дн.</span>`:`<span class="sm">через ${n} дн.</span>`};
 const stL=r=>{const off=STUD.kindOff(CFG.stud,r.kind);return STUD.sortKind(CFG.stud,r.kind,ST.filter(s=>!off.includes(s[0])||s[0]===r.status),s=>s[0])};
 // реферальная программа (update6.sql): приглашения студентов друг друга и скидка
-let REFS=null,hasMg=false;
-function refSw(){ntfRender();const w=$('x-refb');if(!w)return;w.hidden=REFS===null;$('x-refset').hidden=REFS===null||!CFG.ref;$('x-ref').checked=!!CFG.ref;$('x-refs').textContent=CFG.ref?'Студенты видят скидки':'Студенты не видят'}
+let REFS=null,hasMg=false,STON=true;
+// «Кабинеты студентов» (site_flags k='stud_on'): выключено — у всех пропадают кабинет студента и реферальная программа
+function stApply(){document.documentElement.classList.toggle('nost',!STON);const x=$('x-studon');if(x)x.checked=STON;const t=$('x-studs');if(t)t.textContent=STON?'открыты: страница студента и реферальная программа':'закрыты: у студентов «Проект на стопе»';refSw();if(loaded)render();if($('vdlg').open)renderView();if($('subdlg').open&&!STON)$('subdlg').close();if($('cfdlg').open){if(!STON&&cfTab==='stud')cfTab='kinds';renderCf()}}
+async function loadSton(){try{const q=await sb.from('site_flags').select('v').eq('k','stud_on').maybeSingle();STON=!(q.data&&q.data.v===false)}catch{STON=true}}
+function refSw(){ntfRender();const w=$('x-refb');if(!w)return;w.hidden=REFS===null||!STON;$('x-refset').hidden=REFS===null||!CFG.ref;$('x-ref').checked=!!CFG.ref;$('x-refs').textContent=CFG.ref?'Студенты видят скидки':'Студенты не видят'}
 async function loadRefs(){try{const pm=await sb.from('students').select('id,ref_mg').limit(1);hasMg=!pm.error;const q=await sb.from('refs').select('id,from_code,to_code,status,created_at,decided_at');REFS=q.error?null:q.data||[]}catch{REFS=null}
   if(hasSeen)try{const v=await sb.from('students').select('id,seen_at').not('seen_at','is',null);if(!v.error){SEEN={};for(const x of v.data||[])SEEN[String(x.id)]=Date.parse(x.seen_at)||0}}catch{}refSw();if($('vdlg').open)renderView()}
 // обработчики карточки работают и в окнах «Кабинет студента» / «Скидка»
@@ -1257,7 +1261,7 @@ const refRec=()=>CFG.refRec!==undefined?String(CFG.refRec||'').trim():(ISOWN?'М
 const refMax=()=>CFG.refMax!==undefined&&CFG.refMax!==''&&isFinite(+CFG.refMax)?Math.max(0,Math.min(100,Math.round(+CFG.refMax))):20;
 const refExp=x=>x.status==='wait'&&x.created_at&&Date.parse(x.created_at)<Date.now()-14*864e5;
 const refPaid=sc=>rows.some(y=>y.scode===sc&&y.payments.some(p=>+p.sum>0));
-function refDisc(r){const sc=r.scode;if(!REFS||!sc||!CFG.ref)return null;const it=[],rec=refRec();if(r.ref_mg)it.push([5,rec?'по рекомендации от '+rec:'по рекомендации',1]);
+function refDisc(r){const sc=r.scode;if(!STON||!REFS||!sc||!CFG.ref)return null;const it=[],rec=refRec();if(r.ref_mg)it.push([5,rec?'по рекомендации от '+rec:'по рекомендации',1]);
   const mine=REFS.filter(x=>x.from_code===sc&&rows.some(y=>y.scode===x.to_code)),
     n=mine.filter(x=>x.status==='ok'&&refPaid(x.to_code)).length,u=mine.filter(x=>x.status==='ok'&&!refPaid(x.to_code)).length,w=mine.filter(x=>x.status==='wait'&&!refExp(x)).length;
   if(n>=3)it.push([Math.floor(n/3)*5,'пригласил(а) '+n+' друзей']);const sum=it.reduce((a,x)=>a+x[0],0),mx=refMax();
@@ -1295,6 +1299,7 @@ async function load1(){
   $('mig2').hidden=hasUpd||!$('mig').hidden;if(!$('mig2').hidden)$('mig2').innerHTML=`<b>Ещё один короткий шаг для метки «нет движения».</b> В Supabase откройте «SQL Editor», вставьте этот текст и нажмите «Run». Потом обновите страницу.<div class="code"><pre>${esc(VUSQL)}</pre><button class="sm" id="cpsqlu">Скопировать</button></div>`;
   folders=f.error?[]:f.data.map(x=>({id:String(x.id),name:String(x.name||''),pos:+x.pos||0,created:+x.created||0})).sort((a,b)=>a.pos-b.pos||a.created-b.created);
   if(folder!=='all'&&folder!=='none'&&!folders.some(x=>x.id===folder))folder='all';
+  await loadSton();document.documentElement.classList.toggle('nost',!STON);
   loaded=true;render();tAuto();loadRefs();
   $('hello').hidden=true;if(false)if(!$('hello').hidden)$('hello').innerHTML=`<h3>Добро пожаловать!</h3><ol><li><b>«+ Добавить студента»</b> — ФИО, контакт, тип работы, срок и сумма. Оплаты и правки добавляются там же.</li><li><b>«Срочные»</b> — всё, что нужно сдать или отправить в ближайшие дни, и неоплаченные сроки.</li><li><b>«Меню → Настройки»</b> — свои типы работ, статусы, шаблоны сообщений, заголовок сайта и тема оформления.</li></ol><p class="sm">Ваши данные видите только вы. Раз в месяц сайт напомнит сохранить резервную копию.</p><button class="pri" id="hello-ok">Понятно</button>`;
   try{const lb=+localStorage.getItem('lastBackup')||0;if(rows.length&&+CFG.backupDays>0&&Date.now()-lb>CFG.backupDays*864e5&&!sessionStorage.getItem('bkAsked')){sessionStorage.setItem('bkAsked','1');
@@ -1436,7 +1441,7 @@ function renderUrgent(scope){
   $('ubox').innerHTML=g.filter(x=>x[2].length).map(([c,t,l])=>`<div class="ug"><h3 class="ugh ${c}">${t}<span>${l.length}</span></h3><div class="tbl ul">${srt(l).map(e=>`<div class="ui" data-id="${esc(e.r.id)}" tabindex="0"><span class="udate">${e.d?`<b>${pd(e.d).getDate()}</b><small>${esc(mo(e.d))}</small>`:'<b>—</b>'}</span><div><div class="nm">${esc(e.r.name)}${ktag(e.r)}</div>${links(e.r.contact)?`<div class="qa uqa">${links(e.r.contact)}</div>`:''}<div class="what${e.fixall||e.pdf?' fx':''}">${esc(e.text)}</div></div><div class="udesc">${e.fixall?(e.sub?`<div class="sm">${esc(e.sub)}</div>`:''):udesc(e)}</div><div class="ur">${e.d?dlab(e.d):''}${e.pdf?`<button data-pdfok="${esc(e.r.id)}" title="ПДФ собран — статус станет «Готовится к защите», студент останется в работе">✓ ПДФ собран</button>`:e.fixall?`<button data-fall="${esc(e.r.id)}">✓ Закрыть все правки</button>`:e.step?(e.pay&&days(e.d)<=0?`<button data-pmove="${esc(e.r.id)}" title="Перенести срок оплаты на неделю">+7 дней</button>`:'')+`<button data-sdone="${esc(e.r.id)}" data-sid="${esc(e.id)}">✓ Готово</button>`:e.work?`<span class="ubt"><button data-sent="${esc(e.r.id)}" title="${BIG(e.r.kind)?'Работа отправлена студенту — статус «Ждём ответ», строка уйдёт из срочных':'Работа сдана — студент уйдёт в архив (если нет долга и открытых правок)'}">✓ Отправлено</button><button data-wdone="${esc(e.r.id)}" title="Работа полностью сдана — студент уйдёт в архив">✓ Сдано</button></span>`:''}</div></div>`).join('')}</div></div>`).join('');
 }
 // ── Уведомления: движения по реферальной программе. Собираются из приглашений (refs) и первых оплат друзей ──
-const nOn=k=>CFG[k]!==false,ntfOn=()=>nOn('ntfRef');
+const nOn=k=>CFG[k]!==false&&(STON||(k!=='ntfRef'&&k!=='ntfVisit')),ntfOn=()=>nOn('ntfRef');
 // виды уведомлений: ключ настройки, категория, заголовок всплывающего уведомления
 const NTK=[['ntfRef','ref','Реферальная программа'],['ntfDay','day','Утренняя сводка'],['ntfBackup','bk','Резервная копия'],['ntfAccess','acc','Доступ к кабинету'],['ntfVisit','vis','Кабинеты студентов'],['ntfUpd','upd','Кабинет обновился']];
 const ntfAny=()=>NTK.some(k=>nOn(k[0]));
@@ -1637,7 +1642,7 @@ function open(r){
   {const td=ymd(new Date()),dv=$('f-deadline').value;$('f-deadline').min=dv&&dv<td?'':td;$('f-deadline').setCustomValidity('')}
   $('f-folder').value=r?(r.folder_id&&folders.some(f=>f.id===r.folder_id)?r.folder_id:''):(folder!=='all'&&folder!=='none'?folder:'');
   fAuto=false;fpOpen(false);renderFChips();
-  {const on=hasMg&&!!refRec();$('f-mgw').hidden=!on;$('f-mgt').textContent='По рекомендации от '+refRec();$('f-mg').setAttribute('aria-pressed',String(!!(r&&r.ref_mg)))}
+  {const on=hasMg&&STON&&!!refRec();$('f-mgw').hidden=!on;$('f-mgt').textContent='По рекомендации от '+refRec();$('f-mg').setAttribute('aria-pressed',String(!!(r&&r.ref_mg)))}
   $('f-def').value=(draft.steps.find(x=>x.def&&!x.done)||{}).d||'';
   $('s-text').value='';$('s-date').value='';$('p-amt').value='';$('p-due').value='';$('p-duerow').hidden=true;$('x-text').value='';$('x-due').value='';$('x-box').hidden=true;$('x-open').hidden=false;{const hn=!!$('f-note').value.trim();$('f-notew').hidden=!hn;$('n-open').hidden=hn}
   $('dlg').showModal();if(!r)$('f-name').focus();
@@ -1753,7 +1758,7 @@ function renderView(){
   const fx=[...r.fixes].sort((a,b)=>a.done-b.done);
   const big=BIG(r.kind)||r.steps.some(x=>!x.pay),du=r.steps.find(x=>x.pay&&!x.done);
   const defd=r.steps.find(x=>x.def);const steps=[].sort((a,b)=>a.done-b.done||(a.d||'9999').localeCompare(b.d||'9999'));
-  $('vbody').innerHTML=`<div class="vhead"><span class="av big" aria-hidden="true">${esc(ini(r.name))}</span><div><h2>${esc(r.name)}</h2><div class="sm">${esc([kname(r.kind),r.sup?'рук. '+r.sup:'',fname(r.folder_id)].filter(Boolean).join(' · '))||'&nbsp;'}</div></div><div class="vtopb">${(x=>x?`<button type="button" class="sctop dbtn${x.p?' on':''}" data-sc="disc" title="Персональная скидка: из чего сложилась и кого студент пригласил"><b>%</b><span>Скидка</span><em>${x.p}%</em></button>`:'')(refDisc(r))}<button type="button" class="sctop" data-sc="tog" title="Кабинет студента: код, ссылка и что видит студент">${ICON.cap}<span>Кабинет студента</span>${hasSc&&r.scode?'':'<i></i>'}</button></div></div>
+  $('vbody').innerHTML=`<div class="vhead"><span class="av big" aria-hidden="true">${esc(ini(r.name))}</span><div><h2>${esc(r.name)}</h2><div class="sm">${esc([kname(r.kind),r.sup?'рук. '+r.sup:'',fname(r.folder_id)].filter(Boolean).join(' · '))||'&nbsp;'}</div></div><div class="vtopb">${(x=>x?`<button type="button" class="sctop dbtn${x.p?' on':''}" data-sc="disc" title="Персональная скидка: из чего сложилась и кого студент пригласил"><b>%</b><span>Скидка</span><em>${x.p}%</em></button>`:'')(refDisc(r))}${STON?`<button type="button" class="sctop" data-sc="tog" title="Кабинет студента: код, ссылка и что видит студент">${ICON.cap}<span>Кабинет студента</span>${hasSc&&r.scode?'':'<i></i>'}</button>`:''}</div></div>
   ${ln?`<div class="qa" style="margin-top:14px">${ln}</div>`:''}${CFG.msgTpl.length?`<div class="msgs"><span class="sm">Сообщение:</span>${CFG.msgTpl.map((m,i)=>`<button type="button" class="chip" data-msg="${i}">⧉ ${esc(m.name)}</button>`).join('')}</div>`:''}
   <div class="vgrid">
     <div class="vbox"><div class="lb">Статус</div><select id="v-st" style="color:${st[2]}" aria-label="Статус">${stL(r).map(s=>`<option value="${s[0]}"${s[0]===r.status?' selected':''}>${s[1]}</option>`).join('')}</select></div>
@@ -1974,7 +1979,8 @@ const CFT=[['kinds','Типы работ'],['statuses','Статусы'],['fixes
 const cfList=()=>cfTab==='kinds'?SD.kinds:cfTab==='statuses'?SD.statuses:cfTab==='fixes'?SD.fixTpl:cfTab==='msgs'?SD.msgTpl:null;
 const cfBtns=(i,del=true)=>`<div class="cfb"><button type="button" data-cup="${i}" aria-label="Выше" title="Выше">↑</button><button type="button" data-cdn="${i}" aria-label="Ниже" title="Ниже">↓</button>${del?`<button type="button" data-cdel="${i}" aria-label="Удалить" title="Удалить">×</button>`:'<span style="width:40px"></span>'}</div>`;
 function renderCf(){
-  $('cftabs').innerHTML=CFT.map(([k,t])=>`<button type="button" class="chip" data-cft="${k}" aria-pressed="${cfTab===k}">${t}${(k==='stud'||k==='look')&&nwOn(k)?'<i class="nw">new</i>':''}</button>`).join('');
+  if(!STON&&cfTab==='stud')cfTab='kinds';
+  $('cftabs').innerHTML=CFT.filter(([k])=>STON||k!=='stud').map(([k,t])=>`<button type="button" class="chip" data-cft="${k}" aria-pressed="${cfTab===k}">${t}${(k==='stud'||k==='look')&&nwOn(k)?'<i class="nw">new</i>':''}</button>`).join('');
   let h='';
   if(cfTab==='kinds')h=`<div class="cfhelp cfnote">Цена подставится сама при выборе типа — её можно изменить у студента. Срок сдачи любой работы попадает в «Срочные» заранее (сколько дней — во вкладке «Прочее»).<br>☑ <b>Длинная работа</b> — после «✓ Отправлено» студент остаётся в работе со статусом «Ждём ответ».<br>☐ Без галочки — студент сразу уходит в архив (если нет долга и открытых правок).<br>📁 <b>Папка</b> — при выборе этого типа в анкете студент сам попадёт в эту папку. «Любая» — папку выбираете сами.</div>`+SD.kinds.map((k,i)=>`<div class="cfrow"><div class="cff cfk"><input data-i="${i}" data-f="name" value="${esc(k.name)}" placeholder="Название" aria-label="Название типа"><input class="cfp" type="number" min="0" inputmode="numeric" data-i="${i}" data-f="price" value="${+k.price||''}" placeholder="Цена, ₽" aria-label="Цена по умолчанию"><label class="cfchk" title="После «✓ Отправлено» остаётся в работе («Ждём ответ»), а не уходит в архив"><input type="checkbox" data-i="${i}" data-f="big"${k.big?' checked':''}>Длинная работа</label><label class="cfkf" title="Новый студент с этим типом сам попадёт в эту папку"><svg aria-hidden="true"><use href="#i-folder"/></svg><select data-i="${i}" data-f="folder" aria-label="Папка для этого типа"><option value="">Папка: любая</option>${folders.map(f=>`<option value="${esc(f.id)}"${k.folder===f.id?' selected':''}>${esc(f.name)}</option>`).join('')}</select></label></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить тип работы</button>`;
   if(cfTab==='statuses')h=`<p class="cfhelp">«Начало», «В работе», «Сдано» и «Отмена / отчисление» удалить нельзя: «Начало» ставится новому студенту само, «Сдано» и «Отмена / отчисление» переносят студента в архив. Цвет — кружок слева.</p>`+SD.statuses.map((s,i)=>`<div class="cfrow"><div class="cff"><input type="color" data-i="${i}" data-f="color" value="${esc(s.color)}" aria-label="Цвет"><input data-i="${i}" data-f="name" value="${esc(s.name)}" placeholder="Название" aria-label="Название статуса"></div>${cfBtns(i,s.id!=='work'&&!ARC.has(s.id)&&!s.start)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить статус</button>`;
@@ -2004,7 +2010,7 @@ function renderCf(){
       ['ntfAccess',ISOWN?'Доступ коллег заканчивается':'Мой доступ заканчивается',ISOWN?'За 3 дня до конца доступа коллеги и когда он закончился':'За 3 дня до конца вашего доступа к кабинету'],
       ['ntfVisit','Студент зашёл в свой кабинет',hasSeen||!rows.length?'Не чаще раза в 10 минут на студента. Ваш просмотр через «Как видит студент» не считается':'Нужно один раз обновить базу: выполните update8.sql в Supabase (SQL Editor → Run)'],
       ['ntfUpd','Кабинет обновился','Что нового появилось в кабинете — с кнопкой «Посмотреть»']
-    ].map(([k,t,d])=>`<label class="swr"><span class="swt"><b>${t}</b><small>${d}</small></span><input type="checkbox" class="sw" data-b="${k}"${SD[k]!==false?' checked':''}></label>`).join('')}</div>
+    ].filter(([k])=>STON||(k!=='ntfRef'&&k!=='ntfVisit')).map(([k,t,d])=>`<label class="swr"><span class="swt"><b>${t}</b><small>${d}</small></span><input type="checkbox" class="sw" data-b="${k}"${SD[k]!==false?' checked':''}></label>`).join('')}</div>
     <div class="sst"><div class="hd">Утренняя сводка</div><label class="swr"><span class="swt"><b>Присылать утреннюю сводку</b><small id="dy-d">${SD.dayDays==='wk'?'По будням':'Каждый день'} в ${(SD.dayAt||'09:00').replace(/^0/,'')}: срочные, оплаты и студенты по статусам</small></span><input type="checkbox" class="sw" data-b="ntfDay"${SD.ntfDay!==false?' checked':''}></label>${dySet()}</div>
     <div class="sst"><div class="hd">На этом устройстве</div>${(st=>`<div class="npdev"><span class="swt"><b>${({on:'Включены',off:'Выключены',denied:'Запрещены в настройках браузера',ios:'Нужен значок на экране «Домой»',none:'Этот браузер не умеет'})[st]}</b><small>${({on:'Новые события приходят всплывающим уведомлением',off:'Нажмите «Включить» и разрешите уведомления',denied:'Кабинет не может спросить ещё раз — разрешить можно вручную',ios:'На iPhone уведомления работают только у кабинета, добавленного на экран «Домой»',none:'Откройте кабинет в Chrome, Edge или Safari'})[st]}</small></span><span class="b2">${st==='on'?'<button type="button" data-np="test">Проверить</button><button type="button" data-np="off">Выключить</button>':st==='off'?'<button type="button" class="pri" data-np="on">Включить</button>':'<button type="button" class="pri" data-np="help">Как включить</button>'}</span></div>`)(npState())}</div>`;
   if(cfTab==='auto'){const am=SD.autoFix==='all'||SD.autoFix==='off'?SD.autoFix:'new',sw=(k,t,d,on)=>`<label class="swr"><span class="swt"><b>${t}</b><small>${d}</small></span><input type="checkbox" class="sw" data-b="${k}"${on?' checked':''}></label>`;
@@ -2018,7 +2024,7 @@ function renderCf(){
     <div class="sst"><div class="hd">Настраивается в других вкладках</div><div class="aulnk">
       <div><span><b>Цена по типу работы</b><small>выбрали тип — цена подставилась</small></span><button type="button" class="sm" data-cft="kinds">Типы работ</button></div>
       <div><span><b>Папка по типу работы</b><small>выбрали тип — студент попал в папку</small></span><button type="button" class="sm" data-cft="kinds">Типы работ</button></div>
-      <div><span><b>«Что нужно от студента» по статусу</b><small>студент сам видит, что от него нужно на этом этапе</small></span><button type="button" class="sm" data-cft="stud">Для студентов</button></div>
+      <div class="stonly"><span><b>«Что нужно от студента» по статусу</b><small>студент сам видит, что от него нужно на этом этапе</small></span><button type="button" class="sm" data-cft="stud">Для студентов</button></div>
       <div><span><b>Напоминание о резервной копии</b><small>и утренняя сводка</small></span><button type="button" class="sm" data-cft="ntf">Уведомления</button></div></div></div>`}
   if(cfTab==='other')h=`<div class="cfo">
     <label>Сколько дней считать срочным<select data-o="urgentDays">${[3,5,7,10,14].map(n=>`<option value="${n}"${+SD.urgentDays===n?' selected':''}>${n} дней</option>`).join('')}</select></label>
@@ -2093,6 +2099,11 @@ function nForm(n){if(nNew.length){nDrop(nNew.map(nPath));nNew=[]}nRm=[];nImgs=[.
 $('x-nyauto').addEventListener('change',async e=>{const v=e.target.checked;e.target.disabled=true;
   try{const {error}=await sb.from('site_flags').upsert({k:'ny_auto',v});if(error)throw error;window.NY&&NY.setAuto(v);toast(v?'Новогодний стиль будет сам включаться на сайте с 15 декабря по 15 января':'Автовключение на сайте выключено')}
   catch(x){e.target.checked=!v;toast('Не получилось: сначала выполните update5.sql в Supabase')}finally{e.target.disabled=false}});
+$('x-studon').addEventListener('change',async e=>{const v=e.target.checked;
+  if(!v&&!confirm('Закрыть кабинеты студентов?\n\nСтуденты по своим ссылкам увидят «Проект на стопе». У вас и у коллег пропадут кабинет студента, скидки и реферальная программа.\n\nДанные не удаляются: включите снова — всё вернётся.')){e.target.checked=true;return}
+  e.target.disabled=true;
+  try{const {error}=await sb.from('site_flags').upsert({k:'stud_on',v});if(error)throw error;STON=v;stApply();toast(v?'Кабинеты студентов открыты':'Кабинеты студентов закрыты — у студентов «Проект на стопе»')}
+  catch(x){e.target.checked=!v;toast('Не получилось сохранить: '+errText(x))}finally{e.target.disabled=false}});
 $('x-news').addEventListener('click',()=>{nForm(null);$('ndlg').showModal();nLoad()});
 $('nlist').addEventListener('click',e=>{const b=e.target.closest('[data-ne]');if(!b)return;nForm(NEWS.find(n=>String(n.id)===b.dataset.ne));$('ndlg').querySelector('form').scrollTop=0;$('n-title').focus()});
 $('n-new').addEventListener('click',()=>nForm(null));$('n-cancel').addEventListener('click',()=>$('ndlg').close());
@@ -2192,7 +2203,7 @@ function download(name,text,type){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;
   document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
 }
-const oOpen=o=>{if(o&&window.NY)$('x-nyauto').checked=!!NY.auto;$('opan').hidden=!o;$('obtn').setAttribute('aria-expanded',o)};
+const oOpen=o=>{if(o){$('x-studon').checked=STON}if(o&&window.NY)$('x-nyauto').checked=!!NY.auto;$('opan').hidden=!o;$('obtn').setAttribute('aria-expanded',o)};
 const dOpen=o=>{$('dsub').hidden=!o;$('x-data').setAttribute('aria-expanded',o)};
 const rOpen=o=>{$('rsub').hidden=!o;$('x-refb').setAttribute('aria-expanded',o)};
 const mOpen=o=>{$('mpan').hidden=!o;$('mbtn').setAttribute('aria-expanded',o);if(o){oOpen(false);if(!$('npan').hidden)nOpen(false)}else{dOpen(false);rOpen(false)}};
@@ -2276,7 +2287,7 @@ function tourSteps(){const ro=RO,L=[
  if(!ro){L.push({s:'#add',t:'Добавить студента',d:'С этой кнопки начинается работа. Откроем анкету и пройдём по всем полям.',go:'Открыть анкету'});
   const F=(s,t,d,x)=>L.push({v:'form',s,t,d,...(x||{})});
   F(()=>{const x=document.querySelector('#f-name');return x&&(x.closest('label')||x.parentElement)},'ФИО','Имя студента. Можно писать в любом порядке — фамилия сама встанет первой (это меняется в настройках). Если такой студент уже есть, кабинет предупредит.');
-  for(const x of (hasMg&&refRec()?[{v:'form',s:'#f-mgw',t:'Скидка по рекомендации',d:'Студент пришёл по вашей рекомендации? Нажмите эту кнопку справа от заголовка — +5% к его скидке отметятся сразу при создании. Можно отметить и позже, в окне «Скидка» карточки.'}]:[]))L.push(x);
+  for(const x of (hasMg&&STON&&refRec()?[{v:'form',s:'#f-mgw',t:'Скидка по рекомендации',d:'Студент пришёл по вашей рекомендации? Нажмите эту кнопку справа от заголовка — +5% к его скидке отметятся сразу при создании. Можно отметить и позже, в окне «Скидка» карточки.'}]:[]))L.push(x);
   F(()=>{const x=document.querySelector('#f-cts');return x&&(x.closest('label')||x.parentElement)},'Контакты','Телефон, Telegram, ВК, MAX или почта. Кнопка «+ Добавить контакт» слева от поля — если контактов несколько. По контактам в списке появятся кнопки «Позвонить», «MAX» и другие.');
   F(()=>{const x=document.querySelector('#f-sup');return x&&(x.closest('label')||x.parentElement)},'Научный руководитель','Фамилия руководителя — по ней удобно искать и группировать студентов.');
   F(()=>{const x=document.querySelector('#f-kind');return x&&(x.closest('.fkw')||x.parentElement)},'Тип работы и папка','Диплом, курсовая, магистерская… Цена подставится сама. Если тип привязан к папке в настройках — студент сам попадёт в неё. Кнопка с папкой рядом — выбрать папку вручную. Список типов и цены — в настройках.');
@@ -2310,11 +2321,11 @@ function tourSteps(){const ro=RO,L=[
  L.push({v:'cf',tab:'other',s:()=>{const x=document.querySelector('#cfbody [data-o="deposit"]');return x&&x.closest('label')},t:'Прочее',d:'Сумма брони, за сколько дней показывать сроки в «Срочных», порядок студентов и напоминание о копии. Не забудьте нажать «Сохранить».'});
  L.push({v:'cf',tab:'auto',s:()=>document.querySelector('#cfbody .sst'),t:'Автоматизации',d:'Всё, что кабинет делает сам. Срок у новой правки: включите тумблер и выберите «через неделю», «через 3 дня»… — и при каждой новой правке срок встанет сам. Ниже — авто-правки по статусам, «Фамилия первой» и ссылки на то, что настраивается в других вкладках. Не забудьте «Сохранить».'});
  scCfSteps(L);
- if(ISOWN)L.push({s:'#obtn',t:'Для владельца',d:'Корона — только в вашем кабинете: «Новости на сайте», «Коллеги и доступ» и «Кастомный стиль» — новогоднее оформление на всём сайте с 15 декабря по 15 января. Коллеги этой кнопки не видят.'});
+ if(ISOWN)L.push({s:'#obtn',t:'Для владельца',d:'Корона — только в вашем кабинете: «Новости на сайте», «Коллеги и доступ», «Кабинеты студентов» — выключите, и у студентов будет «Проект на стопе», а у вас и коллег пропадут кабинет студента, скидки и реферальная программа (данные остаются), и «Кастомный стиль» — новогоднее оформление на всём сайте с 15 декабря по 15 января. Коллеги этой кнопки не видят.'});
  L.push({s:'#gosite',t:'Главная сайта',d:'Нажмите на аватарку — кабинет спросит «Перейти на сайт?», и сайт откроется в новой вкладке. Нажали случайно — «Остаться в кабинете».'});L.push({v:'menu',s:'#help',t:'Обучение',d:'Кнопка с вопросом в «Меню», справа от вашей почты, — обучение в любой момент: по всему кабинету или только «Что нового».'});
  L.push({t:'Готово!',d:'Начните с кнопки «Добавить студента». Если что-то забудется — нажмите «?» вверху.',go:'Начать работу'});
  return L}
-function scSteps(L,opt){const ro=RO;
+function scSteps(L,opt){if(!STON)return L;const ro=RO;
  if(!ro&&TDEMO!==undefined){
   L.push({v:'card',s:'#vdlg .sctop',t:'Кнопка «Кабинет студента»',d:'Всё для студента — в отдельном окне, чтобы не мешало в карточке. Оранжевая точка — кода у студента ещё нет.'});
   L.push({v:'card',s:'#subdlg .scab',t:'Кабинет студента',d:'Студент может сам смотреть на сайте, на каком этапе его работа, — по коду. Код создаётся здесь, один раз. Создам код тренировочному студенту.',go:'Создать код',fn:()=>hasSc?tDemoPut(()=>({scode:STUD.newCode()})):null});
@@ -2324,7 +2335,7 @@ function scSteps(L,opt){const ro=RO;
   L.push({v:'card',s:'#subdlg .scab .scpay',t:'Оплата у студента',d:'Галочка — показывать ли этому студенту, сколько оплачено и сколько осталось. Можно выключить для отдельных студентов.'+(opt&&opt.last?'':''),...(opt&&opt.go?{go:opt.go,fn:opt.fn}:{})});
  }
  return L}
-function scCfSteps(L,nk){
+function scCfSteps(L,nk){if(!STON)return L;
  L.push({v:'cf',tab:'stud',s:()=>document.querySelector('#cfbody .sst'),t:'Для студентов: связь',d:'Вкладка «Для студентов» — всё, что видит студент. «Как вас подписать» и «Ссылка для связи» — кнопка «Написать» у студента (VK, Telegram, WhatsApp или телефон). У каждого коллеги — своя ссылка.'});
  L.push({v:'cf',tab:'stud',s:'#cfbody .sdt',t:'Даты у студента',d:'Главный переключатель. Выключен — студент видит только этапы, без чисел, и не заметит, если что-то задерживается. Включён — видит сроки, «до сдачи N дней» и даты платежей.'});
  if(!nk)L.push({v:'cf',tab:'stud',s:'#cfbody .skw',t:'Свои статусы у каждого типа работы',d:'Сначала выберите тип работы — у диплома, курсовой и отчёта по практике свои настройки. Ненужный статус выключается тумблером справа: например, у курсовой нет «Собрать пдф» — его не будет ни у студента в шкале, ни в списке статусов у курсовых. «Скопировать из» — взять настройки другого типа за основу.'});
@@ -2334,7 +2345,7 @@ function scCfSteps(L,nk){
 function nySteps(L){
  L.push({t:'Новогоднее оформление!',d:'Снег, живая гирлянда, ёлочные ветки, игрушки вместо кружочков и отсчёт до Нового года. Включить можно в «Меню → Настройки» → «Оформление» → «Новогодняя тема» — только для своего кабинета.'+(ISOWN?' А в короне «Кастомный стиль» включает оформление на всём сайте с 15 декабря по 15 января.':'')});
  return L}
-function refSteps(L){
+function refSteps(L){if(!STON)return L;
  L.push({t:'Реферальная программа',d:'Студенты приглашают друзей и получают скидку. Всё считается само — вам ничего отмечать не нужно, кроме своей рекомендации. Покажу по шагам.'});
  L.push(REFS!==null?{v:'menuref',s:'#x-refw',t:'Включить программу',d:'«Меню» → «Реферальная программа» → тумблер «Включена». Выключен — студенты о программе ничего не видят. Тумблер у каждого свой: коллеги включают программу в своём кабинете сами.'}:{t:'Включить программу',d:'Тумблер «Реферальная программа» появится в «Меню» под «Данными». Выключен — студенты о программе ничего не видят. У каждого коллеги свой тумблер.'});
  L.push(REFS!==null&&CFG.ref?{v:'menuref',s:'#x-refset',t:'Настройки программы',d:'Максимальная скидка — больше неё студент не получит, она указана у студентов в правилах. И имя для «+5% по рекомендации от…». У каждого коллеги свои настройки.'}:{t:'Настройки программы',d:'Когда программа включена, под тумблером появится «Настройки программы»: максимальная скидка (студенты видят её в правилах) и имя для «+5% по рекомендации от…». У каждого коллеги свои.'});
@@ -2342,7 +2353,7 @@ function refSteps(L){
  L.push({t:'Правила скидки',d:'+5% за каждые 3 друга, которые подтвердили приглашение и внесли первую оплату. Пригласить можно того, кто пришёл позже и не раньше чем 30 дней назад. Без ответа приглашение сгорает через 14 дней. +5% «по рекомендации» — ваша галочка в карточке. Скидку в оплате учитываете вы.'});
  L.push({img:'primer-cg.webp',t:'Поздравление',d:'Когда скидка выросла, студент один раз видит поздравление с конфетти.'});
  return L}
-function refDiscSteps(L){
+function refDiscSteps(L){if(!STON)return L;
  L.push({t:'Кнопка «Скидка» в карточке',d:'Рядом с «Кабинет студента» — кнопка «Скидка» с процентом: сразу видно, есть ли у студента скидка. Нажмите — откроется отдельное окно: из чего сложилась скидка, галочка «По рекомендации от…» и кого студент пригласил. Если студенты схитрили — «Отменить», приглашение перестанет засчитываться.'});
  L.push({t:'Скидка в цене — по желанию',d:'Когда вы вводите или меняете цену, а у студента есть скидка, кабинет предложит: «цена будет …» — «Применить» или «Не применять». Скидка считается на неоплаченную часть. Ничего не меняется само, а студент не видит, применяли вы скидку или нет, — только цену.'});
  return L}
@@ -2352,9 +2363,9 @@ function nwCab(){const L=[];
  L.push({v:'cf',tab:'ntf',s:'#cfbody .sst',t:'Что присылать',d:'«Меню → Настройки → Уведомления»: у каждого вида свой тумблер. Ниже — «На этом устройстве»: всплывающие уведомления на телефоне или компьютере. У каждого устройства своя настройка.'});
  L.push({s:'#gosite',t:'Сайт — по аватарке',d:'Кнопки «домик» больше нет: нажмите на аватарку — кабинет спросит «Перейти на сайт?», и сайт откроется в новой вкладке. Нажали случайно — «Остаться в кабинете».'});
  L.push({v:'menu',s:'#help',t:'Обучение — в меню',d:'Кнопка «?» теперь в «Меню», справа от вашей почты: всё обучение или «Что нового».'});
- if(REFS!==null)L.push({v:'menuref',s:'#x-refb',t:'Реферальная программа в меню',d:'Свёрнута в одну кнопку: внутри тумблер «Включена» и «Настройки программы».'});
+ if(REFS!==null&&STON)L.push({v:'menuref',s:'#x-refb',t:'Реферальная программа в меню',d:'Свёрнута в одну кнопку: внутри тумблер «Включена» и «Настройки программы».'});
  L.push({s:'#fmbtn',t:'Папки — по значку',d:'Значок папки слева от «Все студенты» — теперь кнопка. В окне можно переименовать папки, поменять порядок и закрепить или открепить. Откреплённая папка не видна в строке, но открывается из этого окна.'});
- L.push({t:'Отдельные окна в карточке',d:'В карточке студента вверху две кнопки: «Скидка» с процентом и «Кабинет студента». Каждая открывает своё окно поверх карточки — карточка больше не растягивается.'});
+ if(STON)L.push({t:'Отдельные окна в карточке',d:'В карточке студента вверху две кнопки: «Скидка» с процентом и «Кабинет студента». Каждая открывает своё окно поверх карточки — карточка больше не растягивается.'});
  L.push({v:'cf',tab:'kinds',s:()=>{const x=$('cfhint');return x&&x.closest('label')},t:'Подсказки',d:'Внизу настроек — переключатель «Подсказки». Включён — во вкладках есть пояснения. Мешают — выключите.'});
  nySteps(L);
  if(auOld())L.push({v:'cf',tab:'auto',s:()=>document.querySelector('#cfbody .cfam'),t:'Авто-правки по статусам',d:'Статус «В работе» сам ставит правку «Написать работу», а «Готовится к защите» — «Речь/преза», обе до срока сдачи. Сейчас — '+({all:'для всех студентов',new:'только для новых студентов',off:'выключено'})[autoMode()]+'. Поменять — здесь, в «Настройки → Автоматизации».'});
@@ -2370,7 +2381,7 @@ function nwSite(){const L=[];
 function nwForm(){const L=[],F=(s,t,d,x)=>L.push({v:'form',s,t,d,...(x||{})});
  L.push({t:'Анкета и автоматизации',d:'Покажу новую анкету студента и вкладку «Автоматизации». Ничего не сохраняю — только смотрим.'});
  if(!RO){F('#dlg .g','Новая анкета',"Порядок полей: ФИО, контакты, затем в одном ряду научный руководитель и тип работы. Поле «Заметки» спрятано под кнопку — ниже.");
-  for(const x of (hasMg&&refRec()?[{v:'form',s:'#f-mgw',t:'Скидка по рекомендации',d:'Студент пришёл по вашей рекомендации? Нажмите эту кнопку справа от заголовка — +5% к его скидке отметятся сразу при создании. Можно отметить и позже, в окне «Скидка» карточки.'}]:[]))L.push(x);
+  for(const x of (hasMg&&STON&&refRec()?[{v:'form',s:'#f-mgw',t:'Скидка по рекомендации',d:'Студент пришёл по вашей рекомендации? Нажмите эту кнопку справа от заголовка — +5% к его скидке отметятся сразу при создании. Можно отметить и позже, в окне «Скидка» карточки.'}]:[]))L.push(x);
   F(()=>$('f-ctadd'),'Контакты','Кнопка «+ Добавить контакт» теперь слева от поля.');
   F(()=>$('f-fbtn'),'Папка — кнопкой','Значок папки рядом с типом работы открывает список папок: «Без папки», ваши папки и «+ Новая папка». Под типом работы написано, куда попадёт студент.');
   F('#dlg .xbtns','Правки и заметка','«Правки и замечания» теперь выше оплаты. «+ Добавить заметку» открывает заметку о студенте — её видите только вы.');
