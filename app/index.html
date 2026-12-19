@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261219162854">
+<meta name="build" content="20261219163312">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -15,6 +15,11 @@ fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.text(
 <meta name="theme-color" content="#121211">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="emblem.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14120e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Учёт студентов">
 <title>Учёт студентов</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -162,6 +167,9 @@ tbody tr:last-child td{border-bottom:0}
 .npl{display:flex;flex-direction:column;gap:2px;max-height:min(60vh,440px);overflow-y:auto;overscroll-behavior:contain;margin-top:6px}
 .npan .ni{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:9px 8px;border-radius:12px;cursor:pointer;font-size:14px;line-height:1.35;color:var(--mut)}.npan .ni:hover,.npan .ni:focus-visible{background:rgba(216,178,103,.07)}
 .npan .ni b{color:var(--ink);font-weight:600}.npan .ni small{display:block;font-size:12px;margin-top:3px;color:var(--mut);opacity:.8}.npan .ni .nic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:rgba(216,178,103,.1);color:var(--gold2,#f2d898)}
+.npul{margin:4px 0 12px;padding-left:20px;display:grid;gap:4px;color:var(--ink);font-size:14.5px;line-height:1.4}.npq{margin:16px 0 4px;font-weight:700;font-size:16px;color:var(--ink)}
+.nih{margin:14px 0 6px;font-size:15px;color:var(--gold2,#f2d898)}.niol{margin:0 0 6px;padding-left:20px;display:grid;gap:5px;font-size:14.5px;line-height:1.45;color:var(--ink)}#ni-body details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}#ni-body summary{cursor:pointer;color:var(--mut);font-size:14px}
+.npdev{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.npdev .b2{display:flex;gap:8px;flex-wrap:wrap}
 .npan .ni.un{background:rgba(216,178,103,.05)}.npan .ni.un .nic{box-shadow:0 0 0 2px rgba(232,115,95,.7)}.npe{padding:22px 10px;text-align:center;color:var(--mut);font-size:14px;line-height:1.45}
 .mwho>span{flex:1;min-width:0}.mpan .mwho #help{flex:none;width:36px!important;min-height:36px!important;height:36px;padding:0;border-radius:11px;margin-left:auto;justify-content:center}.mpan .mwho #help .ic{width:18px;height:18px}
 @media(max-width:700px){.acts{width:100%}.acts #add{flex:1}#mbtn .ml{display:none}#mbtn{min-width:52px;justify-content:center}}
@@ -765,7 +773,7 @@ html.light ::-webkit-scrollbar-thumb{background:rgba(120,90,40,.35);background-c
     <div class="acts">
       <button class="gold" id="add"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить студента</button>
       <div class="menu" id="ntfw"><button id="ntf" type="button" title="Уведомления" aria-label="Уведомления" aria-haspopup="true" aria-expanded="false" aria-controls="npan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="nbd" id="nbd" hidden></i></button>
-        <div class="mpan npan" id="npan" hidden><div class="nph"><span><b>Уведомления</b><small id="nps">Реферальная программа</small></span><button type="button" id="nclr" hidden>Очистить прочитанные</button></div><div class="npl" id="npl"></div></div></div>
+        <div class="mpan npan" id="npan" hidden><div class="nph"><b>Уведомления</b><button type="button" id="nclr" hidden>Очистить прочитанные</button></div><div class="npl" id="npl"></div></div></div>
 <div class="menu" id="ownw" hidden><button id="obtn" type="button" title="Для владельца: новости и коллеги" aria-label="Для владельца" aria-haspopup="true" aria-expanded="false" aria-controls="opan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/></svg></button>
         <div class="mpan" id="opan" hidden><div class="mwho"><span><small>Только в вашем кабинете</small><span>Для владельца</span></span></div><button id="x-news"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Новости на сайте</button><button id="x-team" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.8.2 5 2.5 5 5.8"/></svg>Коллеги и доступ</button><label class="otg" title="Кастомный (новогодний) стиль сам включается на сайте и на странице студента с 15 декабря по 15 января. В кабинетах каждый включает его сам в «Оформлении»"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 12.5v6M9.4 14l5.2 3M9.4 17l5.2-3"/></svg><span>Кастомный стиль<small>на сайте, с 15 декабря по 15 января</small></span><input type="checkbox" class="sw" id="x-nyauto"></label></div></div>
       <div class="menu">
@@ -969,6 +977,19 @@ html.light ::-webkit-scrollbar-thumb{background:rgba(120,90,40,.35);background-c
   <p class="sm">Пишите так, как читается после «от»: «от <b>Марии Галкиной</b>». Оставьте пустым — галочки в карточке студента не будет.</p>
   <div class="acts"><span></span><div><button type="button" id="rfs-cancel">Отмена</button><button type="submit" class="pri">Сохранить</button></div></div>
 </form></dialog>
+<dialog id="npdlg" class="small"><div class="hdw">
+  <h2>Уведомления</h2>
+  <p class="sm" style="margin-top:0">Кабинет сообщает о движениях в реферальной программе:</p>
+  <ul class="npul"><li>студент пригласил друга;</li><li>друг подтвердил или отклонил приглашение;</li><li>приглашение сгорело — друг не ответил за 14 дней;</li><li>друг внёс первую оплату и засчитан;</li><li>у студента выросла скидка.</li></ul>
+  <p class="sm"><b>Где их видно.</b> Всегда — в колокольчике в кабинете. А если разрешите — ещё и всплывающим уведомлением на этом телефоне или компьютере, когда кабинет свёрнут или открыта другая вкладка.</p>
+  <p class="sm"><b>Где настроить.</b> Меню → Настройки → Уведомления: что присылать и на каком устройстве.</p>
+  <p class="npq">Включить уведомления на этом устройстве?</p>
+  <div class="acts"><button type="button" id="np-no">Не сейчас</button><button type="button" class="pri" id="np-yes">Да, включить</button></div></div></dialog>
+<dialog id="nidlg" class="small"><div class="hdw">
+  <h2 id="ni-t">Как включить уведомления</h2>
+  <p class="sm" id="ni-why" style="margin-top:0"></p>
+  <div id="ni-body"></div>
+  <div class="acts"><button type="button" id="ni-x">Закрыть</button><button type="button" class="pri" id="ni-re">Проверить ещё раз</button></div></div></dialog>
 <dialog id="gsdlg" class="small"><div class="hdw">
   <h2>Перейти на сайт?</h2>
   <p class="sm">Откроется главная страница сайта в новой вкладке. Кабинет останется открытым.</p>
@@ -1393,23 +1414,56 @@ function ntfList(){if(!ntfOn()||!Array.isArray(REFS))return[];const E=[],T=x=>Da
   for(const [c,L] of Object.entries(paid)){L.sort((p,q)=>p-q);const a=R(c);L.forEach((t,k)=>{if((k+1)%3===0)E.push({t:t+1,i:'%',id:a&&a.id,tx:`Скидка выросла: <b>${N(c)}</b> — +5% за ${k+1} друзей`,sm:'итог с учётом максимума — в карточке студента'})})}
   const cl=ntfClr();return E.filter(e=>e.t&&e.t>cl&&e.t<=Date.now()+6e4).sort((p,q)=>q.t-p.t).slice(0,40)}
 const nAgo=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<1)return 'только что';if(m<60)return m+' мин назад';const h=Math.round(m/60);if(h<24)return h+' ч назад';const d=new Date(t);return d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+', '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})};
-function ntfRender(){const b=$('nbd');if(!b)return;const L=ntfList(),sn=ntfSeen(),n=L.filter(e=>e.t>sn).length;b.hidden=!n;b.textContent=n>9?'9+':n;$('ntf').title=n?'Уведомления: новых — '+n:'Уведомления';
-  if($('npan').hidden)return;$('nps').textContent=ntfOn()?'Реферальная программа':'выключены';$('nclr').hidden=!L.some(e=>e.t<=NSHOW);
-  $('npl').innerHTML=!ntfOn()?`<div class="npe">Уведомления о реферальной программе выключены.<br>Включить: Меню → Настройки → Уведомления.</div>`:!Array.isArray(REFS)?`<div class="npe">Реферальная программа ещё не подключена в базе.</div>`:!L.length?`<div class="npe">Пока ничего нового.<br>Здесь появятся приглашения друзей, ответы на них и первые оплаты.</div>`:
+function ntfRender(){const b=$('nbd');if(!b)return;const L=ntfList();try{npTick(L)}catch(e){}const sn=ntfSeen(),n=L.filter(e=>e.t>sn).length;b.hidden=!n;b.textContent=n>9?'9+':n;$('ntf').title=n?'Уведомления: новых — '+n:'Уведомления';
+  if($('npan').hidden)return;$('nclr').hidden=!L.some(e=>e.t<=NSHOW);
+  $('npl').innerHTML=!ntfOn()?`<div class="npe">Уведомления о реферальной программе выключены.<br>Включить: Меню → Настройки → Уведомления.</div>`:!Array.isArray(REFS)?`<div class="npe">Реферальная программа ещё не подключена в базе.</div>`:!L.length?`<div class="npe">Тут ничего нового</div>`:
     L.map(e=>`<button type="button" class="ni${e.t>NSHOW?' un':''}"${e.id?` data-nid="${esc(e.id)}"`:''}><span class="nic" aria-hidden="true">${e.i}</span><span>${e.tx}${e.sm?`<small>${esc(e.sm)} · ${esc(nAgo(e.t))}</small>`:`<small>${esc(nAgo(e.t))}</small>`}</span></button>`).join('')}
 var NSHOW=0;
 async function nSeenNow(){const t=Date.now();try{localStorage.setItem(NSK(),String(t))}catch{}if(!RO&&hasSet)try{await saveSettings({...CFG,ntfSeen:t})}catch{}ntfRender()}
 const nOpen=o=>{const P=$('npan');P.hidden=!o;$('ntf').setAttribute('aria-expanded',o);if(o){mOpen(false);oOpen(false);NSHOW=ntfSeen();ntfRender();
   // на узком экране список не должен уходить за левый край
   P.style.right='';const r=P.getBoundingClientRect();if(r.left<10)P.style.right=((parseFloat(getComputedStyle(P).right)||0)-(10-r.left))+'px';nSeenNow()}};
-$('ntf').addEventListener('click',e=>{e.stopPropagation();nOpen($('npan').hidden)});
+$('ntf').addEventListener('click',e=>{e.stopPropagation();if(!lsG('npAsked')){lsS('npAsked','1');nOpen(false);mOpen(false);$('npdlg').showModal();return}nOpen($('npan').hidden)});
+// ── Уведомления на устройстве (телефон, компьютер) ──
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),AND=/Android/i.test(navigator.userAgent);
+const STANDALONE=()=>!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
+const UK=k=>k+':'+((typeof user!=='undefined'&&user&&user.id)||'');
+const lsG=k=>{try{return localStorage.getItem(UK(k))}catch{return null}},lsS=(k,v)=>{try{v==null?localStorage.removeItem(UK(k)):localStorage.setItem(UK(k),v)}catch{}};
+// состояние: none — браузер не умеет; ios — нужен значок на экране «Домой»; denied — запрещено в настройках; on — включено; off — можно включить
+function npState(){if(IOS&&!STANDALONE())return 'ios';if(!('Notification' in window))return 'none';if(Notification.permission==='denied')return 'denied';if(Notification.permission==='granted'&&lsG('npOn')==='1')return 'on';return 'off'}
+let SWR=null;async function npSw(){if(SWR)return SWR;if(!('serviceWorker' in navigator))return null;try{SWR=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready}catch(e){SWR=null}return SWR}
+async function npShow(title,body,tag){try{const r=await npSw();if(r){await r.showNotification(title,{body,tag,icon:'icon-192.png',badge:'icon-192.png',data:{url:'./'}});return true}}catch{}try{const n=new Notification(title,{body,tag,icon:'icon-192.png'});n.onclick=()=>{window.focus();n.close()};return true}catch{return false}}
+async function npEnable(){const st=npState();if(st==='ios'||st==='none'||st==='denied'){npHelp(st);return}
+  let p='default';try{p=await Notification.requestPermission()}catch{}
+  if(p==='granted'){lsS('npOn','1');lsS('npLast',String(Date.now()));await npSw();await npShow('Уведомления включены','Теперь движения по реферальной программе будут приходить сюда.','np-test');toast('Уведомления на этом устройстве включены');}
+  else if(p==='denied'){npHelp('denied')}
+  else toast('Уведомления не включены. Включить можно позже: Меню → Настройки → Уведомления');
+  if($('cfdlg').open&&cfTab==='ntf')renderCf()}
+function npHelp(st){st=st||npState();const how=(t,L)=>`<h3 class="nih">${t}</h3><ol class="niol">${L.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+  const iosAdd=how('iPhone и iPad',['Откройте кабинет в <b>Safari</b>.','Нажмите «Поделиться» (квадрат со стрелкой вверх) → <b>«На экран «Домой»»</b> → «Добавить».','Откройте кабинет <b>со значка на экране «Домой»</b> и войдите.','Нажмите колокольчик → «Да, включить» → «Разрешить».','Нужен iOS 16.4 или новее (Настройки → Основные → Об этом устройстве).']);
+  const iosDen=how('iPhone и iPad — если уже запретили',['Настройки iPhone → <b>Уведомления</b>.','Найдите <b>«Учёт студентов»</b> и включите «Допуск уведомлений».']);
+  const and=how('Android (Chrome)',['Нажмите значок слева от адреса сайта (замок или настройки) → <b>«Разрешения»</b> / «Настройки сайтов».','<b>Уведомления</b> → «Разрешить».','Если не помогло: Настройки телефона → Приложения → <b>Chrome</b> → Уведомления → включить.','Вернитесь в кабинет и нажмите «Проверить ещё раз».']);
+  const pc=how('Компьютер (Chrome, Edge, Яндекс)',['Нажмите значок слева от адреса сайта (замок или настройки).','<b>Уведомления</b> → «Разрешить».','Обновите страницу и нажмите «Проверить ещё раз».']);
+  const first=IOS?(st==='ios'?iosAdd:iosDen):AND?and:pc,rest=[IOS?'':iosAdd,AND?'':and,(!IOS&&!AND)?'':pc].filter(Boolean).join('');
+  $('ni-t').textContent=st==='denied'?'Уведомления запрещены':'Как включить уведомления';
+  $('ni-why').textContent=st==='ios'?'На iPhone сайт может присылать уведомления, только если его добавить на экран «Домой» и открыть оттуда.':st==='denied'?'Уведомления для этого сайта запрещены в настройках, поэтому кабинет не может спросить ещё раз. Разрешить можно вручную:':st==='none'?'Этот браузер не умеет показывать уведомления от сайтов. Откройте кабинет в Chrome, Edge или Safari (на iPhone — со значка на экране «Домой»).':'Разрешите уведомления для этого сайта:';
+  $('ni-body').innerHTML=first+(rest?`<details><summary>Другие устройства</summary>${rest}</details>`:'');
+  if(!$('nidlg').open)$('nidlg').showModal()}
+$('ni-x').onclick=()=>$('nidlg').close();
+$('ni-re').onclick=async()=>{const st=npState();if(st==='off'&&'Notification' in window&&Notification.permission==='granted'){$('nidlg').close();await npEnable();return}if(st==='on'){$('nidlg').close();toast('Уведомления уже включены');return}if(st==='off'){$('nidlg').close();await npEnable();return}npHelp(st);toast(st==='denied'?'Пока запрещено — разрешите в настройках браузера и попробуйте снова':'Пока не получается — проверьте шаги выше')};
+$('np-no').onclick=e=>{e.stopPropagation();$('npdlg').close();nOpen(true)};
+$('np-yes').onclick=async e=>{e.stopPropagation();$('npdlg').close();await npEnable();if(!$('nidlg').open)nOpen(true)};
+// новые события, пока кабинет открыт в фоне (свёрнут или другая вкладка) — всплывающим уведомлением
+async function npTick(L){if(npState()!=='on'||!ntfOn())return;const last=+lsG('npLast')||Date.now();const N=L.filter(e=>e.t>last);if(!N.length)return;lsS('npLast',String(Math.max(...N.map(e=>e.t))));if(!document.hidden)return;
+  const txt=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
+  if(N.length>3)npShow('Учёт студентов',`Новых событий в реферальной программе: ${N.length}`,'np-many');else for(const e of N.reverse())await npShow('Реферальная программа',txt(e.tx),'np-'+e.t)}
 // «Очистить прочитанные»: убираем всё, что было прочитано до этого открытия; новые остаются
 $('nclr').addEventListener('click',async e=>{e.stopPropagation();const t=NSHOW;try{localStorage.setItem('ntfClr:'+((user&&user.id)||''),String(t))}catch{}if(!RO&&hasSet)try{await saveSettings({...CFG,ntfClr:t})}catch{}ntfRender()});
 $('npan').addEventListener('click',e=>{e.stopPropagation();const x=e.target.closest('[data-nid]');if(x){nOpen(false);openView(x.dataset.nid)}});
 document.addEventListener('click',e=>{if(!$('npan').hidden&&!e.target.closest('#ntfw'))nOpen(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('npan').hidden){nOpen(false);$('ntf').focus()}});
 // новые события от студентов приходят без перезагрузки: раз в 2 минуты, пока вкладка открыта
-setInterval(()=>{if(!document.hidden&&typeof user!=='undefined'&&user&&Array.isArray(REFS))loadRefs()},120000);
+setInterval(()=>{if((!document.hidden||npState()==='on')&&typeof user!=='undefined'&&user&&Array.isArray(REFS))loadRefs()},120000);
 // аватарка в шапке → сайт (с вопросом, если нажали случайно)
 {const g=$('gosite'),d=$('gsdlg');const ask=()=>d.showModal();g.addEventListener('click',ask);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ask()}});
   $('gs-stay').onclick=()=>d.close();$('gs-go').onclick=()=>{d.close();window.open('../','_blank','noopener')};d.addEventListener('click',e=>{if(e.target===d)d.close()})}
@@ -1848,7 +1902,8 @@ function renderCf(){
       <div class="sneedh"><b>Что нужно от студента</b>Включите тумблер у пункта — и каждый раз, когда студент на этом этапе, он автоматически увидит этот пункт в «Что нужно от вас». Ничего не включено — студент видит «На данном этапе ничего не требуется.» или вашу фразу (она в самом низу).</div>${x.need.map((n,i)=>`<div class="stp"><span>•</span><input data-sst="${esc(st.id)}|need|${i}" value="${esc(n.t)}" maxlength="80" placeholder="Например: Прислать замечания руководителя" aria-label="Пункт ${i+1}"><label class="sauto" title="Показывать студенту на этом этапе"><input type="checkbox" class="sw" data-sauto="${esc(st.id)}|${i}"${n.auto?' checked':''} aria-label="Показывать студенту на этом этапе"></label><button type="button" class="ghost" data-ssdel="${esc(st.id)}|need|${i}" aria-label="Убрать пункт">×</button></div>`).join('')}<button type="button" class="sm" data-ssadd="${esc(st.id)}|need">+ Пункт</button></details>`}).join('')+
       `<div class="sst snone"><div class="hd">Если ничего не включено</div><label>Студент видит в «Что нужно от вас»</label><input data-sx="none" value="${esc(SD.stud.none)}" maxlength="120" placeholder="${esc(STUD.NONE)}"></div>`}
   if(cfTab==='ntf')h=`<div class="sst"><div class="hd">Уведомления в кабинете</div>
-    <label class="swr"><span class="swt"><b>Уведомлять о движениях в реферальной программе</b><small>Колокольчик вверху: кто кого пригласил, кто подтвердил или отклонил, сгоревшие приглашения, первые оплаты друзей и рост скидок</small></span><input type="checkbox" class="sw" data-b="ntfRef"${SD.ntfRef!==false?' checked':''}></label></div>`;
+    <label class="swr"><span class="swt"><b>Уведомлять о движениях в реферальной программе</b><small>Колокольчик вверху: кто кого пригласил, кто подтвердил или отклонил, сгоревшие приглашения, первые оплаты друзей и рост скидок</small></span><input type="checkbox" class="sw" data-b="ntfRef"${SD.ntfRef!==false?' checked':''}></label></div>
+    <div class="sst"><div class="hd">На этом устройстве</div><p class="cfhelp" style="margin:0">Всплывающие уведомления на этом телефоне или компьютере. У каждого устройства — своя настройка.</p>${(st=>`<div class="npdev"><span class="swt"><b>${({on:'Включены',off:'Выключены',denied:'Запрещены в настройках браузера',ios:'Нужен значок на экране «Домой»',none:'Этот браузер не умеет'})[st]}</b><small>${({on:'Новые события приходят всплывающим уведомлением',off:'Нажмите «Включить» и разрешите уведомления',denied:'Кабинет не может спросить ещё раз — разрешить можно вручную',ios:'На iPhone уведомления работают только у кабинета, добавленного на экран «Домой»',none:'Откройте кабинет в Chrome, Edge или Safari'})[st]}</small></span><span class="b2">${st==='on'?'<button type="button" data-np="test">Проверить</button><button type="button" data-np="off">Выключить</button>':st==='off'?'<button type="button" class="pri" data-np="on">Включить</button>':'<button type="button" class="pri" data-np="help">Как включить</button>'}</span></div>`)(npState())}</div>`;
   if(cfTab==='other')h=`<div class="cfo">
     <label>Сколько дней считать срочным<select data-o="urgentDays">${[3,5,7,10,14].map(n=>`<option value="${n}"${+SD.urgentDays===n?' selected':''}>${n} дней</option>`).join('')}</select></label>
     <label>Быстрый срок сдачи (кнопка у поля «Срок сдачи работы»)<input type="date" data-os="quickDue" value="${esc(SD.quickDue||'')}"></label>
@@ -1909,6 +1964,8 @@ function cfClose(){if(CFDIRTY&&!confirm('Есть несохранённые и�
 $('cf-cancel').addEventListener('click',cfClose);$('cf-x').addEventListener('click',cfClose);
 $('cfdlg').addEventListener('cancel',e=>{if(CFDIRTY){e.preventDefault();cfClose()}});
 $('cfbody').addEventListener('input',()=>CFDIRTY=true);$('cfbody').addEventListener('change',e=>{if(!e.target.closest('[data-fren]'))CFDIRTY=true});
+$('cfbody').addEventListener('click',async e=>{const b=e.target.closest('[data-np]');if(!b)return;const a=b.dataset.np;
+  if(a==='on')await npEnable();else if(a==='help')npHelp();else if(a==='test'){if(!await npShow('Проверка','Так будут выглядеть уведомления кабинета.','np-test'))npHelp()}else if(a==='off'){lsS('npOn',null);toast('Уведомления на этом устройстве выключены');renderCf()}});
 $('cfbody').addEventListener('click',e=>{if(e.target.closest('[data-cadd],[data-cdel],[data-cup],[data-cdn],[data-ssadd],[data-ssdel],[data-smv],#cf-photo-rm'))CFDIRTY=true});
 $('cfdlg').addEventListener('close',()=>{let ch=0;for(const k of NWSEEN)if(nwOn(k)){try{localStorage.setItem('nw:'+k,'1')}catch{}ch=1}NWSEEN.clear();if(ch)nwPaint()});
 nwPaint();
