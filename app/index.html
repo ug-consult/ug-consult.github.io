@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261219161707">
+<meta name="build" content="20261219162127">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -157,6 +157,12 @@ tbody tr:last-child td{border-bottom:0}
 .mwho{display:flex;gap:10px;align-items:center;padding:4px 8px 10px;border-bottom:1px solid var(--line);margin-bottom:4px;font-size:14px;color:#e6eaf2;word-break:break-all}
 .mwho svg{width:22px;height:18px;flex:none}
 .mwho small{display:block;font-size:12px;color:#9aa5bb}
+#ntf{position:relative}.nbd{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#e8735f;color:#fff;font:700 11.5px/20px "PT Sans",sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--bg,#0b0a08)}.nbd[hidden]{display:none}
+.npan{width:min(360px,calc(100vw - 24px));padding:12px 10px}.nph{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2px 8px 10px;border-bottom:1px solid var(--line)}.nph b{font-size:16px;color:var(--ink)}.nph small{font-size:12px;color:var(--mut)}
+.npl{display:flex;flex-direction:column;gap:2px;max-height:min(60vh,440px);overflow-y:auto;overscroll-behavior:contain;margin-top:6px}
+.npan .ni{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:9px 8px;border-radius:12px;cursor:pointer;font-size:14px;line-height:1.35;color:var(--mut)}.npan .ni:hover,.npan .ni:focus-visible{background:rgba(216,178,103,.07)}
+.npan .ni b{color:var(--ink);font-weight:600}.npan .ni small{display:block;font-size:12px;margin-top:3px;color:var(--mut);opacity:.8}.npan .ni .nic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:rgba(216,178,103,.1);color:var(--gold2,#f2d898)}
+.npan .ni.un{background:rgba(216,178,103,.05)}.npan .ni.un .nic{box-shadow:0 0 0 2px rgba(232,115,95,.7)}.npe{padding:22px 10px;text-align:center;color:var(--mut);font-size:14px;line-height:1.45}
 .mwho>span{flex:1;min-width:0}.mpan .mwho #help{flex:none;width:36px!important;min-height:36px!important;height:36px;padding:0;border-radius:11px;margin-left:auto;justify-content:center}.mpan .mwho #help .ic{width:18px;height:18px}
 @media(max-width:700px){.acts{width:100%}.acts #add{flex:1}#mbtn .ml{display:none}#mbtn{min-width:52px;justify-content:center}}
 .foot{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;margin-top:22px;font-size:14px;color:#c9d0de}
@@ -575,7 +581,7 @@ button.kpi b,button.kpi svg{transform:translateZ(30px)}
 button.kpi svg{transition:filter .4s!important}
 button.kpi:hover svg{filter:drop-shadow(0 0 10px rgba(255,232,175,1)) drop-shadow(0 0 32px rgba(225,185,110,.8))!important}
 /* кнопки: магнит + блик */
-#add,#mbtn,#site,#help,#obtn{transition:box-shadow .3s,background .3s,border-color .3s!important;transform:none!important}
+#add,#mbtn,#site,#help,#obtn,#ntf{transition:box-shadow .3s,background .3s,border-color .3s!important;transform:none!important}
 #add{position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(217,180,106,.3)!important}
 #add:hover{box-shadow:0 14px 44px rgba(240,200,120,.55)!important}
 #add::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:glint 5s ease-in-out 2s infinite}
@@ -642,7 +648,7 @@ html.light .pc .pv{color:#3a3f47}
 html.light .warnbox{background:rgba(242,196,107,.15)}
 #nlist .nrow{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}#nlist .nrow b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nlist .nrow.on{background:rgba(216,178,103,.08)}.nh{margin:26px 0 6px;font-size:18px}.nck{display:flex!important;flex-direction:row!important;align-items:center;gap:10px}.nck input{width:18px;height:18px;flex:none}
 .nimw{display:grid;gap:8px}.nlb{font-size:14px}.nimgs{display:flex;flex-wrap:wrap;gap:10px}.nimgs:empty{display:none}.nim{position:relative;width:92px;height:92px;border-radius:12px;background:#0b0b0a center/cover;border:1px solid var(--line);cursor:pointer}.nim.cv{outline:2px solid #e2bd72;outline-offset:2px}.nim.cv:after{content:"обложка";position:absolute;left:4px;bottom:4px;font-size:10px;background:rgba(0,0,0,.7);color:#f2d898;border-radius:6px;padding:1px 5px}.nim button{position:absolute;right:-8px;top:-8px;width:26px;height:26px;min-height:0;padding:0;border-radius:50%;font-size:13px;line-height:1}.nim.up{opacity:.5;cursor:wait}.naddimg{display:inline-flex!important;flex-direction:row!important;align-items:center;justify-content:center;min-height:44px;border:1px dashed var(--line);border-radius:12px;padding:0 16px;cursor:pointer;width:max-content}.naddimg.off{opacity:.4;pointer-events:none}
-#site,#help,#obtn{display:inline-flex;cursor:pointer;font:inherit;align-items:center;justify-content:center;width:46px;min-height:46px;border-radius:14px;border:1px solid rgba(217,180,106,.45);background:var(--btn,rgba(11,22,48,.85));color:var(--gold2,#f0d595);backdrop-filter:blur(10px);box-shadow:0 0 18px rgba(220,182,108,.12);text-decoration:none;flex:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}#site:hover,#help:hover,#obtn:hover{transform:translateY(-2px);box-shadow:0 0 24px rgba(220,182,108,.3)}#site .ic,#help .ic,#obtn .ic{width:20px;height:20px}
+#site,#help,#obtn,#ntf{display:inline-flex;cursor:pointer;font:inherit;align-items:center;justify-content:center;width:46px;min-height:46px;border-radius:14px;border:1px solid rgba(217,180,106,.45);background:var(--btn,rgba(11,22,48,.85));color:var(--gold2,#f0d595);backdrop-filter:blur(10px);box-shadow:0 0 18px rgba(220,182,108,.12);text-decoration:none;flex:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}#site:hover,#help:hover,#obtn:hover{transform:translateY(-2px);box-shadow:0 0 24px rgba(220,182,108,.3)}#site .ic,#help .ic,#obtn .ic{width:20px;height:20px}
 /* оформление как на сайте: графит + золото; светлая — белая с чёрными кнопками */
 :root{--bodybg:radial-gradient(ellipse 60% 38% at 50% -6%,rgba(255,160,70,.2),rgba(255,160,70,.05) 55%,transparent 78%),radial-gradient(ellipse 45% 35% at 95% 8%,rgba(255,255,255,.04),transparent 70%),linear-gradient(180deg,#1a1918,#121211 50%,#0b0b0a)!important;--ink:#f1eadb!important;--mut:#aaa49a!important;--line:rgba(216,178,103,.3)!important;--line2:rgba(230,220,200,.12)!important;--card:linear-gradient(180deg,rgba(46,44,41,.6),rgba(24,23,21,.7))!important;--card2:linear-gradient(180deg,rgba(40,38,35,.55),rgba(20,19,18,.65))!important;--inset:rgba(10,10,9,.5)!important;--btn:rgba(20,19,18,.75)!important;--inp:rgba(10,10,9,.6)!important;--dlg:linear-gradient(180deg,#22201d,#141312)!important;--solid:#1c1b19!important;--bg:#121211!important}
 body{font-family:"PT Sans",system-ui,sans-serif!important;background:var(--bodybg)!important;background-color:#121211!important}
@@ -748,6 +754,8 @@ html.light .waves{display:none!important}
       <div><h1 id="h-title">Учёт студентов</h1><p class="tag2" id="h-sub">Консультации студентов уголовного профиля</p><p class="sub" id="sub" hidden></p></div></div>
     <div class="acts">
       <button class="gold" id="add"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить студента</button>
+      <div class="menu" id="ntfw"><button id="ntf" type="button" title="Уведомления" aria-label="Уведомления" aria-haspopup="true" aria-expanded="false" aria-controls="npan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="nbd" id="nbd" hidden></i></button>
+        <div class="mpan npan" id="npan" hidden><div class="nph"><b>Уведомления</b><small id="nps">Реферальная программа</small></div><div class="npl" id="npl"></div></div></div>
 <div class="menu" id="ownw" hidden><button id="obtn" type="button" title="Для владельца: новости и коллеги" aria-label="Для владельца" aria-haspopup="true" aria-expanded="false" aria-controls="opan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/></svg></button>
         <div class="mpan" id="opan" hidden><div class="mwho"><span><small>Только в вашем кабинете</small><span>Для владельца</span></span></div><button id="x-news"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Новости на сайте</button><button id="x-team" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.8.2 5 2.5 5 5.8"/></svg>Коллеги и доступ</button><label class="otg" title="Кастомный (новогодний) стиль сам включается на сайте и на странице студента с 15 декабря по 15 января. В кабинетах каждый включает его сам в «Оформлении»"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 12.5v6M9.4 14l5.2 3M9.4 17l5.2-3"/></svg><span>Кастомный стиль<small>на сайте, с 15 декабря по 15 января</small></span><input type="checkbox" class="sw" id="x-nyauto"></label></div></div>
       <div class="menu">
@@ -1171,8 +1179,8 @@ const dlab=d=>{const n=days(d);return n===null?'':n<0?`<span class="late">про
 const stL=r=>{const off=STUD.kindOff(CFG.stud,r.kind);return STUD.sortKind(CFG.stud,r.kind,ST.filter(s=>!off.includes(s[0])||s[0]===r.status),s=>s[0])};
 // реферальная программа (update6.sql): приглашения студентов друг друга и скидка
 let REFS=null,hasMg=false;
-function refSw(){const w=$('x-refb');if(!w)return;w.hidden=REFS===null;$('x-refset').hidden=REFS===null||!CFG.ref;$('x-ref').checked=!!CFG.ref;$('x-refs').textContent=CFG.ref?'Студенты видят скидки':'Студенты не видят'}
-async function loadRefs(){try{const pm=await sb.from('students').select('id,ref_mg').limit(1);hasMg=!pm.error;const q=await sb.from('refs').select('id,from_code,to_code,status,created_at');REFS=q.error?null:q.data||[]}catch{REFS=null}refSw();if($('vdlg').open)renderView()}
+function refSw(){ntfRender();const w=$('x-refb');if(!w)return;w.hidden=REFS===null;$('x-refset').hidden=REFS===null||!CFG.ref;$('x-ref').checked=!!CFG.ref;$('x-refs').textContent=CFG.ref?'Студенты видят скидки':'Студенты не видят'}
+async function loadRefs(){try{const pm=await sb.from('students').select('id,ref_mg').limit(1);hasMg=!pm.error;const q=await sb.from('refs').select('id,from_code,to_code,status,created_at,decided_at');REFS=q.error?null:q.data||[]}catch{REFS=null}refSw();if($('vdlg').open)renderView()}
 $('vbody').addEventListener('click',async e=>{const b=e.target.closest('[data-refdel]');if(!b)return;
   if(!confirm('Отменить это приглашение? Оно перестанет засчитываться, а этот студент не сможет пригласить этого друга повторно.'))return;
   try{const{error}=await sb.from('refs').update({status:'del',decided_at:new Date().toISOString()}).eq('id',+b.dataset.refdel||b.dataset.refdel);if(error)throw error;await loadRefs();toast('Приглашение отменено')}catch(x){oops(x)}});
@@ -1287,6 +1295,7 @@ function renderFolders(){
   $('folders').innerHTML=it('all','Все студенты',mr.length,false)+folders.map(f=>it(f.id,f.name,cnt(f.id),true)).join('')+(folders.length&&none?it('none','Без папки',none,false):'');
 }
 function render(){
+  try{ntfRender()}catch(e){}
   renderFolders();
   const scope=rows.filter(inFolder);
   const active=scope.filter(r=>!isArc(r));
@@ -1358,6 +1367,36 @@ function renderUrgent(scope){
   const mo=d=>pd(d).toLocaleDateString('ru-RU',{month:'short'}).replace('.','');
   $('ubox').innerHTML=g.filter(x=>x[2].length).map(([c,t,l])=>`<div class="ug"><h3 class="ugh ${c}">${t}<span>${l.length}</span></h3><div class="tbl ul">${srt(l).map(e=>`<div class="ui" data-id="${esc(e.r.id)}" tabindex="0"><span class="udate">${e.d?`<b>${pd(e.d).getDate()}</b><small>${esc(mo(e.d))}</small>`:'<b>—</b>'}</span><div><div class="nm">${esc(e.r.name)}${ktag(e.r)}</div>${links(e.r.contact)?`<div class="qa uqa">${links(e.r.contact)}</div>`:''}<div class="what${e.fixall||e.pdf?' fx':''}">${esc(e.text)}</div></div><div class="udesc">${e.fixall?(e.sub?`<div class="sm">${esc(e.sub)}</div>`:''):udesc(e)}</div><div class="ur">${e.d?dlab(e.d):''}${e.pdf?`<button data-pdfok="${esc(e.r.id)}" title="ПДФ собран — статус станет «Готовится к защите», студент останется в работе">✓ ПДФ собран</button>`:e.fixall?`<button data-fall="${esc(e.r.id)}">✓ Закрыть все правки</button>`:e.step?(e.pay&&days(e.d)<=0?`<button data-pmove="${esc(e.r.id)}" title="Перенести срок оплаты на неделю">+7 дней</button>`:'')+`<button data-sdone="${esc(e.r.id)}" data-sid="${esc(e.id)}">✓ Готово</button>`:e.work?`<span class="ubt"><button data-sent="${esc(e.r.id)}" title="${BIG(e.r.kind)?'Работа отправлена студенту — статус «Ждём ответ», строка уйдёт из срочных':'Работа сдана — студент уйдёт в архив (если нет долга и открытых правок)'}">✓ Отправлено</button><button data-wdone="${esc(e.r.id)}" title="Работа полностью сдана — студент уйдёт в архив">✓ Сдано</button></span>`:''}</div></div>`).join('')}</div></div>`).join('');
 }
+// ── Уведомления: движения по реферальной программе. Собираются из приглашений (refs) и первых оплат друзей ──
+const ntfOn=()=>CFG.ntfRef!==false;
+const NSK=()=>'ntfSeen:'+((typeof user!=='undefined'&&user&&user.id)||'');
+function ntfSeen(){let l=0;try{l=+localStorage.getItem(NSK())||0}catch{}const v=Math.max(+CFG.ntfSeen||0,l);return v||Date.now()-7*864e5}
+function ntfList(){if(!ntfOn()||!Array.isArray(REFS))return[];const E=[],T=x=>Date.parse(x||'')||0,R=c=>rows.find(y=>y.scode===c),N=c=>{const r=R(c);return r?esc(String(r.name).split(/\s+/).slice(0,2).join(' ')):'студент с кодом '+esc(c)};const paid={};
+  for(const x of REFS){const A=N(x.from_code),B=N(x.to_code),a=R(x.from_code),b=R(x.to_code);
+    const W=x.status==='wait'&&!refExp(x),pd=b&&b.payments.some(p=>+p.sum>0);
+    if(x.status!=='del')E.push({t:T(x.created_at),i:'✉',id:a&&a.id,tx:`Новое приглашение: <b>${A}</b> → <b>${B}</b>`,sm:W?'ждём, когда друг подтвердит у себя в кабинете':''});
+    if(x.status==='ok'&&x.decided_at)E.push({t:T(x.decided_at),i:'✓',id:b&&b.id,tx:`<b>${B}</b> подтверждает приглашение. Пригласил(а): <b>${A}</b>`,sm:pd?'':'засчитается после первой оплаты друга'});
+    if(x.status==='no'&&x.decided_at)E.push({t:T(x.decided_at),i:'✕',id:b&&b.id,tx:`<b>${B}</b> отклоняет приглашение. Пригласил(а): <b>${A}</b>`});
+    if(x.status==='exp'||refExp(x))E.push({t:x.decided_at?T(x.decided_at):T(x.created_at)+14*864e5,i:'⌛',id:a&&a.id,tx:`Приглашение сгорело: <b>${A}</b> → <b>${B}</b>`,sm:'друг не ответил за 14 дней'});
+    if(x.status==='ok'&&b){const d=b.payments.filter(p=>+p.sum>0&&p.d).map(p=>p.d).sort()[0];if(d){const t=Math.max(T(d+'T12:00:00'),T(x.decided_at));E.push({t:t+1,i:'₽',id:a&&a.id,tx:`Первая оплата: <b>${B}</b>. Друг засчитан — <b>${A}</b>`});(paid[x.from_code]=paid[x.from_code]||[]).push(t)}}}
+  for(const [c,L] of Object.entries(paid)){L.sort((p,q)=>p-q);const a=R(c);L.forEach((t,k)=>{if((k+1)%3===0)E.push({t:t+1,i:'%',id:a&&a.id,tx:`Скидка выросла: <b>${N(c)}</b> — +5% за ${k+1} друзей`,sm:'итог с учётом максимума — в карточке студента'})})}
+  return E.filter(e=>e.t&&e.t<=Date.now()+6e4).sort((p,q)=>q.t-p.t).slice(0,40)}
+const nAgo=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<1)return 'только что';if(m<60)return m+' мин назад';const h=Math.round(m/60);if(h<24)return h+' ч назад';const d=new Date(t);return d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+', '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})};
+function ntfRender(){const b=$('nbd');if(!b)return;const L=ntfList(),sn=ntfSeen(),n=L.filter(e=>e.t>sn).length;b.hidden=!n;b.textContent=n>9?'9+':n;$('ntf').title=n?'Уведомления: новых — '+n:'Уведомления';
+  if($('npan').hidden)return;$('nps').textContent=ntfOn()?'Реферальная программа':'выключены';
+  $('npl').innerHTML=!ntfOn()?`<div class="npe">Уведомления о реферальной программе выключены.<br>Включить: Меню → Настройки → Уведомления.</div>`:!Array.isArray(REFS)?`<div class="npe">Реферальная программа ещё не подключена в базе.</div>`:!L.length?`<div class="npe">Пока ничего нового.<br>Здесь появятся приглашения друзей, ответы на них и первые оплаты.</div>`:
+    L.map(e=>`<button type="button" class="ni${e.t>NSHOW?' un':''}"${e.id?` data-nid="${esc(e.id)}"`:''}><span class="nic" aria-hidden="true">${e.i}</span><span>${e.tx}${e.sm?`<small>${esc(e.sm)} · ${esc(nAgo(e.t))}</small>`:`<small>${esc(nAgo(e.t))}</small>`}</span></button>`).join('')}
+var NSHOW=0;
+async function nSeenNow(){const t=Date.now();try{localStorage.setItem(NSK(),String(t))}catch{}if(!RO&&hasSet)try{await saveSettings({...CFG,ntfSeen:t})}catch{}ntfRender()}
+const nOpen=o=>{const P=$('npan');P.hidden=!o;$('ntf').setAttribute('aria-expanded',o);if(o){mOpen(false);oOpen(false);NSHOW=ntfSeen();ntfRender();
+  // на узком экране список не должен уходить за левый край
+  P.style.right='';const r=P.getBoundingClientRect();if(r.left<10)P.style.right=((parseFloat(getComputedStyle(P).right)||0)-(10-r.left))+'px';nSeenNow()}};
+$('ntf').addEventListener('click',e=>{e.stopPropagation();nOpen($('npan').hidden)});
+$('npan').addEventListener('click',e=>{e.stopPropagation();const x=e.target.closest('[data-nid]');if(x){nOpen(false);openView(x.dataset.nid)}});
+document.addEventListener('click',e=>{if(!$('npan').hidden&&!e.target.closest('#ntfw'))nOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('npan').hidden){nOpen(false);$('ntf').focus()}});
+// новые события от студентов приходят без перезагрузки: раз в 2 минуты, пока вкладка открыта
+setInterval(()=>{if(!document.hidden&&typeof user!=='undefined'&&user&&Array.isArray(REFS))loadRefs()},120000);
 // аватарка в шапке → сайт (с вопросом, если нажали случайно)
 {const g=$('gosite'),d=$('gsdlg');const ask=()=>d.showModal();g.addEventListener('click',ask);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ask()}});
   $('gs-stay').onclick=()=>d.close();$('gs-go').onclick=()=>{d.close();window.open('../','_blank','noopener')};d.addEventListener('click',e=>{if(e.target===d)d.close()})}
@@ -1767,7 +1806,7 @@ $('ff-cancel').addEventListener('click',()=>$('fdlg').close());
 // ---------- окно настроек ----------
 let SD=null,cfTab='kinds';
 let CFANIM=false;
-const CFT=[['kinds','Типы работ'],['statuses','Статусы'],['fixes','Шаблоны правок'],['msgs','Сообщения'],['folders','Папки'],['stud','Для студентов'],['look','Оформление'],['other','Прочее']];
+const CFT=[['kinds','Типы работ'],['statuses','Статусы'],['fixes','Шаблоны правок'],['msgs','Сообщения'],['folders','Папки'],['stud','Для студентов'],['look','Оформление'],['ntf','Уведомления'],['other','Прочее']];
 const cfList=()=>cfTab==='kinds'?SD.kinds:cfTab==='statuses'?SD.statuses:cfTab==='fixes'?SD.fixTpl:cfTab==='msgs'?SD.msgTpl:null;
 const cfBtns=(i,del=true)=>`<div class="cfb"><button type="button" data-cup="${i}" aria-label="Выше" title="Выше">↑</button><button type="button" data-cdn="${i}" aria-label="Ниже" title="Ниже">↓</button>${del?`<button type="button" data-cdel="${i}" aria-label="Удалить" title="Удалить">×</button>`:'<span style="width:40px"></span>'}</div>`;
 function renderCf(){
@@ -1795,6 +1834,8 @@ function renderCf(){
       <label>Из чего состоит этап — студент видит списком</label>${L(st.id,'steps','Например: Поиск источников')}
       <div class="sneedh"><b>Что нужно от студента</b>Включите тумблер у пункта — и каждый раз, когда студент на этом этапе, он автоматически увидит этот пункт в «Что нужно от вас». Ничего не включено — студент видит «На данном этапе ничего не требуется.» или вашу фразу (она в самом низу).</div>${x.need.map((n,i)=>`<div class="stp"><span>•</span><input data-sst="${esc(st.id)}|need|${i}" value="${esc(n.t)}" maxlength="80" placeholder="Например: Прислать замечания руководителя" aria-label="Пункт ${i+1}"><label class="sauto" title="Показывать студенту на этом этапе"><input type="checkbox" class="sw" data-sauto="${esc(st.id)}|${i}"${n.auto?' checked':''} aria-label="Показывать студенту на этом этапе"></label><button type="button" class="ghost" data-ssdel="${esc(st.id)}|need|${i}" aria-label="Убрать пункт">×</button></div>`).join('')}<button type="button" class="sm" data-ssadd="${esc(st.id)}|need">+ Пункт</button></details>`}).join('')+
       `<div class="sst snone"><div class="hd">Если ничего не включено</div><label>Студент видит в «Что нужно от вас»</label><input data-sx="none" value="${esc(SD.stud.none)}" maxlength="120" placeholder="${esc(STUD.NONE)}"></div>`}
+  if(cfTab==='ntf')h=`<div class="sst"><div class="hd">Уведомления в кабинете</div>
+    <label class="swr"><span class="swt"><b>Уведомлять о движениях в реферальной программе</b><small>Колокольчик вверху: кто кого пригласил, кто подтвердил или отклонил, сгоревшие приглашения, первые оплаты друзей и рост скидок</small></span><input type="checkbox" class="sw" data-b="ntfRef"${SD.ntfRef!==false?' checked':''}></label></div>`;
   if(cfTab==='other')h=`<div class="cfo">
     <label>Сколько дней считать срочным<select data-o="urgentDays">${[3,5,7,10,14].map(n=>`<option value="${n}"${+SD.urgentDays===n?' selected':''}>${n} дней</option>`).join('')}</select></label>
     <label>Быстрый срок сдачи (кнопка у поля «Срок сдачи работы»)<input type="date" data-os="quickDue" value="${esc(SD.quickDue||'')}"></label>
@@ -1927,7 +1968,7 @@ function download(name,text,type){
 const oOpen=o=>{if(o&&window.NY)$('x-nyauto').checked=!!NY.auto;$('opan').hidden=!o;$('obtn').setAttribute('aria-expanded',o)};
 const dOpen=o=>{$('dsub').hidden=!o;$('x-data').setAttribute('aria-expanded',o)};
 const rOpen=o=>{$('rsub').hidden=!o;$('x-refb').setAttribute('aria-expanded',o)};
-const mOpen=o=>{$('mpan').hidden=!o;$('mbtn').setAttribute('aria-expanded',o);if(o)oOpen(false);else{dOpen(false);rOpen(false)}};
+const mOpen=o=>{$('mpan').hidden=!o;$('mbtn').setAttribute('aria-expanded',o);if(o){oOpen(false);if(!$('npan').hidden)nOpen(false)}else{dOpen(false);rOpen(false)}};
 $('obtn').addEventListener('click',e=>{e.stopPropagation();const o=$('opan').hidden;mOpen(false);oOpen(o)});
 $('opan').addEventListener('click',e=>{if(e.target.closest('button'))oOpen(false)});
 $('x-data').addEventListener('click',e=>{e.stopPropagation();dOpen($('dsub').hidden)});
