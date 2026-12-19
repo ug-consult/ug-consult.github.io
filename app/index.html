@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261218073543">
+<meta name="build" content="20261219161411">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -554,6 +554,7 @@ body::after{content:"";position:absolute;left:0;right:0;top:0;height:100vh;z-ind
 /* эмблема: вращающееся золотое кольцо */
 .brand{position:relative}
 .brand .emb{position:relative;z-index:1}
+#gosite{cursor:pointer;transition:transform .25s,box-shadow .25s}#gosite:hover{transform:scale(1.04)}#gosite:focus-visible{outline:2px solid var(--gold2,#f2d898);outline-offset:4px}
 .brand::before{content:"";position:absolute;left:calc(clamp(84px,10vw,128px)/-2 + clamp(84px,10vw,128px)/2 - 7px);top:50%;width:calc(clamp(84px,10vw,128px) + 14px);aspect-ratio:1;transform:translateY(-50%);border-radius:50%;
  background:conic-gradient(from var(--ang),transparent 0 55%,rgba(255,226,160,.0) 60%,#f7dc9c 78%,#fff3cf 82%,transparent 90%);
  -webkit-mask:radial-gradient(circle,transparent 61%,#000 62%,#000 68%,transparent 69%);mask:radial-gradient(circle,transparent 61%,#000 62%,#000 68%,transparent 69%);
@@ -742,11 +743,11 @@ html.light .waves{display:none!important}
 <div id="v-app" hidden>
 <header class="hero band"><div class="art" aria-hidden="true"></div><div class="wrap">
   <div class="top">
-    <div class="brand"><img class="emb" src="emblem.jpg" alt="" onerror="this.onerror=null;this.src='emblem.png';this.classList.add('flat')"><span class="div"></span>
+    <div class="brand"><img class="emb" id="gosite" role="button" tabindex="0" title="Открыть сайт" aria-label="Открыть сайт" src="emblem.jpg" alt="" onerror="this.onerror=null;this.src='emblem.png';this.classList.add('flat')"><span class="div"></span>
       <div><h1 id="h-title">Учёт студентов</h1><p class="tag2" id="h-sub">Консультации студентов уголовного профиля</p><p class="sub" id="sub" hidden></p></div></div>
     <div class="acts">
       <button class="gold" id="add"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить студента</button>
-      <a id="site" href="../" target="_blank" rel="noopener" title="Открыть сайт (главную страницу)" aria-label="Открыть сайт"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button id="help" type="button" title="Обучение: пройти подсказки заново" aria-label="Обучение"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.4"/><path d="M12 17h.01"/></svg></button><div class="menu" id="ownw" hidden><button id="obtn" type="button" title="Для владельца: новости и коллеги" aria-label="Для владельца" aria-haspopup="true" aria-expanded="false" aria-controls="opan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/></svg></button>
+      <button id="help" type="button" title="Обучение: пройти подсказки заново" aria-label="Обучение"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.4"/><path d="M12 17h.01"/></svg></button><div class="menu" id="ownw" hidden><button id="obtn" type="button" title="Для владельца: новости и коллеги" aria-label="Для владельца" aria-haspopup="true" aria-expanded="false" aria-controls="opan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/></svg></button>
         <div class="mpan" id="opan" hidden><div class="mwho"><span><small>Только в вашем кабинете</small><span>Для владельца</span></span></div><button id="x-news"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Новости на сайте</button><button id="x-team" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.8.2 5 2.5 5 5.8"/></svg>Коллеги и доступ</button><label class="otg" title="Кастомный (новогодний) стиль сам включается на сайте и на странице студента с 15 декабря по 15 января. В кабинетах каждый включает его сам в «Оформлении»"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 12.5v6M9.4 14l5.2 3M9.4 17l5.2-3"/></svg><span>Кастомный стиль<small>на сайте, с 15 декабря по 15 января</small></span><input type="checkbox" class="sw" id="x-nyauto"></label></div></div>
       <div class="menu">
         <button id="mbtn" aria-haspopup="true" aria-expanded="false" aria-controls="mpan" title="Меню"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="ml">Меню</span><i class="nw" data-nw="any" hidden>new</i></button>
@@ -949,6 +950,10 @@ html.light .waves{display:none!important}
   <p class="sm">Пишите так, как читается после «от»: «от <b>Марии Галкиной</b>». Оставьте пустым — галочки в карточке студента не будет.</p>
   <div class="acts"><span></span><div><button type="button" id="rfs-cancel">Отмена</button><button type="submit" class="pri">Сохранить</button></div></div>
 </form></dialog>
+<dialog id="gsdlg" class="small"><div class="hdw">
+  <h2>Перейти на сайт?</h2>
+  <p class="sm">Откроется главная страница сайта в новой вкладке. Кабинет останется открытым.</p>
+  <div class="acts"><button type="button" id="gs-stay">Остаться в кабинете</button><button type="button" class="pri" id="gs-go">Перейти на сайт</button></div></div></dialog>
 <dialog id="fdlg" class="small"><form id="ffrm" method="dialog">
   <h2 id="ft">Новая папка</h2>
   <label>Название<input id="ff-name" required autocomplete="off" placeholder="Например: Дипломы 2027"></label>
@@ -1352,6 +1357,11 @@ function renderUrgent(scope){
   const mo=d=>pd(d).toLocaleDateString('ru-RU',{month:'short'}).replace('.','');
   $('ubox').innerHTML=g.filter(x=>x[2].length).map(([c,t,l])=>`<div class="ug"><h3 class="ugh ${c}">${t}<span>${l.length}</span></h3><div class="tbl ul">${srt(l).map(e=>`<div class="ui" data-id="${esc(e.r.id)}" tabindex="0"><span class="udate">${e.d?`<b>${pd(e.d).getDate()}</b><small>${esc(mo(e.d))}</small>`:'<b>—</b>'}</span><div><div class="nm">${esc(e.r.name)}${ktag(e.r)}</div>${links(e.r.contact)?`<div class="qa uqa">${links(e.r.contact)}</div>`:''}<div class="what${e.fixall||e.pdf?' fx':''}">${esc(e.text)}</div></div><div class="udesc">${e.fixall?(e.sub?`<div class="sm">${esc(e.sub)}</div>`:''):udesc(e)}</div><div class="ur">${e.d?dlab(e.d):''}${e.pdf?`<button data-pdfok="${esc(e.r.id)}" title="ПДФ собран — статус станет «Готовится к защите», студент останется в работе">✓ ПДФ собран</button>`:e.fixall?`<button data-fall="${esc(e.r.id)}">✓ Закрыть все правки</button>`:e.step?(e.pay&&days(e.d)<=0?`<button data-pmove="${esc(e.r.id)}" title="Перенести срок оплаты на неделю">+7 дней</button>`:'')+`<button data-sdone="${esc(e.r.id)}" data-sid="${esc(e.id)}">✓ Готово</button>`:e.work?`<span class="ubt"><button data-sent="${esc(e.r.id)}" title="${BIG(e.r.kind)?'Работа отправлена студенту — статус «Ждём ответ», строка уйдёт из срочных':'Работа сдана — студент уйдёт в архив (если нет долга и открытых правок)'}">✓ Отправлено</button><button data-wdone="${esc(e.r.id)}" title="Работа полностью сдана — студент уйдёт в архив">✓ Сдано</button></span>`:''}</div></div>`).join('')}</div></div>`).join('');
 }
+// аватарка в шапке → сайт (с вопросом, если нажали случайно)
+{const g=$('gosite'),d=$('gsdlg');const ask=()=>d.showModal();g.addEventListener('click',ask);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ask()}});
+  $('gs-stay').onclick=()=>d.close();$('gs-go').onclick=()=>{d.close();window.open('../','_blank','noopener')};d.addEventListener('click',e=>{if(e.target===d)d.close()})}
+// разовая подсказка тем, кто привык к домику
+try{if(!localStorage.getItem('gsHint')){localStorage.setItem('gsHint','1');setTimeout(()=>toast('Кнопки «На сайт» больше нет: сайт открывается по нажатию на аватарку слева вверху'),2500)}}catch(e){}
 // ПДФ собран → «Готовится к защите» (статус создаётся сам, если его нет)
 async function pdfDone(id){const r=rows.find(x=>x.id===id);if(!r)return;
   let s=CFG.statuses.find(x=>/защит/i.test(x.name));
@@ -2028,7 +2038,7 @@ function tourSteps(){const ro=RO,L=[
  L.push({v:'cf',tab:'other',s:()=>{const x=document.querySelector('#cfbody [data-o="deposit"]');return x&&x.closest('label')},t:'Прочее',d:'Сумма брони, за сколько дней показывать сроки в «Срочных», порядок студентов и напоминание о копии. Не забудьте нажать «Сохранить».'});
  scCfSteps(L);
  if(ISOWN)L.push({s:'#obtn',t:'Для владельца',d:'Корона — только в вашем кабинете: «Новости на сайте», «Коллеги и доступ» и «Кастомный стиль» — новогоднее оформление на всём сайте с 15 декабря по 15 января. Коллеги этой кнопки не видят.'});
- L.push({s:'#site',t:'Главная сайта',d:'Эта кнопка открывает сайт в новой вкладке.'});L.push({s:'#help',t:'Обучение',d:'Кнопка с вопросом — обучение в любой момент: по всему кабинету или только «Что нового».'});
+ L.push({s:'#gosite',t:'Главная сайта',d:'Нажмите на аватарку — кабинет спросит «Перейти на сайт?», и сайт откроется в новой вкладке. Нажали случайно — «Остаться в кабинете».'});L.push({s:'#help',t:'Обучение',d:'Кнопка с вопросом — обучение в любой момент: по всему кабинету или только «Что нового».'});
  L.push({t:'Готово!',d:'Начните с кнопки «Добавить студента». Если что-то забудется — нажмите «?» вверху.',go:'Начать работу'});
  return L}
 function scSteps(L,opt){const ro=RO;
