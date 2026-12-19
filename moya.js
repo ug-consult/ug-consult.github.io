@@ -108,12 +108,12 @@ function render(){
   const d=D,statuses=Array.isArray(d.statuses)&&d.statuses.length?d.statuses:S.DEF_ST,cfg=S.studCfg(d.stud,statuses);
   const ws=d.works;if(cur>=ws.length)cur=0;
   const tabs=ws.length?`<div class="tabs" role="tablist">${ws.map((w,i)=>`<button type="button" class="tab${i===cur?' on':''}" role="tab" aria-selected="${i===cur}" data-w="${i}"><span class="ti">${w.kind==='vkr'||w.kind==='mag'?IC.vkr:IC.book}</span><span><b>${esc(w.kind_name||'Работа '+(i+1))}</b><small${w.status==='done'?' class="ok"':''}>${w.status==='done'?'✓ завершена':w.status==='drop'?'завершена':'<span class="dot"></span>в работе'}</small></span></button>`).join('')}</div>`:'';
-  $('s-card').innerHTML=`<div class="hi"><div><div class="ey">Ваш кабинет<span class="chip ecode">Код: <b>${esc(S.fmtCode(code))}</b></span></div><h1>${esc(greet())}, ${esc(d.first||d.name)}!</h1><p>${ws.length>1?'Вот как продвигаются ваши работы':'Вот как продвигается ваша работа'}</p></div>
+  $('s-card').innerHTML=`<div class="hi"><div><div class="ey"><span class="eyl">Ваш кабинет</span><span class="ecw"><span class="chip ecode">Код: <b>${esc(S.fmtCode(code))}</b></span>${d.ref?`<button type="button" class="chip ecode edisc${d.ref.in&&d.ref.in.status==='wait'?' ping':''}" id="discMore2"><b>${+d.ref.disc||0}%</b> Ваша скидка</button>`:''}</span></div><h1>${esc(greet())}, ${esc(d.first||d.name)}!</h1><p>${ws.length>1?'Вот как продвигаются ваши работы':'Вот как продвигается ваша работа'}</p></div>
   </div>
   <div class="trow">${tabs||'<div></div>'}${d.ref?`<div class="disc"><div class="dv"><b>${+d.ref.disc||0}<small>%</small></b></div><div class="dt"><p>На данный момент <b>${+d.ref.disc||0} %</b> составляет ваша персональная скидка</p><button type="button" id="discMore"${d.ref.in&&d.ref.in.status==='wait'?' class="ping"':''}>Реферальная программа</button></div></div>`:''}</div><div id="wb">${work(ws[cur],cfg,statuses)}</div>
   <div class="foot2">Этапы обновляются автоматически</div>`;
   $('s-ld').hidden=true;$('s-in').hidden=true;$('s-card').hidden=false;
-  document.body.classList.add('inn');if($('discMore'))$('discMore').onclick=()=>{refBody();$('dsd').showModal()};
+  document.body.classList.add('inn');for(const id of ['discMore','discMore2'])if($(id))$(id).onclick=()=>{refBody();$('dsd').showModal()};
   if(!reduce)requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.ring .pr').forEach(c=>{const t=c.getAttribute('stroke-dasharray').split(' ')[1];c.setAttribute('stroke-dasharray',c.dataset.to+' '+t)})));
 }
 $('s-card').addEventListener('click',e=>{const t=e.target.closest('[data-w]');if(!t||+t.dataset.w===cur)return;cur=+t.dataset.w;render()});

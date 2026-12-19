@@ -366,6 +366,9 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}body>
 .dso{margin:0 0 18px;padding:0;list-style:none;counter-reset:d;display:grid;gap:12px}.dso li{counter-increment:d;position:relative;padding-left:40px;color:#d8d2c6;line-height:1.45}.dso li:before{content:counter(d);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 14px "PT Sans";color:#1a1405;background:linear-gradient(180deg,#f2d898,#d2a957)}.dso b{color:var(--ink)}.dsn{font-size:14px;color:var(--mut)!important}.disc button.ping{position:relative;border-color:var(--gold);background:rgba(216,178,103,.12)}.disc button.ping:after{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:#e8735a;box-shadow:0 0 0 3px rgba(232,115,90,.25)}
 .rfin{border:1px solid var(--gold);border-radius:16px;padding:14px 16px;margin:0 0 16px;background:rgba(216,178,103,.1)}.rfin p{margin:0 0 12px;color:var(--ink)}.rfb{display:flex;gap:10px;flex-wrap:wrap}.rfb .b{min-height:42px;flex:1 1 160px}
 .rfok{margin:0 0 14px;color:#86d9a0}
+.ecw{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}.edisc{display:none;cursor:pointer;color:var(--gold2);font:inherit;font-size:12px;letter-spacing:0;text-transform:none;padding:4px 11px;position:relative;background:rgba(216,178,103,.08)}.edisc b{color:var(--gold2)}
+.edisc.ping:after{content:"";position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:#e8735a;box-shadow:0 0 0 3px rgba(232,115,90,.25)}
+@media(max-width:700px){.hi{padding-top:18px}.hi .ey{flex-direction:column;align-items:flex-start;gap:10px}.edisc{display:inline-flex;gap:4px;align-items:center}.trow .disc{display:none}}
 .hero2:has(>.lft){align-items:start}.lft{display:grid;justify-items:center;gap:14px}.rpay{width:190px;text-align:center;display:grid;gap:5px}.rpay small{font:700 11px "PT Sans";letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}.rpay b{font:700 19px/1.2 var(--serif);color:var(--gold2);white-space:nowrap}.rpay b i{font-style:normal;color:var(--mut);font-weight:400}.rpay span{font-size:12.5px;color:var(--mut)}.rpay .mini{margin:2px 0 0}
 .g2.even{grid-template-columns:repeat(2,minmax(0,1fr))}.g2.even.one{grid-template-columns:minmax(0,1fr)}.g2>.cd{display:flex;flex-direction:column}.cmt2 p{flex:1}.cmt2 .ctc{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-top:14px}.cmt2 .ctc .who{margin:0}.g2>.cmt2{margin:0}.cmt2 .b{white-space:nowrap;display:inline-flex;align-items:center;gap:8px}.cmt2 .b svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:760px){.g2.even{grid-template-columns:minmax(0,1fr)}.hero2:has(>.lft){align-items:center}.cmt2 .ctc{align-items:stretch}.cmt2 .ctc .b{width:100%}}
@@ -478,6 +481,6 @@ size();addEventListener('resize',size);if(!reduce)tick();
 </script>
 <script src="config.js"></script>
 <script src="stud.js?v=6"></script>
-<script src="moya.js?v=21"></script>
+<script src="moya.js?v=22"></script>
 <script src="ny.js?v=24" data-behind="#nav"></script>
 </body></html>
