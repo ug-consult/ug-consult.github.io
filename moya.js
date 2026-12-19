@@ -114,8 +114,13 @@ function render(){
   <div class="foot2">Этапы обновляются автоматически</div>`;
   $('s-ld').hidden=true;$('s-in').hidden=true;$('s-card').hidden=false;
   document.body.classList.add('inn');for(const id of ['discMore','discMore2'])if($(id))$(id).onclick=()=>{refBody();$('dsd').showModal()};
+  fitH();
   if(!reduce)requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.ring .pr').forEach(c=>{const t=c.getAttribute('stroke-dasharray').split(' ')[1];c.setAttribute('stroke-dasharray',c.dataset.to+' '+t)})));
 }
+// телефон: заголовок «Сейчас» уменьшается, пока не влезет в одну строку (не мельче 17px, иначе переносится)
+function fitH(){const h=document.querySelector('#s-card .nowh h2');if(!h)return;h.style.fontSize='';h.style.whiteSpace='';if(innerWidth>760)return;
+  h.style.whiteSpace='nowrap';let f=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth&&f>17){f-=.5;h.style.fontSize=f+'px'}if(h.scrollWidth>h.clientWidth)h.style.whiteSpace=''}
+addEventListener('resize',()=>{clearTimeout(fitH.t);fitH.t=setTimeout(fitH,120)});
 $('s-card').addEventListener('click',e=>{const t=e.target.closest('[data-w]');if(!t||+t.dataset.w===cur)return;cur=+t.dataset.w;render()});
 $('sc').addEventListener('input',e=>{const c=clean(e.target.value).slice(0,8);e.target.value=c.length>4?c.slice(0,4)+'-'+c.slice(4):c});
 $('sf').addEventListener('submit',e=>{e.preventDefault();open($('sc').value,true)});

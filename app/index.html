@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261219171352">
+<meta name="build" content="20261219173230">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -171,6 +171,7 @@ tbody tr:last-child td{border-bottom:0}
 .npan .ni b{color:var(--ink);font-weight:600}.npan .ni small{display:block;font-size:12px;margin-top:3px;color:var(--mut);opacity:.8}.npan .ni .nic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:rgba(216,178,103,.1);color:var(--gold2,#f2d898)}
 .npul{margin:4px 0 12px;padding-left:20px;display:grid;gap:4px;color:var(--ink);font-size:14.5px;line-height:1.4}.npq{margin:16px 0 4px;font-weight:700;font-size:16px;color:var(--ink)}
 .nih{margin:14px 0 6px;font-size:15px;color:var(--gold2,#f2d898)}.niol{margin:0 0 6px;padding-left:20px;display:grid;gap:5px;font-size:14.5px;line-height:1.45;color:var(--ink)}#ni-body details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}#ni-body summary{cursor:pointer;color:var(--mut);font-size:14px}
+.dyset{margin:8px 0 6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}.dyset[hidden]{display:none}.dyr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.dyr label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;margin:0!important}.dyr select{width:100%;padding:8px 32px 8px 12px!important;font-size:14px!important;font-weight:500;min-height:0!important;height:auto!important}.dyl{font-size:12.5px;font-weight:600;margin:12px 0 6px}.dyc{display:flex;flex-wrap:wrap;gap:8px 18px}.dyc .cfchk{margin:0!important;font-size:13px;display:inline-flex;align-items:center;gap:8px}@media(max-width:640px){.dyr{grid-template-columns:1fr}}
 .npdev{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.npdev .b2{display:flex;gap:8px;flex-wrap:wrap}
 .npan .ni.un{background:rgba(216,178,103,.05)}.npan .ni.un .nic{box-shadow:0 0 0 2px rgba(232,115,95,.7)}.npan .npe{display:block!important;align-self:stretch;width:100%;box-sizing:border-box;text-align:center!important;padding:22px 10px;color:var(--mut);font-size:14px;line-height:1.45}
 .mwho>span{flex:1;min-width:0}.mpan .mwho #help{flex:none;width:36px!important;min-height:36px!important;height:36px;padding:0;border-radius:11px;margin-left:auto;justify-content:center}.mpan .mwho #help .ic{width:18px;height:18px}
@@ -1042,7 +1043,7 @@ const DEF={kinds:[{id:'vkr',name:'Диплом (ВКР)',big:true,price:0},{id:'
  statuses:[{id:'work',name:'В работе',color:'#8fb4ff'},{id:'fix',name:'Правки',color:'#f2c46b'},{id:'wait',name:'Ждём ответ',color:'#c6a8ff'},{id:'done',name:'Сдано',color:'#86d9a0'}],
  fixTpl:['Исправить сноски','Обновить судебную практику','Добавить источники 2025–2026','Проверить оформление'],
  msgTpl:[{name:'Напомнить об оплате',text:'Добрый день, {имя}! Напоминаю про оплату: осталось {долг}.[ Оплатить нужно до {дата оплаты}.] Спасибо!'},{name:'Работа готова',text:'{имя}, добрый день! Работа готова, отправляю. Осталось оплатить {долг}.'}],
- urgentDays:7,bigDays:3,deposit:2000,quickDue:'2027-02-28',anim:{pc:true,phone:true},backupDays:30,sort:'new',fioAuto:true,staleDays:14,theme:'dark',title:'Учёт студентов',sub:'Консультации студентов уголовного профиля',welcomed:false};
+ urgentDays:7,bigDays:3,deposit:2000,quickDue:'2027-02-28',anim:{pc:true,phone:true},backupDays:30,dayAt:'09:00',dayDays:'all',dayInc:{s:true,p:true,f:true,l:true,tm:false},dayEmpty:'show',sort:'new',fioAuto:true,staleDays:14,theme:'dark',title:'Учёт студентов',sub:'Консультации студентов уголовного профиля',welcomed:false};
 const cloneJ=o=>JSON.parse(JSON.stringify(o));
 const mergeCfg=d=>{const o={...cloneJ(DEF),...(d||{})};o.anim={...DEF.anim,...((d&&d.anim)||{})};
   if(!o.statuses.some(x=>x.id==='work'))o.statuses.unshift(cloneJ(DEF.statuses[0]));if(!o.statuses.some(x=>x.id==='done'))o.statuses.push(cloneJ(DEF.statuses[3]));
@@ -1433,9 +1434,10 @@ const RELS=[{t:'2026-12-19T16:50:00Z',tx:'уведомления, сайт по 
 let SEEN={},hasSeen=false,ACCU=null;
 function ntfMore(E,N){const now=Date.now(),D2=t=>new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
   // утренняя сводка: каждый день в 9:00 — что на сегодня
-  if(nOn('ntfDay')&&loaded&&rows.length){const t9=new Date();t9.setHours(9,0,0,0);if(now>=+t9){let s=0,p=0,f=0,l=0;for(const r of rows)for(const e of events(r)){const n=days(e.d);if(n===0){if(e.pay)p++;else if(e.fix)f++;else s++}else if(n!==null&&n<0)l++}
-    const a=[s&&`${s} ${dPl(s,'сдача','сдачи','сдач')}`,p&&`${p} ${dPl(p,'оплата','оплаты','оплат')}`,f&&`${f} ${dPl(f,'правка','правки','правок')}`].filter(Boolean);
-    E.push({c:'day',t:+t9,i:'☀',go:'urgent',tx:a.length?`Сегодня: <b>${a.join(', ')}</b>`:'Сегодня сроков нет',sm:(l?`просрочено: ${l} · `:'')+'нажмите — откроются «Срочные»'})}}
+  if(nOn('ntfDay')&&loaded&&rows.length){const at=String(CFG.dayAt||'09:00').split(':'),t9=new Date();t9.setHours(+at[0]||9,+at[1]||0,0,0);const wd=t9.getDay(),I={s:true,p:true,f:true,l:true,tm:false,...(CFG.dayInc||{})};
+   if(now>=+t9&&!(CFG.dayDays==='wk'&&(wd===0||wd===6))){let s=0,p=0,f=0,l=0,tm=0;for(const r of rows)for(const e of events(r)){const n=days(e.d);if(n===0){if(e.pay)p++;else if(e.fix)f++;else s++}else if(n===1)tm++;else if(n!==null&&n<0)l++}
+    const a=[I.s&&s&&`${s} ${dPl(s,'сдача','сдачи','сдач')}`,I.p&&p&&`${p} ${dPl(p,'оплата','оплаты','оплат')}`,I.f&&f&&`${f} ${dPl(f,'правка','правки','правок')}`].filter(Boolean),sm=[I.l&&l&&`просрочено: ${l}`,I.tm&&tm&&`завтра: ${tm}`].filter(Boolean);
+    if(a.length||sm.length||CFG.dayEmpty!=='skip')E.push({c:'day',t:+t9,i:'☀',go:'urgent',tx:a.length?`Сегодня: <b>${a.join(', ')}</b>`:'Сегодня сроков нет',sm:[...sm,'нажмите — откроются «Срочные»'].join(' · ')})}}
   // резервная копия давно не сохранялась (срок — «Напоминать о резервной копии» во вкладке «Прочее»)
   if(nOn('ntfBackup')&&loaded&&rows.length&&+CFG.backupDays>0){let lb=0,st=0;try{lb=+localStorage.getItem('lastBackup')||0;st=+localStorage.getItem('bkFirst')||0;if(!st){st=now;localStorage.setItem('bkFirst',String(st))}}catch{}
     const due=(lb||st)+CFG.backupDays*864e5;if(now>=due)E.push({c:'bk',t:due,i:'⤓',go:'backup',tx:lb?`Резервная копия давно не сохранялась — последняя <b>${D2(lb)}</b>`:'Резервная копия на этом устройстве ещё не сохранялась',sm:'нажмите — откроется «Данные» → «Сохранить копию»'})}
@@ -1980,12 +1982,12 @@ function renderCf(){
       `<div class="sst snone"><div class="hd">Если ничего не включено</div><label>Студент видит в «Что нужно от вас»</label><input data-sx="none" value="${esc(SD.stud.none)}" maxlength="120" placeholder="${esc(STUD.NONE)}"></div>`}
   if(cfTab==='ntf')h=`<p class="cfhelp">Всё включённое здесь приходит в колокольчик вверху кабинета. А если на устройстве разрешены уведомления (блок «На этом устройстве» ниже) — ещё и всплывающим уведомлением на телефоне или компьютере. У каждого устройства — своя настройка.</p><div class="sst"><div class="hd">Уведомления в кабинете</div>${[
       ['ntfRef','Движения в реферальной программе','Кто кого пригласил, кто подтвердил или отклонил, сгоревшие приглашения, первые оплаты друзей и рост скидок'],
-      ['ntfDay','Утренняя сводка','Каждый день в 9:00: сколько сегодня сдач, оплат и правок и сколько просрочено'],
+      ['ntfDay','Утренняя сводка',`${SD.dayDays==='wk'?'По будням':'Каждый день'} в ${(SD.dayAt||'09:00').replace(/^0/,'')}: что на сегодня. Время и содержание — ниже`],
       ['ntfBackup','Резервная копия давно не сохранялась','Когда пройдёт срок из «Прочее» → «Напоминать о резервной копии»'],
       ['ntfAccess',ISOWN?'Доступ коллег заканчивается':'Мой доступ заканчивается',ISOWN?'За 3 дня до конца доступа коллеги и когда он закончился':'За 3 дня до конца вашего доступа к кабинету'],
       ['ntfVisit','Студент зашёл в свой кабинет',hasSeen||!rows.length?'Не чаще раза в 10 минут на студента. Ваш просмотр через «Как видит студент» не считается':'Нужно один раз обновить базу: выполните update8.sql в Supabase (SQL Editor → Run)'],
       ['ntfUpd','Кабинет обновился','Что нового появилось в кабинете — с кнопкой «Посмотреть»']
-    ].map(([k,t,d])=>`<label class="swr"><span class="swt"><b>${t}</b><small>${d}</small></span><input type="checkbox" class="sw" data-b="${k}"${SD[k]!==false?' checked':''}></label>`).join('')}</div>
+    ].map(([k,t,d])=>`<label class="swr"><span class="swt"><b>${t}</b><small${k==='ntfDay'?' id="dy-d"':''}>${d}</small></span><input type="checkbox" class="sw" data-b="${k}"${SD[k]!==false?' checked':''}></label>`+(k==='ntfDay'?dySet():'')).join('')}</div>
     <div class="sst"><div class="hd">На этом устройстве</div>${(st=>`<div class="npdev"><span class="swt"><b>${({on:'Включены',off:'Выключены',denied:'Запрещены в настройках браузера',ios:'Нужен значок на экране «Домой»',none:'Этот браузер не умеет'})[st]}</b><small>${({on:'Новые события приходят всплывающим уведомлением',off:'Нажмите «Включить» и разрешите уведомления',denied:'Кабинет не может спросить ещё раз — разрешить можно вручную',ios:'На iPhone уведомления работают только у кабинета, добавленного на экран «Домой»',none:'Откройте кабинет в Chrome, Edge или Safari'})[st]}</small></span><span class="b2">${st==='on'?'<button type="button" data-np="test">Проверить</button><button type="button" data-np="off">Выключить</button>':st==='off'?'<button type="button" class="pri" data-np="on">Включить</button>':'<button type="button" class="pri" data-np="help">Как включить</button>'}</span></div>`)(npState())}</div>`;
   if(cfTab==='other')h=`<div class="cfo">
     <label>Сколько дней считать срочным<select data-o="urgentDays">${[3,5,7,10,14].map(n=>`<option value="${n}"${+SD.urgentDays===n?' selected':''}>${n} дней</option>`).join('')}</select></label>
@@ -2006,6 +2008,12 @@ function renderCf(){
   {const tt=(CFT.find(x=>x[0]===cfTab)||[])[1]||'';h=`<h3 class="cfh">${esc(tt)}</h3>`+h}
   if(!CFANIM)$('cfbody').classList.remove('cfanim');$('cfbody').innerHTML=h;if(CFANIM){CFANIM=false;const b=$('cfbody');b.classList.remove('cfanim');void b.offsetWidth;b.classList.add('cfanim')}
 }
+// настройки утренней сводки — под её тумблером
+function dySet(){const I={s:true,p:true,f:true,l:true,tm:false,...(SD.dayInc||{})},at=SD.dayAt||'09:00',T=[];for(let h=6;h<=12;h++)for(const m of['00','30'])if(!(h===12&&m==='30'))T.push(`${String(h).padStart(2,'0')}:${m}`);if(!T.includes(at))T.push(at);
+  return `<div class="dyset"${SD.ntfDay===false?' hidden':''}><div class="dyr"><label>Во сколько<select data-os="dayAt">${T.map(t=>`<option value="${t}"${t===at?' selected':''}>${t.replace(/^0/,'')}</option>`).join('')}</select></label>
+  <label>Какие дни<select data-os="dayDays"><option value="all"${SD.dayDays!=='wk'?' selected':''}>Каждый день</option><option value="wk"${SD.dayDays==='wk'?' selected':''}>Только будни</option></select></label>
+  <label>Если на сегодня ничего нет<select data-os="dayEmpty"><option value="show"${SD.dayEmpty!=='skip'?' selected':''}>Писать «Сегодня сроков нет»</option><option value="skip"${SD.dayEmpty==='skip'?' selected':''}>Не присылать сводку</option></select></label></div>
+  <div class="dyl">Что показывать</div><div class="dyc">${[['s','Сдачи'],['p','Оплаты'],['f','Правки'],['l','Просроченное'],['tm','Что на завтра']].map(([k,t])=>`<label class="cfchk"><input type="checkbox" data-dy="${k}"${I[k]?' checked':''}>${t}</label>`).join('')}</div></div>`}
 const NWEND=Date.parse('2027-02-15'),NWSEEN=new Set();
 function nwOn(k){if(Date.now()>NWEND)return false;try{return !localStorage.getItem('nw:'+k)}catch{return false}}
 function nwPaint(){const any=nwOn('stud')||nwOn('look');document.querySelectorAll('[data-nw="any"]').forEach(e=>e.hidden=!any)}
@@ -2088,8 +2096,10 @@ $('cfdlg').addEventListener('input',e=>{const el=e.target,L=cfList();
   if(el.dataset.sauto){const [id,i]=el.dataset.sauto.split('|');KS()[id].need[+i].auto=el.checked;return}
   if(el.dataset.sst){const [id,f,i]=el.dataset.sst.split('|');if(f==='need')KS()[id].need[+i].t=el.value;else KS()[id][f][+i]=el.value;return}
   if(el.dataset.o){SD[el.dataset.o]=+el.value;return}
+  if(el.dataset.os==='dayAt'||el.dataset.os==='dayDays'){SD[el.dataset.os]=el.value;const d=$('dy-d');if(d)d.textContent=`${SD.dayDays==='wk'?'По будням':'Каждый день'} в ${(SD.dayAt||'09:00').replace(/^0/,'')}: что на сегодня. Время и содержание — ниже`;return}
   if(el.dataset.os){SD[el.dataset.os]=el.value;return}
-  if(el.dataset.b){SD[el.dataset.b]=el.checked;return}
+  if(el.dataset.dy){SD.dayInc={s:true,p:true,f:true,l:true,tm:false,...(SD.dayInc||{}),[el.dataset.dy]:el.checked};return}
+  if(el.dataset.b){SD[el.dataset.b]=el.checked;if(el.dataset.b==='ntfDay'){const d=document.querySelector('.dyset');if(d)d.hidden=!el.checked}return}
   if(el.dataset.a){SD.anim[el.dataset.a]=el.checked;return}
   if(el.dataset.i!==undefined&&L){const i=+el.dataset.i,f=el.dataset.f;if(cfTab==='fixes')L[i]=el.value;else L[i][f]=f==='big'?el.checked:f==='price'?(+el.value||0):el.value}});
 $('cfdlg').addEventListener('change',async e=>{const el=e.target;
