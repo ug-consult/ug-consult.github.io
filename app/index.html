@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261219214838">
+<meta name="build" content="20261219215001">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -1538,8 +1538,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('npan').hidden){
 // новые события от студентов приходят без перезагрузки: раз в 2 минуты, пока вкладка открыта
 setInterval(()=>{if((!document.hidden||npState()==='on')&&typeof user!=='undefined'&&user&&loaded)loadRefs()},120000);
 // аватарка в шапке → сайт (с вопросом, если нажали случайно)
+// открыть ссылку в новой вкладке. Не window.open: функция open() кабинета (форма студента) его перекрывает
+function newTab(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
 {const g=$('gosite'),d=$('gsdlg');const ask=()=>d.showModal();g.addEventListener('click',ask);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ask()}});
-  $('gs-stay').onclick=()=>d.close();$('gs-go').onclick=()=>{d.close();window.open('../','_blank','noopener')};d.addEventListener('click',e=>{if(e.target===d)d.close()})}
+  $('gs-stay').onclick=()=>d.close();$('gs-go').onclick=()=>{d.close();newTab('../')};d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 // разовая подсказка тем, кто привык к домику
 try{if(!localStorage.getItem('gsHint')){localStorage.setItem('gsHint','1');setTimeout(()=>toast('Кнопки «На сайт» больше нет: сайт открывается по нажатию на аватарку слева вверху'),2500)}}catch(e){}
 // ПДФ собран → «Готовится к защите» (статус создаётся сам, если его нет)
@@ -1832,7 +1834,7 @@ VB.addEventListener('click',async e=>{const b=e.target.closest('[data-sc]');if(!
   if(k==='nreset'){try{await put({...r,sneed:{}});renderView();toast('Как в настройках')}catch(x){oops(x)}return}
   if(k==='make'){const n=await scMake(r);if(n)toast(n>1?`Код создан — один на все работы студента (${n}). Скопируйте ссылку и отправьте студенту`:'Код создан. Нажмите «Скопировать ссылку» и отправьте студенту')}
   if(k==='link')scCopy(`Ваш кабинет: здесь видно, на каком этапе работа. ${scLink(r.scode)}`,'Ссылка скопирована — отправьте её студенту');
-  if(k==='see'){const u=scLink(r.scode)+'&pv=1',w=window.open(u,'_blank','noopener');if(!w)location.href=u}
+  if(k==='see'){newTab(scLink(r.scode)+'&pv=1')}
   if(k==='code')scCopy(STUD.fmtCode(r.scode),'Код скопирован');
   if(k==='new'){if(!confirm('Сделать новый код? Старая ссылка и старый код перестанут работать — студенту нужно будет отправить новую ссылку.'))return;const old=r.scode;try{const c=STUD.newCode();for(const x of rows.filter(x=>x.scode===old||x.id===r.id))await put({...x,scode:c});toast('Новый код создан, старый больше не работает')}catch(x){oops(x)}}
 });
