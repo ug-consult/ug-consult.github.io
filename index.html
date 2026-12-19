@@ -262,12 +262,12 @@ html.go .hero>:nth-child(3){transition-delay:.1s}html.go .hero>:nth-child(4){tra
 @keyframes exUp{from{transform:scaleY(0);opacity:0}to{transform:none;opacity:1}}
 .ex-base{height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .ex-c{border:1px solid var(--line2);border-radius:22px;background:var(--card);padding:24px}.ex-tx .ex-c+.ex-c{margin-top:14px}
-.ex-row{display:flex;gap:26px}.ex-row>div{flex:1}.ex-row b{display:block;font:700 54px/1 var(--serif);color:var(--gold2)}.ex-row b.sm{font-size:30px;line-height:1.1}.ex-row span{display:block;color:var(--mut);font-size:14.5px;margin-top:6px}
+.ex-row{display:flex;gap:26px}.ex-row>div{flex:1}.ex-row b{display:block;font:700 54px/1 var(--serif);color:var(--gold2)}.ex-row b.sm{font-size:30px;line-height:1.1}.ex-row b{white-space:nowrap}.ex-row b small{font-size:.4em;font-weight:600;margin-right:.1em}.ex-row b.sm{padding-top:14px;white-space:normal}.ex-row span{display:block;color:var(--mut);font-size:14.5px;margin-top:6px}
 .ex-k{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
 .ex-ch{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:#e6dfd2;margin:0 8px 8px 0;background:rgba(216,178,103,.05)}
 .ex-site{display:flex;gap:16px;align-items:center;margin-top:18px;padding:18px 24px}.ex-site svg{width:46px;height:46px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.ex-site span{display:block;color:var(--mut);font-size:14.5px;margin-top:2px}
 @media(max-width:860px){.ex-g{grid-template-columns:1fr}.ex-steps{height:220px}}
-@media(max-width:560px){.ex-steps{gap:6px;height:190px}.ex-steps>div{padding:10px 8px;font-size:13px;border-radius:12px 12px 0 0}.ex-row{gap:12px}.ex-row b{font-size:36px}.ex-row b.sm{font-size:22px}.ex-row span{font-size:12.5px}.ex-ch{font-size:13px;padding:5px 11px;margin:0 6px 6px 0}.ex-site{padding:16px 18px}.ex-site svg{width:36px;height:36px}}
+@media(max-width:560px){.ex-steps{gap:6px;height:190px}.ex-steps>div{padding:10px 8px;font-size:13px;border-radius:12px 12px 0 0}.ex-row{gap:12px}.ex-row b{font-size:31px}.ex-row b.sm{font-size:21px;padding-top:6px}.ex-row span{font-size:12.5px}.ex-ch{font-size:13px;padding:5px 11px;margin:0 6px 6px 0}.ex-site{padding:16px 18px}.ex-site svg{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){.xpb.in .ex-steps>div{animation:none}}
 html{overflow-x:clip}
 
@@ -325,11 +325,11 @@ html.light ::-webkit-scrollbar-thumb{background:rgba(120,90,40,.35);background-c
 
 <div class="lgl reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l6 6M12 6l6 6M9.5 8.5l6 6M13 5l-7 7 3 3 7-7M8.5 13.5 3 19l2 2 5.5-5.5M14 21h7"/></svg></div><div><small>Не только студентам</small><b>Юридические консультации</b><p>Составлю заявление в суд, претензию или жалобу, разберу вашу ситуацию и подскажу, как действовать дальше.</p></div><a class="b" href="pravo.html">Подробнее →</a></div>
 <section class="xpb reveal" id="pillars">
-<h2>От колледжа до магистратуры</h2><p class="ex-lead">Работаю со студентами юрфака — и не только — на любом уровне.</p>
+<h2>От колледжа до магистратуры</h2><p class="ex-lead">Работаю со студентами‑юристами на любом уровне: от колледжа до магистратуры.</p>
 <div class="ex-g"><div class="ex-st"><div class="ex-steps"><div>СПО</div><div>Бакалавр&shy;иат</div><div>Специа&shy;литет</div><div>Магистра&shy;тура</div></div><div class="ex-base"></div></div>
-<div class="ex-tx"><div class="ex-c ex-row"><div><b>2020</b><span>в юриспруденции</span></div><div><b>2023</b><span>консультирую с 2023 года</span></div><div><b class="sm">2-е</b><span>юридическое образование — получаю сейчас</span></div></div>
-<div class="ex-c"><span class="ex-k">С чем помогаю</span><span class="ex-ch">Дипломные (ВКР)</span><span class="ex-ch">Магистерские</span><span class="ex-ch">НИР</span><span class="ex-ch">Курсовые</span><span class="ex-ch">Отчёты по практике</span><span class="ex-ch">Доклады</span><span class="ex-ch">Рефераты</span><span class="ex-ch">Презентации</span></div></div></div>
-<div class="ex-c ex-site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/><path d="m9 9-2 2 2 2M15 9l2 2-2 2"/></svg><div><b>Этот сайт — тоже моя работа</b><span>Сделала его сама, от первой строчки до последней кнопки.</span></div></div>
+<div class="ex-tx"><div class="ex-c ex-row"><div><b><small>с</small> 2020</b><span>в юриспруденции</span></div><div><b><small>с</small> 2023</b><span>консультирую студентов</span></div><div><b class="sm">сейчас</b><span>получаю второе юридическое образование</span></div></div>
+<div class="ex-c"><span class="ex-k">Консультирую по</span><span class="ex-ch">ВКР</span><span class="ex-ch">Магистерским</span><span class="ex-ch">Курсовым</span><span class="ex-ch">НИР</span><span class="ex-ch">Отчётам по практике</span></div>
+<div class="ex-c"><span class="ex-k">Готовлю к выступлению</span><span class="ex-ch">Доклад</span><span class="ex-ch">Презентация</span><span class="ex-ch">Защита</span></div></div></div>
 </section>
 
 <section id="process" class="reveal">
