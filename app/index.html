@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261219212810">
+<meta name="build" content="20261219214004">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -74,7 +74,8 @@ button.kpi:hover{border-color:var(--gold);transform:translateY(-1px)}
 button.kpi[aria-pressed=true]{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2),0 0 30px rgba(217,180,106,.3),inset 0 1px 0 rgba(255,255,255,.08)}
 .kpi small{display:block;margin-top:6px;font-size:12.5px;color:var(--gold);font-weight:600;letter-spacing:.01em}
 .kpi span,.kpi small{padding-right:6px}
-@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi.pay{grid-column:1/-1}.kpi{padding:14px}.kpi b{font-size:clamp(20px,6.2vw,28px);padding-right:28px}.kpi svg{width:24px;height:24px;right:12px;top:14px}.hero .art{opacity:.35;width:100%}.top{min-height:0}}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.kpis{grid-template-columns:minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.25fr);gap:8px}.kpi{padding:10px 10px 9px;border-radius:14px}.kpi::before{left:10px;right:10px}.kpi b{font-size:clamp(17px,5.4vw,24px);padding-right:0}.kpi span{display:block;font-size:11.5px;line-height:1.25;margin-top:2px}button.kpi{display:flex;flex-direction:column;justify-content:flex-start}.kpi small{font-size:11px;margin-top:auto;padding-top:4px;line-height:1.25}.kpi svg{width:18px;height:18px;right:8px;top:9px;opacity:.85}.kpi span,.kpi small{padding-right:0}.kpi b{padding-right:20px}.hero .art{opacity:.35;width:100%}.top{min-height:0}}
 @media(max-width:420px){.brand .div{display:none}}
 
 /* папки */
@@ -530,6 +531,8 @@ html.light .cdp-d.we,html.light .cdp-w.we{color:#b4473b}html.light .cdp-d.td{box
 html.light .cdp-d.sel{background:#1f1f1d;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.2)}html.light .cdp-f{border-color:rgba(0,0,0,.1)}html.light .cdp-f button{color:#1f1f1d}html.light .cdp-f .cl{color:#77716a}
 html.light input[type=date].cd-open{border-color:#3a3833!important;box-shadow:0 0 0 3px rgba(0,0,0,.08)!important}
 .nost .stonly,.nost [data-nw="ref"],.nost [data-nw="site"]{display:none!important}
+.osty{border-top:1px solid var(--line);margin-top:4px;border-radius:12px}#ssub .otg{border-top:0;margin-top:0}
+dialog.stwarn{border:2px solid #d9534a!important;box-shadow:0 0 0 6px rgba(217,83,74,.18),0 30px 80px rgba(0,0,0,.6)!important}dialog.stwarn h2{color:#ff8f85;margin-top:0}.stbox{background:rgba(217,83,74,.1);border:1px solid rgba(217,83,74,.45);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:14px;line-height:1.5}.stbox ul{margin:4px 0 0;padding-left:20px}.stchk{display:flex;gap:10px;align-items:center;font-weight:600;margin:0 0 4px;cursor:pointer}.stchk input{width:20px;height:20px;accent-color:#d9534a}button.stred{background:#c9443c!important;color:#fff!important;border-color:#c9443c!important}button.stred:disabled{opacity:.45;cursor:not-allowed}
 .otg{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border-radius:12px;cursor:pointer;font-size:15px;font-weight:500;border-top:1px solid var(--line);margin-top:4px}.otg:hover{background:rgba(216,178,103,.08)}.otg>span{flex:1;display:flex;flex-direction:column;line-height:1.2}.otg small{font-size:12px;color:var(--mut);font-weight:400}
 .otg input.sw{appearance:none;-webkit-appearance:none;flex:none;width:48px!important;height:28px!important;min-height:0!important;border-radius:999px;background:rgba(127,127,127,.35)!important;border:1px solid var(--line2);position:relative;cursor:pointer;transition:background .2s;margin:0;padding:0}.otg input.sw:after{width:20px;height:20px}.otg input.sw:checked{background:linear-gradient(180deg,#f2d898,#d2a957)!important;border-color:transparent}.otg input.sw:checked:after{transform:translateX(20px)}
 .cfl .nyt{grid-column:1/-1;padding:14px 16px;border:1px solid var(--line2);border-radius:14px;background:linear-gradient(135deg,rgba(216,178,103,.10),transparent 60%)}
@@ -791,7 +794,7 @@ html.light ::-webkit-scrollbar-thumb{background:rgba(120,90,40,.35);background-c
       <div class="menu" id="ntfw"><button id="ntf" type="button" title="Уведомления" aria-label="Уведомления" aria-haspopup="true" aria-expanded="false" aria-controls="npan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="nbd" id="nbd" hidden></i></button>
         <div class="mpan npan" id="npan" hidden><div class="nph"><b>Уведомления</b><button type="button" id="nclr" hidden>Очистить прочитанные</button></div><div class="npl" id="npl"></div></div></div>
 <div class="menu" id="ownw" hidden><button id="obtn" type="button" title="Для владельца: новости, коллеги, кабинеты студентов" aria-label="Для владельца" aria-haspopup="true" aria-expanded="false" aria-controls="opan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/></svg></button>
-        <div class="mpan" id="opan" hidden><div class="mwho"><span><small>Только в вашем кабинете</small><span>Для владельца</span></span></div><button id="x-news"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Новости на сайте</button><button id="x-team" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.8.2 5 2.5 5 5.8"/></svg>Коллеги и доступ</button><label class="otg" title="Выключите — у студентов вместо кабинета будет «Проект на стопе», а у вас и у коллег пропадут кабинет студента, скидки и реферальная программа. Данные не удаляются: включите снова — всё вернётся"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg><span>Кабинеты студентов<small id="x-studs">открыты: страница студента и реферальная программа</small></span><input type="checkbox" class="sw" id="x-studon" checked></label><label class="otg" title="Кастомный (новогодний) стиль сам включается на сайте и на странице студента с 15 декабря по 15 января. В кабинетах каждый включает его сам в «Оформлении»"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 12.5v6M9.4 14l5.2 3M9.4 17l5.2-3"/></svg><span>Кастомный стиль<small>на сайте, с 15 декабря по 15 января</small></span><input type="checkbox" class="sw" id="x-nyauto"></label></div></div>
+        <div class="mpan" id="opan" hidden><div class="mwho"><span><small>Только в вашем кабинете</small><span>Для владельца</span></span></div><button id="x-news"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Новости на сайте</button><button id="x-team" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.8.2 5 2.5 5 5.8"/></svg>Коллеги и доступ</button><label class="otg" title="Выключите — у студентов вместо кабинета будет «Проект на стопе», а у вас и у коллег пропадут кабинет студента, скидки и реферальная программа. Данные не удаляются: включите снова — всё вернётся"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg><span>Кабинеты студентов<small id="x-studs">открыты: страница студента и реферальная программа</small></span><input type="checkbox" class="sw" id="x-studon" checked></label><button id="x-sty" class="osty" type="button" aria-expanded="false" aria-controls="ssub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1-.9-1.4-.9-2.4 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4.1-4-7.4-9-7.4z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/></svg>Стилизация сайта<span class="chev" aria-hidden="true">▾</span></button><div class="dsub" id="ssub" hidden><label class="otg" title="Новогодний стиль сам включается на сайте и на странице студента с 15 декабря по 15 января. В кабинетах каждый включает его сам в «Оформлении»"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gold)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 12.5v6M9.4 14l5.2 3M9.4 17l5.2-3"/></svg><span>Новогодний<small>на сайте, с 15 декабря по 15 января</small></span><input type="checkbox" class="sw" id="x-nyauto"></label></div></div></div>
       <div class="menu">
         <button id="mbtn" aria-haspopup="true" aria-expanded="false" aria-controls="mpan" title="Меню"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="ml">Меню</span><i class="nw" data-nw="any" hidden>new</i></button>
         <div class="mpan" id="mpan" hidden>
@@ -978,6 +981,12 @@ html.light ::-webkit-scrollbar-thumb{background:rgba(120,90,40,.35);background-c
   <h2>Папки</h2><p class="sm" style="margin:-4px 0 10px">Названия, порядок и какие папки закреплены в строке над списком. Откреплённая папка не пропадает — её можно открыть отсюда. Всё сохраняется сразу.</p>
   <div id="fmbody"></div>
   <div class="acts"><button type="button" id="fm-new">+ Новая папка</button><button type="button" class="pri" id="fm-x">Готово</button></div></div></dialog>
+<dialog id="stdlg" class="small stwarn"><form method="dialog" id="stfrm">
+  <h2 id="st-h"></h2>
+  <div class="stbox" id="st-tx"></div>
+  <label class="stchk"><input type="checkbox" id="st-ok"><span id="st-okt"></span></label>
+  <div class="acts"><span></span><div><button type="button" id="st-no">Отмена</button><button type="button" class="stred" id="st-yes" disabled></button></div></div>
+</form></dialog>
 <dialog id="pwdlg" class="small"><form id="pwfrm" method="dialog" novalidate>
   <h2>Сменить пароль</h2>
   <p class="sm" style="margin:-8px 0 12px">Придумайте свой пароль вместо выданного. Письмо на почту не нужно.</p>
@@ -2099,11 +2108,20 @@ function nForm(n){if(nNew.length){nDrop(nNew.map(nPath));nNew=[]}nRm=[];nImgs=[.
 $('x-nyauto').addEventListener('change',async e=>{const v=e.target.checked;e.target.disabled=true;
   try{const {error}=await sb.from('site_flags').upsert({k:'ny_auto',v});if(error)throw error;window.NY&&NY.setAuto(v);toast(v?'Новогодний стиль будет сам включаться на сайте с 15 декабря по 15 января':'Автовключение на сайте выключено')}
   catch(x){e.target.checked=!v;toast('Не получилось: сначала выполните update5.sql в Supabase')}finally{e.target.disabled=false}});
-$('x-studon').addEventListener('change',async e=>{const v=e.target.checked;
-  if(!v&&!confirm('Закрыть кабинеты студентов?\n\nСтуденты по своим ссылкам увидят «Проект на стопе». У вас и у коллег пропадут кабинет студента, скидки и реферальная программа.\n\nДанные не удаляются: включите снова — всё вернётся.')){e.target.checked=true;return}
-  e.target.disabled=true;
-  try{const {error}=await sb.from('site_flags').upsert({k:'stud_on',v});if(error)throw error;STON=v;stApply();toast(v?'Кабинеты студентов открыты':'Кабинеты студентов закрыты — у студентов «Проект на стопе»')}
-  catch(x){e.target.checked=!v;toast('Не получилось сохранить: '+errText(x))}finally{e.target.disabled=false}});
+$('x-sty').addEventListener('click',e=>{e.stopPropagation();const o=$('ssub').hidden;$('ssub').hidden=!o;$('x-sty').setAttribute('aria-expanded',o)});
+// «Кабинеты студентов»: красное окно подтверждения в обе стороны, чтобы не переключить случайно
+let stWant=null;
+$('x-studon').addEventListener('change',e=>{const v=e.target.checked;e.target.checked=!v;stWant=v;
+  $('st-h').textContent=v?'Открыть кабинеты студентов?':'Закрыть кабинеты студентов?';
+  $('st-tx').innerHTML=v?'Студенты снова увидят свои кабинеты по прежним ссылкам и кодам.<ul><li>у вас и у коллег вернутся кабинет студента, скидки и реферальная программа</li><li>уведомления о рефералах и заходах студентов снова включатся</li></ul>':'<b>Студенты по своим ссылкам увидят «Проект на стопе».</b><ul><li>у вас и у коллег пропадут кабинет студента, скидки и реферальная программа</li><li>приглашения друзей и отметки «студент зашёл» остановятся</li></ul>Данные не удаляются: включите снова — всё вернётся.';
+  $('st-okt').textContent=v?'Да, открыть для всех студентов':'Да, закрыть для всех студентов';
+  $('st-yes').textContent=v?'Открыть':'Закрыть кабинеты';$('st-ok').checked=false;$('st-yes').disabled=true;
+  $('stdlg').showModal()});
+$('st-ok').addEventListener('change',e=>{$('st-yes').disabled=!e.target.checked});
+$('st-no').addEventListener('click',()=>$('stdlg').close());
+$('st-yes').addEventListener('click',async()=>{const v=stWant;if(v===null||!$('st-ok').checked)return;$('st-yes').disabled=true;
+  try{const {error}=await sb.from('site_flags').upsert({k:'stud_on',v});if(error)throw error;STON=v;$('stdlg').close();stApply();toast(v?'Кабинеты студентов открыты':'Кабинеты студентов закрыты — у студентов «Проект на стопе»')}
+  catch(x){$('st-yes').disabled=false;toast('Не получилось сохранить: '+errText(x))}});
 $('x-news').addEventListener('click',()=>{nForm(null);$('ndlg').showModal();nLoad()});
 $('nlist').addEventListener('click',e=>{const b=e.target.closest('[data-ne]');if(!b)return;nForm(NEWS.find(n=>String(n.id)===b.dataset.ne));$('ndlg').querySelector('form').scrollTop=0;$('n-title').focus()});
 $('n-new').addEventListener('click',()=>nForm(null));$('n-cancel').addEventListener('click',()=>$('ndlg').close());
@@ -2203,7 +2221,7 @@ function download(name,text,type){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;
   document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
 }
-const oOpen=o=>{if(o){$('x-studon').checked=STON}if(o&&window.NY)$('x-nyauto').checked=!!NY.auto;$('opan').hidden=!o;$('obtn').setAttribute('aria-expanded',o)};
+const oOpen=o=>{if(o){$('x-studon').checked=STON}else{$('ssub').hidden=true;$('x-sty').setAttribute('aria-expanded','false')}if(o&&window.NY)$('x-nyauto').checked=!!NY.auto;$('opan').hidden=!o;$('obtn').setAttribute('aria-expanded',o)};
 const dOpen=o=>{$('dsub').hidden=!o;$('x-data').setAttribute('aria-expanded',o)};
 const rOpen=o=>{$('rsub').hidden=!o;$('x-refb').setAttribute('aria-expanded',o)};
 const mOpen=o=>{$('mpan').hidden=!o;$('mbtn').setAttribute('aria-expanded',o);if(o){oOpen(false);if(!$('npan').hidden)nOpen(false)}else{dOpen(false);rOpen(false)}};
@@ -2321,7 +2339,7 @@ function tourSteps(){const ro=RO,L=[
  L.push({v:'cf',tab:'other',s:()=>{const x=document.querySelector('#cfbody [data-o="deposit"]');return x&&x.closest('label')},t:'Прочее',d:'Сумма брони, за сколько дней показывать сроки в «Срочных», порядок студентов и напоминание о копии. Не забудьте нажать «Сохранить».'});
  L.push({v:'cf',tab:'auto',s:()=>document.querySelector('#cfbody .sst'),t:'Автоматизации',d:'Всё, что кабинет делает сам. Срок у новой правки: включите тумблер и выберите «через неделю», «через 3 дня»… — и при каждой новой правке срок встанет сам. Ниже — авто-правки по статусам, «Фамилия первой» и ссылки на то, что настраивается в других вкладках. Не забудьте «Сохранить».'});
  scCfSteps(L);
- if(ISOWN)L.push({s:'#obtn',t:'Для владельца',d:'Корона — только в вашем кабинете: «Новости на сайте», «Коллеги и доступ», «Кабинеты студентов» — выключите, и у студентов будет «Проект на стопе», а у вас и коллег пропадут кабинет студента, скидки и реферальная программа (данные остаются), и «Кастомный стиль» — новогоднее оформление на всём сайте с 15 декабря по 15 января. Коллеги этой кнопки не видят.'});
+ if(ISOWN)L.push({s:'#obtn',t:'Для владельца',d:'Корона — только в вашем кабинете: «Новости на сайте», «Коллеги и доступ», «Кабинеты студентов» — выключите, и у студентов будет «Проект на стопе», а у вас и коллег пропадут кабинет студента, скидки и реферальная программа (данные остаются), и «Стилизация сайта» → «Новогодний» — оформление на всём сайте с 15 декабря по 15 января. Коллеги этой кнопки не видят.'});
  L.push({s:'#gosite',t:'Главная сайта',d:'Нажмите на аватарку — кабинет спросит «Перейти на сайт?», и сайт откроется в новой вкладке. Нажали случайно — «Остаться в кабинете».'});L.push({v:'menu',s:'#help',t:'Обучение',d:'Кнопка с вопросом в «Меню», справа от вашей почты, — обучение в любой момент: по всему кабинету или только «Что нового».'});
  L.push({t:'Готово!',d:'Начните с кнопки «Добавить студента». Если что-то забудется — нажмите «?» вверху.',go:'Начать работу'});
  return L}
@@ -2343,7 +2361,7 @@ function scCfSteps(L,nk){if(!STON)return L;
  L.push({v:'cf',tab:'stud',s:'#cfbody .snone',t:'Если ничего не нужно',d:'Эту фразу студент видит, когда на его этапе ни один пункт не включён. Можно написать по-своему.'});
  return L}
 function nySteps(L){
- L.push({t:'Новогоднее оформление!',d:'Снег, живая гирлянда, ёлочные ветки, игрушки вместо кружочков и отсчёт до Нового года. Включить можно в «Меню → Настройки» → «Оформление» → «Новогодняя тема» — только для своего кабинета.'+(ISOWN?' А в короне «Кастомный стиль» включает оформление на всём сайте с 15 декабря по 15 января.':'')});
+ L.push({t:'Новогоднее оформление!',d:'Снег, живая гирлянда, ёлочные ветки, игрушки вместо кружочков и отсчёт до Нового года. Включить можно в «Меню → Настройки» → «Оформление» → «Новогодняя тема» — только для своего кабинета.'+(ISOWN?' А в короне «Стилизация сайта» → «Новогодний» включает оформление на всём сайте с 15 декабря по 15 января.':'')});
  return L}
 function refSteps(L){if(!STON)return L;
  L.push({t:'Реферальная программа',d:'Студенты приглашают друзей и получают скидку. Всё считается само — вам ничего отмечать не нужно, кроме своей рекомендации. Покажу по шагам.'});
