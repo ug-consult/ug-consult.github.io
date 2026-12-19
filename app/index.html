@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261219181905">
+<meta name="build" content="20261219182154">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -305,7 +305,7 @@ label{display:grid;gap:5px;font-size:14px;color:#c9d0de;font-weight:500}
 .li.done .t{text-decoration:line-through;color:var(--mut)}
 .li .d{font-size:13px;color:var(--mut)}
 .pd{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;color:var(--mut)}
-.addr{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.addr>button{width:auto!important}.pg{align-items:start}.pinf{display:grid;gap:5px}.plb{font-size:14px;font-weight:500;color:var(--mut)}.pbox{position:relative;min-height:44px;box-sizing:border-box;padding:9px 14px 13px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:10px;row-gap:6px}.pbox b{font:700 19px var(--serif);color:var(--gold2,#f2d898)}.pbox small{font-size:12.5px;color:var(--mut);text-align:right}.pbox small.debt{color:#e9a08f}.pbox small.ok{color:#86d9a0}.pbx{position:absolute;left:14px;right:14px;bottom:6px;height:3px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}.pbx[hidden]{display:none}@media(max-width:560px){.xbtns .addbtn{font-size:14px!important;white-space:nowrap;padding:0 8px!important;min-height:44px}.addr>button{font-size:13px!important;padding:0 11px!important;min-height:36px!important}}.pbx i{display:block;height:100%;background:linear-gradient(90deg,#b88c3e,#f2d898);border-radius:9px;transition:width .3s}
+.addr{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.addr>button{width:auto!important}.pg{align-items:start}.pinf{display:grid;gap:5px}.plb{font-size:14px;font-weight:500;color:var(--mut)}.pbox{position:relative;min-height:44px;box-sizing:border-box;padding:9px 14px 13px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:10px;row-gap:6px}.pbox b{font:700 19px var(--serif);color:var(--gold2,#f2d898)}.pbox small{font-size:12.5px;color:var(--mut);text-align:right}.pbox small.debt{color:#e9a08f}.pbox small.ok{color:#86d9a0}.pbx{position:absolute;left:14px;right:14px;bottom:6px;height:3px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}.pbx[hidden]{display:none}input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.ausub{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}.ausub[hidden]{display:none}.ausub label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;margin:0!important}.ausub select{width:180px;padding:7px 30px 7px 11px!important;font-size:13.5px!important;min-height:0!important;height:auto!important}.ausub .sm{padding-bottom:10px}.cfam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 6px}.cfam .hch{margin:0}@media(max-width:640px){.cfam{grid-template-columns:1fr}}.aulnk{display:grid;gap:6px}.aulnk>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}.aulnk>div:last-child{border:0}.aulnk b{display:block;font-size:13.5px;font-weight:600;color:var(--ink)}.aulnk small{display:block;font-size:12px;color:var(--mut)}.aulnk button{flex:none}@media(max-width:560px){.xbtns .addbtn{font-size:14px!important;white-space:nowrap;padding:0 8px!important;min-height:44px}.addr>button{font-size:13px!important;padding:0 11px!important;min-height:36px!important}}.pbx i{display:block;height:100%;background:linear-gradient(90deg,#b88c3e,#f2d898);border-radius:9px;transition:width .3s}
 .li.due .pd{color:var(--gold)}
 .addf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px}
 
@@ -1054,7 +1054,7 @@ const DEF={kinds:[{id:'vkr',name:'Диплом (ВКР)',big:true,price:0},{id:'
  statuses:[{id:'work',name:'В работе',color:'#8fb4ff'},{id:'fix',name:'Правки',color:'#f2c46b'},{id:'wait',name:'Ждём ответ',color:'#c6a8ff'},{id:'done',name:'Сдано',color:'#86d9a0'}],
  fixTpl:['Исправить сноски','Обновить судебную практику','Добавить источники 2025–2026','Проверить оформление'],
  msgTpl:[{name:'Напомнить об оплате',text:'Добрый день, {имя}! Напоминаю про оплату: осталось {долг}.[ Оплатить нужно до {дата оплаты}.] Спасибо!'},{name:'Работа готова',text:'{имя}, добрый день! Работа готова, отправляю. Осталось оплатить {долг}.'}],
- urgentDays:7,bigDays:3,deposit:2000,quickDue:'2027-02-28',anim:{pc:true,phone:true},backupDays:30,dayAt:'09:00',dayDays:'all',dayInc:{urg:true,urgP:0,pay:true,payP:0,act:true,st:[]},dayEmpty:'show',sort:'new',fioAuto:true,staleDays:14,theme:'dark',title:'Учёт студентов',sub:'Консультации студентов уголовного профиля',welcomed:false};
+ urgentDays:7,bigDays:3,deposit:2000,quickDue:'2027-02-28',anim:{pc:true,phone:true},backupDays:30,dayAt:'09:00',dayDays:'all',dayInc:{urg:true,urgP:0,pay:true,payP:0,act:true,st:[]},dayEmpty:'show',fixDueOn:false,fixDueDays:7,sort:'new',fioAuto:true,staleDays:14,theme:'dark',title:'Учёт студентов',sub:'Консультации студентов уголовного профиля',welcomed:false};
 const cloneJ=o=>JSON.parse(JSON.stringify(o));
 const mergeCfg=d=>{const o={...cloneJ(DEF),...(d||{})};o.anim={...DEF.anim,...((d&&d.anim)||{})};
   if(!o.statuses.some(x=>x.id==='work'))o.statuses.unshift(cloneJ(DEF.statuses[0]));if(!o.statuses.some(x=>x.id==='done'))o.statuses.push(cloneJ(DEF.statuses[3]));
@@ -1707,7 +1707,7 @@ $('x-add').addEventListener('click',()=>{
 $('x-tpl').addEventListener('click',e=>{const b=e.target.closest('[data-xtpl]');if(!b)return;$('x-text').value=b.dataset.xtpl;$('x-due').focus();try{$('x-due').showPicker()}catch{}});
 $('p-bron').addEventListener('click',()=>{const dp=DEP();if(!dp)return;draft.payments.push({id:uid(),d:ymd(new Date()),sum:dp,note:'бронь'});renderDraft()});
 $('n-open').addEventListener('click',()=>{$('n-open').hidden=true;$('f-notew').hidden=false;$('f-note').focus()});
-$('x-open').addEventListener('click',()=>{$('x-open').hidden=true;$('x-box').hidden=false;$('x-text').focus()});
+$('x-open').addEventListener('click',()=>{$('x-open').hidden=true;$('x-box').hidden=false;if(!$('x-due').value)$('x-due').value=fxDue();$('x-text').focus()});
 $('p-open').addEventListener('click',()=>{payDraft=true;payFor=null;const price=+$('f-price').value||0,paid=sumPay(draft.payments);$('pq-who').textContent=($('f-name').value.trim()||'Новый студент')+(price>paid?` · долг ${rub(price-paid)}`:'');$('pq-amt').value=price>paid?price-paid:'';$('pq-d').value=ymd(new Date());$('pq-note').value='';$('pdlg').showModal();$('pq-amt').focus();$('pq-amt').select()});
 $('x-text').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('x-add').click()}});
 $('p-amt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('p-add').click()}});
@@ -1771,7 +1771,7 @@ function renderView(){
   ${pays.length||(du&&(debt||!r.price))?`<div class="list">${pays.map(x=>`<div class="li"><span class="pd">${x.d?esc(fmt(x.d)):'без даты'}</span><span><b>${esc(rub(x.sum))}</b>${x.note?` <span class="sm">· ${esc(x.note)}</span>`:''}</span><span></span></div>`).join('')}${du&&(debt||!r.price)?`<div class="li due"><span class="pd">до ${esc(fmt(du.d))}</span><span><b>Срок оплаты</b> <span class="sm">· ${dlab(du.d)}</span></span><span></span></div>`:''}</div>`:''}
   <h3>Правки и замечания <span>${r.fixes.length?`открыто ${of} из ${r.fixes.length}`:''}</span></h3>
   ${fx.length?`<div class="list">${fx.map(x=>`<div class="li${x.done?' done':''}"><input type="checkbox" data-vx="${esc(x.id)}"${x.done?' checked':''} aria-label="Исправлено"><span><span class="t">${esc(x.text)}</span>${x.due?`<div class="d">до ${esc(fmt(x.due))}${x.done?'':' · '+dlab(x.due)}</div>`:x.d?`<div class="d">добавлена ${esc(fmt(x.d,false))}</div>`:''}</span>${x.done?'<span></span>':`<input type="date" class="fxd" data-vfd="${esc(x.id)}" value="${esc(x.due||'')}" title="Срок правки" aria-label="Срок правки">`}</div>`).join('')}</div>`:''}
-  <button type="button" class="addbtn" id="v-fxopen"${vFxOpen?' hidden':''}>+ Добавить правку</button><div class="fxbox" id="v-fxbox"${vFxOpen?'':' hidden'}><div class="adds"><input id="v-fx" placeholder="Новая правка (например: отправить план)" aria-label="Новая правка" autocomplete="off"><input id="v-fxd" type="date" aria-label="Срок правки" title="Срок правки — обязательно"><button type="button" id="v-fxadd" class="pri okb" aria-label="Добавить правку" title="Добавить">✓</button></div>${CFG.fixTpl.length?`<div class="pre">${CFG.fixTpl.map(t=>`<button type="button" class="chip" data-ftpl="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}</div>`;
+  <button type="button" class="addbtn" id="v-fxopen"${vFxOpen?' hidden':''}>+ Добавить правку</button><div class="fxbox" id="v-fxbox"${vFxOpen?'':' hidden'}><div class="adds"><input id="v-fx" placeholder="Новая правка (например: отправить план)" aria-label="Новая правка" autocomplete="off"><input id="v-fxd" type="date" aria-label="Срок правки" title="Срок правки — обязательно" value="${fxDue()}"><button type="button" id="v-fxadd" class="pri okb" aria-label="Добавить правку" title="Добавить">✓</button></div>${CFG.fixTpl.length?`<div class="pre">${CFG.fixTpl.map(t=>`<button type="button" class="chip" data-ftpl="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}</div>`;
 }
 
 /* ---------- окна поверх карточки: «Кабинет студента» и «Скидка» ---------- */
@@ -1970,7 +1970,7 @@ $('ff-cancel').addEventListener('click',()=>$('fdlg').close());
 // ---------- окно настроек ----------
 let SD=null,cfTab='kinds';
 let CFANIM=false;
-const CFT=[['kinds','Типы работ'],['statuses','Статусы'],['fixes','Шаблоны правок'],['msgs','Сообщения'],['folders','Папки'],['stud','Для студентов'],['look','Оформление'],['ntf','Уведомления'],['other','Прочее']];
+const CFT=[['kinds','Типы работ'],['statuses','Статусы'],['fixes','Шаблоны правок'],['msgs','Сообщения'],['folders','Папки'],['stud','Для студентов'],['look','Оформление'],['auto','Автоматизации'],['ntf','Уведомления'],['other','Прочее']];
 const cfList=()=>cfTab==='kinds'?SD.kinds:cfTab==='statuses'?SD.statuses:cfTab==='fixes'?SD.fixTpl:cfTab==='msgs'?SD.msgTpl:null;
 const cfBtns=(i,del=true)=>`<div class="cfb"><button type="button" data-cup="${i}" aria-label="Выше" title="Выше">↑</button><button type="button" data-cdn="${i}" aria-label="Ниже" title="Ниже">↓</button>${del?`<button type="button" data-cdel="${i}" aria-label="Удалить" title="Удалить">×</button>`:'<span style="width:40px"></span>'}</div>`;
 function renderCf(){
@@ -2007,12 +2007,24 @@ function renderCf(){
     ].map(([k,t,d])=>`<label class="swr"><span class="swt"><b>${t}</b><small>${d}</small></span><input type="checkbox" class="sw" data-b="${k}"${SD[k]!==false?' checked':''}></label>`).join('')}</div>
     <div class="sst"><div class="hd">Утренняя сводка</div><label class="swr"><span class="swt"><b>Присылать утреннюю сводку</b><small id="dy-d">${SD.dayDays==='wk'?'По будням':'Каждый день'} в ${(SD.dayAt||'09:00').replace(/^0/,'')}: срочные, оплаты и студенты по статусам</small></span><input type="checkbox" class="sw" data-b="ntfDay"${SD.ntfDay!==false?' checked':''}></label>${dySet()}</div>
     <div class="sst"><div class="hd">На этом устройстве</div>${(st=>`<div class="npdev"><span class="swt"><b>${({on:'Включены',off:'Выключены',denied:'Запрещены в настройках браузера',ios:'Нужен значок на экране «Домой»',none:'Этот браузер не умеет'})[st]}</b><small>${({on:'Новые события приходят всплывающим уведомлением',off:'Нажмите «Включить» и разрешите уведомления',denied:'Кабинет не может спросить ещё раз — разрешить можно вручную',ios:'На iPhone уведомления работают только у кабинета, добавленного на экран «Домой»',none:'Откройте кабинет в Chrome, Edge или Safari'})[st]}</small></span><span class="b2">${st==='on'?'<button type="button" data-np="test">Проверить</button><button type="button" data-np="off">Выключить</button>':st==='off'?'<button type="button" class="pri" data-np="on">Включить</button>':'<button type="button" class="pri" data-np="help">Как включить</button>'}</span></div>`)(npState())}</div>`;
+  if(cfTab==='auto'){const am=SD.autoFix==='all'||SD.autoFix==='off'?SD.autoFix:'new',sw=(k,t,d,on)=>`<label class="swr"><span class="swt"><b>${t}</b><small>${d}</small></span><input type="checkbox" class="sw" data-b="${k}"${on?' checked':''}></label>`;
+    h=`<p class="cfhelp">Здесь всё, что кабинет делает сам, без ваших нажатий. Выключите то, что мешает. Изменения начинают работать после «Сохранить».</p>
+    <div class="sst"><div class="hd">Срок у новой правки</div>${sw('fixDueOn','Подставлять срок автоматически','Добавляете правку — срок уже стоит. Его можно поменять вручную',!!SD.fixDueOn)}
+      <div class="ausub" id="au-fd"${SD.fixDueOn?'':' hidden'}><label>Срок правки — через<select data-o="fixDueDays">${FXD.map(([n,t])=>`<option value="${n}"${+(SD.fixDueDays||7)===n?' selected':''}>${t}</option>`).join('')}</select></label><span class="sm" id="au-fdx">${fxEx(+(SD.fixDueDays||7))}</span></div></div>
+    <div class="sst"><div class="hd">Авто-правки и статусы</div><ol class="aul"><li><b>«В работе»</b> — сама появляется правка «Написать работу» со сроком сдачи. Перенесёте срок сдачи — сдвинется и правка.</li><li><b>Добавили правку</b> — статус сам становится «Правки» (кроме «Сдано»).</li><li><b>«Готовится к защите»</b> — сама появляется правка «Речь/преза» до срока сдачи.</li></ol>
+      <div class="aub cfam">${[['all','Для всех студентов','Действующим «В работе» и «Готовится к защите» сразу добавится правка'],['new','Только для новых','Уже добавленные студенты не меняются'],['off','Выключено','Правки и статусы только вручную']].map(([k,t,d])=>`<button type="button" class="hch${am===k?' on':''}" data-cam="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>
+      <p class="sm">Срабатывает сразу, без «Сохранить». У каждого коллеги своя настройка.</p></div>
+    <div class="sst"><div class="hd">ФИО</div>${sw('fioAuto','Фамилия первой','«Анна Иванова» → «Иванова Анна» при сохранении студента',!!SD.fioAuto)}</div>
+    <div class="sst"><div class="hd">Настраивается в других вкладках</div><div class="aulnk">
+      <div><span><b>Цена по типу работы</b><small>выбрали тип — цена подставилась</small></span><button type="button" class="sm" data-cft="kinds">Типы работ</button></div>
+      <div><span><b>Папка по типу работы</b><small>выбрали тип — студент попал в папку</small></span><button type="button" class="sm" data-cft="kinds">Типы работ</button></div>
+      <div><span><b>«Что нужно от студента» по статусу</b><small>студент сам видит, что от него нужно на этом этапе</small></span><button type="button" class="sm" data-cft="stud">Для студентов</button></div>
+      <div><span><b>Напоминание о резервной копии</b><small>и утренняя сводка</small></span><button type="button" class="sm" data-cft="ntf">Уведомления</button></div></div></div>`}
   if(cfTab==='other')h=`<div class="cfo">
     <label>Сколько дней считать срочным<select data-o="urgentDays">${[3,5,7,10,14].map(n=>`<option value="${n}"${+SD.urgentDays===n?' selected':''}>${n} дней</option>`).join('')}</select></label>
     <label>Быстрый срок сдачи (кнопка у поля «Срок сдачи работы»)<input type="date" data-os="quickDue" value="${esc(SD.quickDue||'')}"></label>
     <label>Сумма брони (кнопка «+ Бронь»), ₽<input type="number" min="0" step="500" inputmode="numeric" data-o="deposit" value="${+SD.deposit||0}" placeholder="0 — кнопку не показывать"></label>
     <label>Порядок студентов в списке<select data-os="sort">${SORTS.map(([k,t])=>`<option value="${k}"${(SD.sort||'new')===k?' selected':''}>${t}</option>`).join('')}</select></label>
-    <div><div style="font-size:13px;font-weight:600;margin-bottom:8px">ФИО</div><label class="cfchk"><input type="checkbox" data-b="fioAuto"${SD.fioAuto?' checked':''}>Фамилию ставить первой автоматически («Анна Иванова» → «Иванова Анна»)</label></div>
     <label>Срок сдачи работы попадает в срочные за<select data-o="bigDays">${[1,2,3,5,7,10,14].map(n=>`<option value="${n}"${+(SD.bigDays||3)===n?' selected':''}>${n} ${n===1?'день':n<5?'дня':'дней'}</option>`).join('')}</select></label>
     <label>Метка «нет движения» через<select data-o="staleDays">${[[7,'7 дней'],[14,'14 дней'],[21,'21 день'],[30,'30 дней'],[0,'не показывать']].map(([n,t])=>`<option value="${n}"${+SD.staleDays===n?' selected':''}>${t}</option>`).join('')}</select></label>
     <label>Напоминать о резервной копии<select data-o="backupDays">${[[7,'раз в неделю'],[14,'раз в 2 недели'],[30,'раз в месяц'],[0,'никогда']].map(([n,t])=>`<option value="${n}"${+SD.backupDays===n?' selected':''}>${t}</option>`).join('')}</select></label></div>`;
@@ -2026,6 +2038,10 @@ function renderCf(){
   {const tt=(CFT.find(x=>x[0]===cfTab)||[])[1]||'';h=`<h3 class="cfh">${esc(tt)}</h3>`+h}
   if(!CFANIM)$('cfbody').classList.remove('cfanim');$('cfbody').innerHTML=h;if(CFANIM){CFANIM=false;const b=$('cfbody');b.classList.remove('cfanim');void b.offsetWidth;b.classList.add('cfanim')}
 }
+// ── Автоматизации: срок новой правки ──
+const FXD=[[1,'1 день'],[2,'2 дня'],[3,'3 дня'],[5,'5 дней'],[7,'неделю'],[10,'10 дней'],[14,'2 недели'],[21,'3 недели'],[30,'месяц']];
+const fxEx=n=>{const d=new Date();d.setDate(d.getDate()+n);return 'Добавите правку сегодня — срок встанет на '+d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})};
+const fxDue=()=>{if(!CFG.fixDueOn)return '';const d=new Date();d.setDate(d.getDate()+(+CFG.fixDueDays||7));return ymd(d)};
 // ── Утренняя сводка: что считать и как выглядит. C — настройки (CFG или черновик SD) ──
 const DYP=[[0,'на сегодня'],[1,'на сегодня и завтра'],[3,'на 3 дня'],[7,'на неделю']];
 const dyI=C=>{const I={urg:true,urgP:0,pay:true,payP:0,act:true,...(C.dayInc||{})};I.st=Array.isArray(I.st)?I.st.filter(Boolean):[];return I};
@@ -2139,6 +2155,7 @@ $('cfdlg').addEventListener('input',e=>{const el=e.target,L=cfList();
   if(el.dataset.ss){const [id,f]=el.dataset.ss.split('|');KS()[id][f]=el.value;return}
   if(el.dataset.sauto){const [id,i]=el.dataset.sauto.split('|');KS()[id].need[+i].auto=el.checked;return}
   if(el.dataset.sst){const [id,f,i]=el.dataset.sst.split('|');if(f==='need')KS()[id].need[+i].t=el.value;else KS()[id][f][+i]=el.value;return}
+  if(el.dataset.o==='fixDueDays'){SD.fixDueDays=+el.value;const x=$('au-fdx');if(x)x.textContent=fxEx(+el.value);return}
   if(el.dataset.o){SD[el.dataset.o]=+el.value;return}
   if(el.dataset.os==='dayAt'||el.dataset.os==='dayDays'){SD[el.dataset.os]=el.value;const d=$('dy-d');if(d)d.textContent=`${SD.dayDays==='wk'?'По будням':'Каждый день'} в ${(SD.dayAt||'09:00').replace(/^0/,'')}: срочные, оплаты и студенты по статусам`;dyRe();return}
   if(el.dataset.os){SD[el.dataset.os]=el.value;return}
@@ -2146,7 +2163,7 @@ $('cfdlg').addEventListener('input',e=>{const el=e.target,L=cfList();
   if(el.dataset.dyp){SD.dayInc={...dyI(SD),[el.dataset.dyp]:+el.value};dyRe();return}
   if(el.dataset.dyst){const I=dyI(SD);I.st[+el.dataset.dyst]=el.value;SD.dayInc=I;dyRe();return}
   if(el.dataset.os==='dayEmpty'){SD.dayEmpty=el.value;dyRe();return}
-  if(el.dataset.b){SD[el.dataset.b]=el.checked;if(el.dataset.b==='ntfDay'){const d=document.querySelector('.dyset');if(d)d.hidden=!el.checked}return}
+  if(el.dataset.b){SD[el.dataset.b]=el.checked;if(el.dataset.b==='fixDueOn'){const d=$('au-fd');if(d)d.hidden=!el.checked}if(el.dataset.b==='ntfDay'){const d=document.querySelector('.dyset');if(d)d.hidden=!el.checked}return}
   if(el.dataset.a){SD.anim[el.dataset.a]=el.checked;return}
   if(el.dataset.i!==undefined&&L){const i=+el.dataset.i,f=el.dataset.f;if(cfTab==='fixes')L[i]=el.value;else L[i][f]=f==='big'?el.checked:f==='price'?(+el.value||0):el.value}});
 $('cfdlg').addEventListener('change',async e=>{const el=e.target;
@@ -2398,14 +2415,16 @@ function auShow(){const m=autoMode();document.querySelectorAll('#audlg [data-am]
   $('au-now').textContent='Сейчас: '+({all:'применяется ко всем студентам',new:'применяется только к новым студентам',off:'не применяется'})[m]+'.'}
 $('h-auto').addEventListener('click',()=>{$('hdlg').close();auShow();$('audlg').showModal()});
 $('au-x').addEventListener('click',()=>$('audlg').close());
-$('audlg').addEventListener('click',async e=>{const b=e.target.closest('[data-am]');if(!b||RO)return;const m=b.dataset.am;
+$('audlg').addEventListener('click',e=>{const b=e.target.closest('[data-am]');if(b&&!RO)auSet(b.dataset.am)});
+async function auSet(m){
   try{if(m==='all'){const W=stId('work',/^в работе$/i),P=stId('prep',/защит/i),L=rows.filter(r=>!isArc(r)&&r.deadline&&((r.status===W&&!r.fixes.some(x=>x.auto===true&&!x.done))||(P&&r.status===P&&!r.fixes.some(x=>x.auto==='def'&&!x.done))));
       if(!confirm(L.length?`Добавить авто-правку («Написать работу» или «Речь/преза») до срока сдачи ${L.length} ${L.length%10===1&&L.length%100!==11?'студенту':'студентам'} в статусах «В работе» и «Готовится к защите»? Дальше правила будут работать для всех.`:'Сейчас в «В работе» нет студентов без такой правки. Включить правила для всех студентов?'))return;
       await saveSettings({...CFG,autoFix:'all'});let n=0;for(const r of L){const x=rows.find(y=>y.id===r.id);if(!x)continue;const dp=P&&x.status===P;await put({...x,fixes:[...x.fixes,{id:uid(),text:dp?'Речь/преза':'Написать работу',d:ymd(new Date()),done:false,due:x.deadline,auto:dp?'def':true}]});n++}
       AUTOMSG='';toast(n?`Готово: правка добавлена ${n} ${n%10===1&&n%100!==11?'студенту':'студентам'}`:'Готово: правила работают для всех студентов')}
     else if(m==='new'){await saveSettings({...CFG,autoFix:'new',autoFrom:autoMode()==='new'?(CFG.autoFrom||AUTO_FROM):Date.now()});toast('Готово: только для новых студентов')}
     else{await saveSettings({...CFG,autoFix:'off'});toast('Авто-правки выключены')}
-    auShow()}catch(x){oops(x)}});
+    auShow();if($('cfdlg').open&&cfTab==='auto'){SD.autoFix=CFG.autoFix;SD.autoFrom=CFG.autoFrom;renderCf()}}catch(x){oops(x)}}
+$('cfbody').addEventListener('click',e=>{const b=e.target.closest('[data-cam]');if(b&&!RO)auSet(b.dataset.cam)});
 $('hdlg').addEventListener('click',e=>{if(e.target===$('hdlg'))$('hdlg').close()});
 addEventListener('resize',()=>{if(!$('tour').hidden)tShow()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tour').hidden)tEnd()});
