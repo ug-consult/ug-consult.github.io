@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261219215313">
+<meta name="build" content="20261219215818">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -2292,7 +2292,7 @@ $('f-login').addEventListener('submit',async e=>{
   $('l-btn').disabled=false;
 });
 $('out').addEventListener('click',()=>sb.auth.signOut());
-$('cs-out').addEventListener('click',()=>{colStop(false);sb.auth.signOut()});
+$('cs-out').addEventListener('click',async()=>{try{await sb.auth.signOut()}catch(e){}location.href='../'});
 
 $('f-pass').addEventListener('submit',async e=>{
   e.preventDefault();$('np-err').textContent='';const a=$('np-1').value,b=$('np-2').value;
