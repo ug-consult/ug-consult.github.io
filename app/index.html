@@ -123,7 +123,7 @@ tbody tr:last-child td{border-bottom:0}
 .sm{color:var(--mut);font-size:14px}
 .stl{display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);border:1px solid color-mix(in srgb,var(--c) 38%,transparent);white-space:nowrap}
 .stl::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
-#dlg .g{align-items:start}.fkw{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:end}.fkw>label{min-width:0}.fkw .fph2{grid-column:1/-1;font-size:12px;color:var(--mut);margin-top:5px}.fkw .fph2 b{color:var(--ink);font-weight:600}.nov3 .fkw{grid-template-columns:auto 1fr}.nov3 .fkw .fph2{grid-column:2;grid-row:1;align-self:center;margin:0}
+#dlg .g{align-items:start}.fmg{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:9px;cursor:pointer;padding:7px 14px 7px 10px;border:1px dashed var(--line2);border-radius:999px;font-size:13px;color:var(--mut)}.fmg:hover{border-color:var(--gold)}.fmg b{color:var(--gold2,#f2d898);font-weight:700}.fmgc{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;font-size:11px;flex:none}.fmg[aria-pressed=true]{border-style:solid;border-color:var(--gold);background:rgba(216,178,103,.12);color:var(--ink)}.fmg[aria-pressed=true] .fmgc{background:var(--gold);border-color:var(--gold);color:#1a1408}.fmg[aria-pressed=true] .fmgc:before{content:'✓'}.fmg:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.fkw{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:end}.fkw>label{min-width:0}.fkw .fph2{grid-column:1/-1;font-size:12px;color:var(--mut);margin-top:5px}.fkw .fph2 b{color:var(--ink);font-weight:600}.nov3 .fkw{grid-template-columns:auto 1fr}.nov3 .fkw .fph2{grid-column:2;grid-row:1;align-self:center;margin:0}
 .fpick{position:relative}.fpb{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:12px}.fpb svg{width:21px;height:21px;opacity:.75}.fpb.on{border-color:var(--gold);background:rgba(216,178,103,.1)}.fpb.on svg{opacity:1;filter:drop-shadow(0 0 6px rgba(244,220,160,.5))}
 .fpop{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:220px;max-width:min(300px,80vw);max-height:300px;overflow:auto;padding:6px;border:1px solid var(--line2);border-radius:14px;background:var(--bg2,#181512);box-shadow:0 14px 36px rgba(0,0,0,.5)}.fpop[hidden]{display:none}.fph{font-size:11.5px;color:var(--mut);padding:4px 8px 6px;text-transform:uppercase;letter-spacing:.06em}
 .fpi{all:unset;box-sizing:border-box;display:block;width:100%;padding:8px 10px;border-radius:9px;cursor:pointer;font-size:14px;color:var(--ink)}.fpi:hover{background:rgba(216,178,103,.08)}.fpi[aria-pressed=true]{background:rgba(216,178,103,.16);color:var(--gold2,#f2d898);font-weight:600}.fpi[aria-pressed=true]:before{content:'✓ '}.fpi.new{color:var(--gold2,#f2d898);border-top:1px solid var(--line);border-radius:0 0 9px 9px;margin-top:4px}
@@ -862,6 +862,7 @@ html.light ::-webkit-scrollbar-thumb{background:rgba(120,90,40,.35);background-c
     <div class="w"><span class="flb">Контакты (телефон, Telegram, ВК, MAX, почта)</span><input id="f-contact" type="hidden"><div id="f-cts" class="cts"></div><button type="button" class="sm addct" id="f-ctadd">+ Добавить контакт</button></div>
     <label>Научный руководитель<input id="f-sup" autocomplete="off" placeholder="Фамилия, если нужно (например: Смирнов)"><span class="sm" id="f-suph" hidden>Поле включится после шага в «Меню → Настройки» (один SQL-запрос).</span></label>
     <div class="fkw"><label class="v3">Тип работы<select id="f-kind"></select></label><div class="fpick"><button type="button" class="fpb" id="f-fbtn" aria-haspopup="true" aria-expanded="false" title="Папка" aria-label="Выбрать папку"><svg aria-hidden="true"><use href="#i-folder"/></svg></button><div class="fpop" id="f-fpop" hidden><div class="fph">Папка</div><div id="f-fchips"></div></div><input type="hidden" id="f-folder"></div><small class="fph2" id="f-fhint"></small></div>
+    <div class="w fmgw" id="f-mgw" hidden><button type="button" class="fmg" id="f-mg" aria-pressed="false"><span class="fmgc" aria-hidden="true"></span><span id="f-mgt"></span><b>+5%</b></button></div>
     <label>Статус<select id="f-status"></select></label>
     <label><span class="dlrow"><span id="f-dlab">Срок сдачи работы</span><button type="button" class="qdue" id="f-qdue" hidden></button></span><input id="f-deadline" type="date"></label>
     <input id="f-def" type="hidden">
@@ -1634,6 +1635,7 @@ function open(r){
   {const td=ymd(new Date()),dv=$('f-deadline').value;$('f-deadline').min=dv&&dv<td?'':td;$('f-deadline').setCustomValidity('')}
   $('f-folder').value=r?(r.folder_id&&folders.some(f=>f.id===r.folder_id)?r.folder_id:''):(folder!=='all'&&folder!=='none'?folder:'');
   fAuto=false;fpOpen(false);renderFChips();
+  {const on=hasMg&&!!refRec();$('f-mgw').hidden=!on;$('f-mgt').textContent='По рекомендации от '+refRec();$('f-mg').setAttribute('aria-pressed',String(!!(r&&r.ref_mg)))}
   $('f-def').value=(draft.steps.find(x=>x.def&&!x.done)||{}).d||'';
   $('s-text').value='';$('s-date').value='';$('p-amt').value='';$('p-due').value='';$('p-duerow').hidden=true;$('x-text').value='';$('x-due').value='';$('x-box').hidden=true;$('x-open').hidden=false;
   renderDraft();checkDup();
@@ -1674,6 +1676,7 @@ function renderFChips(){const v=$('f-folder').value,f=folders.find(x=>x.id===v);
   $('f-fhint').innerHTML=f?`Папка: <b>${esc(f.name)}</b>${fAuto?' · по типу работы':''}`:'Без папки'}
 const fpOpen=o=>{$('f-fpop').hidden=!o;$('f-fbtn').setAttribute('aria-expanded',String(!!o))};
 $('f-fbtn').addEventListener('click',()=>fpOpen($('f-fpop').hidden));
+$('f-mg').addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))});
 document.addEventListener('click',e=>{if(!$('f-fpop').hidden&&!e.target.closest('#dlg .fpick'))fpOpen(false)});
 $('f-fchips').addEventListener('click',e=>{if(e.target.id==='f-newf'){fpOpen(false);fromForm=true;openFolder();return}
   const b=e.target.closest('[data-ff]');if(b){$('f-folder').value=b.dataset.ff;fAuto=false;renderFChips();fpOpen(false)}});
@@ -1723,6 +1726,7 @@ $('frm').addEventListener('submit',async e=>{
   const r={id:editing?.id||uid(),created:editing?.created||Date.now(),grp:editing?.grp||'',topic:editing?.topic||'',payments:draft.payments,fixes:draft.fixes,steps:draft.steps,folder_id:$('f-folder').value||null};
   syncCts();
   for(const k of F)r[k]=$('f-'+k).value.trim();
+  if(hasMg&&!$('f-mgw').hidden)r.ref_mg=$('f-mg').getAttribute('aria-pressed')==='true';
   if(!r.name)return;
   if(r.status==='done'){const debt=Math.max(0,(+r.price||0)-sumPay(r.payments)),fx=r.fixes.filter(x=>!x.done).length;if(debt>0||fx>0){const fs=$('f-status');fs.setCustomValidity(`Нельзя сдать работу: ${whyNot(debt,fx)}. ${debt>0?'Добавьте оплату':'Отметьте правки исправленными'} или выберите другой статус.`);fs.reportValidity();return}}
   r.deadline=r.deadline||null;
