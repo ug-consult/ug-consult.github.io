@@ -316,7 +316,7 @@ let SIT=null;
 function sitter(on){if(!on||!NY.on){if(SIT){SIT.stop=1;SIT.V.remove();SIT=null}return}
   const inp=document.querySelector('#pg-urgent .srch input');if(!inp||!inp.offsetParent)return;
   const edge=()=>{const r=inp.getBoundingClientRect(),rad=parseFloat(getComputedStyle(inp).borderTopRightRadius)||0;return{x:r.right-rad-22+scrollX,y:r.top+scrollY}};
-  if(SIT){if(SIT.sat){const e=edge();SIT.place(e.x,e.y+7.5)}return}
+  if(SIT){if(SIT.sat&&!SIT.busy){const e=edge();SIT.place(e.x,e.y+7.5)}return}
   const V=document.createElement('div');V.className='ny-visit';V.setAttribute('aria-hidden','true');
   V.innerHTML=`<svg viewBox="-30 -60 60 66"><g class="fx"></g><g class="vb"><g class="body">${GNOME_FIG}</g></g></svg><div class="ny-say"></div>`;
   const S=SIT={V,stop:0,sat:0},sayE=V.querySelector('.ny-say'),body=V.querySelector('.body'),LG=[...V.querySelectorAll('.legs > *')],AL=V.querySelector('.aL'),AR=V.querySelector('.aR');
@@ -335,7 +335,29 @@ function sitter(on){if(!on||!NY.on){if(SIT){SIT.stop=1;SIT.V.remove();SIT=null}r
   // сидит на краю: ножки свисают и по очереди болтаются, ручки упираются в край
   const dangle=now=>{const t=now/1000,w=Math.sin(t*2*Math.PI/.95);[[-1,w],[1,-w]].forEach(([sd,v],i)=>{const th=v*26*Math.PI/180,kick=Math.max(0,v)*2.4,Ln=9-kick,hx=sd*2.4;leg(i,hx,-5,hx+sd*.6-Math.sin(th)*Ln*.35,-5+Math.cos(th)*Ln,v*18)});
     AL.setAttribute('transform','rotate(-88 -2 -15)');AR.setAttribute('transform','rotate(88 2 -15)');place(X,Y,{r:Math.sin(t*1.3)*2.5})};
-  const sit=()=>{const e=edge();F=1;mode('');still();S.sat=1;place(e.x,e.y+7.5);const loop=now=>{if(S.stop||!V.isConnected)return;dangle(now);requestAnimationFrame(loop)};requestAnimationFrame(loop)};
+  const sit=()=>{const e=edge();F=1;mode('');still();S.sat=1;S.busy=0;place(e.x,e.y+7.5);const loop=now=>{if(S.stop||S.busy||!V.isConnected)return;dangle(now);requestAnimationFrame(loop)};requestAnimationFrame(loop)};
+  // нажали на сидящего гномика: падает на «Просрочено», ругается, встаёт и забирается обратно
+  const fall=async()=>{if(!S.sat||S.busy)return;S.busy=1;clearTimeout(S.hush);
+    if(RM){say('Бля..');await wait(1600);say('');S.busy=0;return}
+    const e=edge(),T=document.querySelector('#pg-urgent .ug .tbl'),gy=T?T.getBoundingClientRect().top+scrollY:e.y+80,x0=X,y0=Y;
+    still();mode('flail');say('Бля..');
+    await phase(160,k=>place(x0,y0-6*Math.sin(Math.PI*k),{r:-10*k}));
+    const fd=Math.max(300,Math.sqrt(Math.max(0,gy-y0)/1.4)*55);
+    await phase(fd,k=>place(x0+10*k,y0+(gy-y0)*k*k,{r:-10-60*k}));
+    mode('');puff(X,Y,8);sayE.style.top='66px';
+    await phase(240,k=>place(X,gy,{r:-70-18*Math.sin(Math.PI*k/2),sy:1-.25*Math.sin(Math.PI*k)}));
+    mode('sad');await phase(1700,k=>place(X,gy,{r:-88+Math.sin(k*Math.PI*3)*3}));
+    say('');sayE.style.top='';mode('');await phase(380,k=>place(X,gy,{r:-88*(1-k),sy:1-.12*Math.sin(Math.PI*k)}));
+    mode('dizzy');await phase(500,k=>place(X,gy,{r:Math.sin(k*Math.PI*4)*7}));
+    // бежит под край и карабкается вверх
+    const e2=edge(),a=X,d=Math.abs(e2.x-a);F=e2.x<a?-1:1;mode('jsrun');
+    if(d>3)await phase(Math.max(320,d*7),k=>{const up=gait(d*k,38,8);place(a+(e2.x-a)*k,gy-up,{r:F*6})});
+    still();F=1;mode('grip kick');const ty=edge().y;
+    await phase(Math.max(900,(gy-ty)*9),k=>{const c=edge();place(c.x+Math.sin(k*Math.PI*6)*2,gy+(ty-gy)*k-Math.abs(Math.sin(k*Math.PI*5))*3,{r:Math.sin(k*Math.PI*6)*6})});
+    mode('');await phase(260,k=>{const c=edge();place(c.x,c.y-5*Math.sin(Math.PI*k)+7.5*k)});
+    sit()};
+  V.querySelector('svg').style.pointerEvents='none';body.style.pointerEvents='visiblePainted';body.style.cursor='pointer';
+  body.addEventListener('click',e=>{e.stopPropagation();fall()});
   document.body.appendChild(V);
   const card=document.querySelector('.kpi[data-page="urgent"]');
   if(RM||!card){sit();return}
@@ -356,7 +378,7 @@ function sitter(on){if(!on||!NY.on){if(SIT){SIT.stop=1;SIT.V.remove();SIT=null}r
     if(dist>4)await phase(Math.max(700,dist*6),k=>{const dd=dist*k,up=gait(dd,38,10);place(a.x+(e.x-a.x)*k,e.y-up,{r:F*7});const st=Math.floor(dd/30);if(st>lp){lp=st;puff(X-F*4,Y)}});
     // садится
     still();F=1;mode('');await phase(300,k=>place(e.x,e.y+7.5*k,{sy:1-.1*Math.sin(Math.PI*k)}));
-    sit();setTimeout(()=>{if(SIT===S)say('')},2600)})()}
+    sit();S.hush=setTimeout(()=>{if(SIT===S&&!S.busy)say('')},2600)})()}
 function gpos(){const g=L&&document.querySelector('.ny-gn');if(!g||!GAT)return;const off=()=>{g.style.display='none'};g.style.display='';
   {const U=document.getElementById('pg-urgent');const u=!!(U&&!U.hidden&&U.offsetParent);sitter(u);if(u)return off()}
   const vis=q=>q&&[...document.querySelectorAll(q)].find(e=>e.offsetParent);let x,y,w;

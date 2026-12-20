@@ -480,5 +480,5 @@ size();addEventListener('resize',size);if(!reduce)tick();
 <script>/* «Кабинет студента» в подвале — только если кабинеты студентов не выключены (site_flags k='stud_on') */
 (function(){const l=document.getElementById('stl'),C=window.STUDENTS_CONFIG||{};let done=false;const fin=on=>{if(done)return;done=true;l.hidden=!on};setTimeout(()=>fin(true),4000);
 try{if(!C.url||!C.key)return fin(true);fetch(C.url+'/rest/v1/site_flags?k=eq.stud_on&select=k,v',{headers:{apikey:C.key}}).then(r=>r.ok?r.json():null).then(a=>fin(!(Array.isArray(a)&&a.some(x=>x.k==='stud_on'&&x.v===false)))).catch(()=>fin(true))}catch(e){fin(true)}})();</script>
-<script src="ny.js?v=24" data-behind="#nav"></script>
+<script src="ny.js?v=25" data-behind="#nav"></script>
 </body></html>
