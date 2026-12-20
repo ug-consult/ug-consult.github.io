@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261220224133">
+<meta name="build" content="20261220224420">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -534,7 +534,7 @@ html.light input[type=date].cd-open{border-color:#3a3833!important;box-shadow:0 
 .colstop{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(ellipse 60% 40% at 50% 0,rgba(255,160,70,.18),transparent 70%),#0f0f0e}.colstop[hidden]{display:none}.csw{max-width:520px}.cse{font-size:72px;line-height:1;margin-bottom:14px}.colstop h1{font:700 clamp(26px,5vw,38px)/1.2 var(--serif,Georgia,serif);margin:0 0 12px;color:var(--ink,#f1eadb)}.colstop p{color:var(--mut,#aaa49a);font-size:16.5px;line-height:1.55;margin:0 0 24px}body.csoff{overflow:hidden}
 .nost .stonly,.nost [data-nw="ref"],.nost [data-nw="site"]{display:none!important}
 .osty{border-top:1px solid var(--line);margin-top:4px;border-radius:12px}#ssub .otg,#psub .otg{border-top:0;margin-top:0}
-dialog.stwarn{border:2px solid #d9534a!important;box-shadow:0 0 0 6px rgba(217,83,74,.18),0 30px 80px rgba(0,0,0,.6)!important}dialog.stwarn h2{color:#ff8f85;margin-top:0}.stbox{background:rgba(217,83,74,.1);border:1px solid rgba(217,83,74,.45);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:14px;line-height:1.5}.stbox ul{margin:4px 0 0;padding-left:20px}.stchk{display:flex;gap:10px;align-items:center;font-weight:600;margin:0 0 4px;cursor:pointer}.stchk input{width:20px;height:20px;accent-color:#d9534a}button.stred{background:#c9443c!important;color:#fff!important;border-color:#c9443c!important}button.stred:disabled{opacity:.45;cursor:not-allowed}
+dialog.stwarn{border:2px solid #d9534a!important;box-shadow:0 0 0 6px rgba(217,83,74,.18),0 30px 80px rgba(0,0,0,.6)!important}dialog.stwarn h2{color:#ff8f85;margin-top:0}.stbox{background:rgba(217,83,74,.1);border:1px solid rgba(217,83,74,.45);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:14px;line-height:1.5}.stbox ul{margin:4px 0 0;padding-left:20px}.stchk{display:flex;gap:10px;align-items:center;font-weight:600;margin:0 0 4px;cursor:pointer}.stchk input{width:20px;height:20px;accent-color:#d9534a}button.askd .askt{font-size:14.5px;line-height:1.55;white-space:pre-line;margin:0 0 16px;color:var(--ink)}.askd.red{border:2px solid #d9534a!important}.askd.red h2{color:#ff8f85}.stred{background:#c9443c!important;color:#fff!important;border-color:#c9443c!important}button.stred:disabled{opacity:.45;cursor:not-allowed}
 .otg{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border-radius:12px;cursor:pointer;font-size:15px;font-weight:500;border-top:1px solid var(--line);margin-top:4px}.otg:hover{background:rgba(216,178,103,.08)}.otg>span{flex:1;display:flex;flex-direction:column;line-height:1.2}.otg small{font-size:12px;color:var(--mut);font-weight:400}
 .otg input.sw{appearance:none;-webkit-appearance:none;flex:none;width:48px!important;height:28px!important;min-height:0!important;border-radius:999px;background:rgba(127,127,127,.35)!important;border:1px solid var(--line2);position:relative;cursor:pointer;transition:background .2s;margin:0;padding:0}.otg input.sw:after{width:20px;height:20px}.otg input.sw:checked{background:linear-gradient(180deg,#f2d898,#d2a957)!important;border-color:transparent}.otg input.sw:checked:after{transform:translateX(20px)}
 .cfl .nyt{grid-column:1/-1;padding:14px 16px;border:1px solid var(--line2);border-radius:14px;background:linear-gradient(135deg,rgba(216,178,103,.10),transparent 60%)}
@@ -985,6 +985,7 @@ html.light ::-webkit-scrollbar-thumb{background:rgba(120,90,40,.35);background-c
   <h2>Папки</h2><p class="sm" style="margin:-4px 0 10px">Названия, порядок и какие папки закреплены в строке над списком. Откреплённая папка не пропадает — её можно открыть отсюда. Всё сохраняется сразу.</p>
   <div id="fmbody"></div>
   <div class="acts"><button type="button" id="fm-new">+ Новая папка</button><button type="button" class="pri" id="fm-x">Готово</button></div></div></dialog>
+<dialog id="askdlg" class="small askd"><form method="dialog"><h2 id="ask-h">Подтвердите действие</h2><div class="askt" id="ask-t" style="white-space:pre-line"></div><div class="acts"><span></span><div><button type="button" id="ask-no">Отмена</button><button type="button" class="pri" id="ask-yes">Да</button></div></div></form></dialog>
 <dialog id="stdlg" class="small stwarn"><form method="dialog" id="stfrm">
   <h2 id="st-h"></h2>
   <div class="stbox" id="st-tx"></div>
@@ -1265,7 +1266,7 @@ async function loadRefs(){try{const pm=await sb.from('students').select('id,ref_
 // обработчики карточки работают и в окнах «Кабинет студента» / «Скидка»
 const VB={addEventListener:(t,f)=>{$('vbody').addEventListener(t,f);$('subbody').addEventListener(t,f)}};
 VB.addEventListener('click',async e=>{const b=e.target.closest('[data-refdel]');if(!b)return;
-  if(!confirm('Отменить это приглашение? Оно перестанет засчитываться, а этот студент не сможет пригласить этого друга повторно.'))return;
+  if(!await ask('Отменить это приглашение? Оно перестанет засчитываться, а этот студент не сможет пригласить этого друга повторно.'))return;
   try{const{error}=await sb.from('refs').update({status:'del',decided_at:new Date().toISOString()}).eq('id',+b.dataset.refdel||b.dataset.refdel);if(error)throw error;await loadRefs();toast('Приглашение отменено')}catch(x){oops(x)}});
 $('x-refset').onclick=()=>{$('mpan').hidden=true;$('rfs-max').value=refMax();$('rfs-rec').value=refRec();$('rfsdlg').showModal()};
 $('rfs-cancel').onclick=()=>$('rfsdlg').close();
@@ -1375,6 +1376,12 @@ const fname=id=>folders.find(f=>f.id===id)?.name||'';
 const fUn=()=>new Set(Array.isArray(CFG.fUnpin)?CFG.fUnpin:[]);
 function fmRender(){if(!$('fmdlg').open)return;const un=fUn(),mr=rows.filter(inMode);
   $('fmbody').innerHTML=folders.length?folders.map((f,i)=>{const p=!un.has(f.id);return `<div class="fmrow${p?'':' off'}"><input data-fmren="${esc(f.id)}" value="${esc(f.name)}" maxlength="60" aria-label="Название папки"><span class="c" title="Студентов в папке">${mr.filter(r=>r.folder_id===f.id).length}</span><button type="button" class="fpin${p?' on':''}" data-fmpin="${esc(f.id)}" title="${p?'Убрать из строки над списком':'Показывать в строке над списком'}">${p?'📌 Закреплена':'Откреплена'}</button><button type="button" data-fmopen="${esc(f.id)}" title="Открыть папку">Открыть</button><button type="button" data-fmmv="${i}|-1" aria-label="Выше"${i?'':' disabled'}>↑</button><button type="button" data-fmmv="${i}|1" aria-label="Ниже"${i<folders.length-1?'':' disabled'}>↓</button><button type="button" class="ghost" data-fmdel="${esc(f.id)}" aria-label="Удалить папку">×</button></div>`}).join(''):'<p class="sm">Папок пока нет.</p>'}
+// подтверждение в стиле кабинета вместо системного окна браузера
+function ask(t){return new Promise(res=>{const d=$('askdlg'),red=/удал|закрыть доступ|без сохранения|отменить это/i.test(t);
+  $('ask-t').textContent=t;$('ask-h').textContent=red?'Точно?':'Подтвердите действие';d.classList.toggle('red',red);
+  const y=$('ask-yes');y.className=red?'stred':'pri';y.textContent=red?(/закрыть/i.test(t)?'Закрыть':/отменить/i.test(t)?'Отменить':'Удалить'):'Да';
+  const done=v=>{d.removeEventListener('close',onc);$('ask-yes').onclick=$('ask-no').onclick=null;if(d.open)d.close();res(v)},onc=()=>done(false);
+  $('ask-yes').onclick=()=>done(true);$('ask-no').onclick=()=>done(false);d.addEventListener('close',onc);d.showModal();y.focus()})}
 // «Без папки» → разложить по папкам по типу работы (папка задаётся у типа в «Настройки → Типы работ»)
 let NFRES='';
 const noFold=r=>!r.folder_id||!folders.some(f=>f.id===r.folder_id);
@@ -1385,7 +1392,7 @@ function nfShow(){const b=$('nfbar');const on=folder==='none'&&!RO&&folders.leng
   b.innerHTML=`<div><b>Без папки: ${n} ${n%10===1&&n%100!==11?'студент':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'студента':'студентов'}${na?` (из них в архиве ${na})`:''}</b><small>Разложу по папкам по типу работы: диплом — в папку, выбранную у «Диплома», и так далее. Папка у типа выбирается в «Настройки → Типы работ».</small>${NFRES?`<p class="nfres">${NFRES}</p>`:''}</div>${n?'<button type="button" class="sm" id="nf-go">Разложить по папкам</button>':''}`}
 async function nfRun(){if(RO)return;const {go,stay}=nfPlan();const nGo=[...go.values()].reduce((s,g)=>s+g.l.length,0),st=[...stay].map(([n,c])=>`«${n}» — ${c}`).join(', ');const tw=stay.size===1?'типа':'типов';
   if(!nGo){NFRES=`⚠ Оставлены без движения: не определена папка у ${tw} ${st}. Выберите папку у типа в «Настройки → Типы работ».`;nfShow();return}
-  if(!confirm(`Перенести по папкам:\n${[...go.values()].map(g=>`• «${g.name}» — ${g.l.length}`).join('\n')}${st?`\n\nОстанутся без папки (не определена папка у типа): ${st}`:''}\n\nПеренести?`))return;
+  if(!await ask(`Перенести по папкам:\n${[...go.values()].map(g=>`• «${g.name}» — ${g.l.length}`).join('\n')}${st?`\n\nОстанутся без папки (не определена папка у типа): ${st}`:''}\n\nПеренести?`))return;
   let n=0,bad=0;for(const [fid,g] of go)for(const r of g.l){const x=rows.find(y=>y.id===r.id);if(!x)continue;try{await put({...x,folder_id:fid});n++}catch(e){bad++;console.warn(e)}}
   AUTOMSG='';NFRES=`✓ Перенесено: ${n}.`+(bad?` Не получилось: ${bad}, нажмите ещё раз.`:'')+(st?` ⚠ Оставлены без движения: не определена папка у ${tw} ${st}. Выберите папку у типа в «Настройки → Типы работ».`:'');
   render();toast(`Перенесено по папкам: ${n}`)}
@@ -1776,7 +1783,7 @@ $('frm').addEventListener('submit',async e=>{
   try{await put(r);if(draft.dap!=null)discSet(r.id,{p:draft.dap});else if(draft.dno!=null&&prev)discSet(r.id,{no:draft.dno});$('dlg').close();toast(prev?'Изменения сохранены':'Студент добавлен',prev?()=>put(prev):()=>drop(r.id))}catch(x){oops(x)}
   $('save').disabled=false;
 });
-$('rm').addEventListener('click',async()=>{const r=editing;if(!confirm(`Точно удалить «${r.name}»? Все оплаты и правки этого студента тоже удалятся.`))return;$('dlg').close();try{await drop(r.id);toast(`«${r.name}» удалён`,()=>put(r))}catch(x){oops(x)}});
+$('rm').addEventListener('click',async()=>{const r=editing;if(!await ask(`Точно удалить «${r.name}»? Все оплаты и правки этого студента тоже удалятся.`))return;$('dlg').close();try{await drop(r.id);toast(`«${r.name}» удалён`,()=>put(r))}catch(x){oops(x)}});
 $('cancel').addEventListener('click',()=>$('dlg').close());
 
 // ---------- окно студента ----------
@@ -1859,7 +1866,7 @@ VB.addEventListener('click',async e=>{const b=e.target.closest('[data-sc]');if(!
   if(k==='link')scCopy(`Ваш кабинет: здесь видно, на каком этапе работа. ${scLink(r.scode)}`,'Ссылка скопирована — отправьте её студенту');
   if(k==='see'){newTab(scLink(r.scode)+'&pv=1')}
   if(k==='code')scCopy(STUD.fmtCode(r.scode),'Код скопирован');
-  if(k==='new'){if(!confirm('Сделать новый код? Старая ссылка и старый код перестанут работать — студенту нужно будет отправить новую ссылку.'))return;const old=r.scode;try{const c=STUD.newCode();for(const x of rows.filter(x=>x.scode===old||x.id===r.id))await put({...x,scode:c});toast('Новый код создан, старый больше не работает')}catch(x){oops(x)}}
+  if(k==='new'){if(!await ask('Сделать новый код? Старая ссылка и старый код перестанут работать — студенту нужно будет отправить новую ссылку.'))return;const old=r.scode;try{const c=STUD.newCode();for(const x of rows.filter(x=>x.scode===old||x.id===r.id))await put({...x,scode:c});toast('Новый код создан, старый больше не работает')}catch(x){oops(x)}}
 });
 VB.addEventListener('change',async e=>{const c=e.target.closest('[data-scn]');if(c){const r=vr();if(!r)return;const t=c.dataset.scn,cur=STUD.needOn(STUD.studCfg(CFG.stud,CFG.statuses).s,r.status,r.sneed).filter(x=>x!==t);
   try{await put({...r,sneed:{st:r.status,on:c.checked?[...cur,t]:cur}});renderView();toast(c.checked?'Студент видит: '+t:'Пункт снят')}catch(x){oops(x);renderView()}return}
@@ -1894,7 +1901,7 @@ VB.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='v-
 $('vdlg').addEventListener('click',e=>{if(e.target===$('vdlg'))$('vdlg').close()});
 $('v-save').addEventListener('click',async()=>{if($('v-fx')&&$('v-fx').value.trim()&&(await addViewFix())===false)return;$('vdlg').close()});
 $('v-del').addEventListener('click',async()=>{const r=vr();if(!r)return;
-  if(!confirm(`Удалить «${r.name}» полностью?\n\nУдалятся все данные: контакт, оплаты (${rub(r.paid)}), правки, сроки и заметки.`))return;
+  if(!await ask(`Удалить «${r.name}» полностью?\n\nУдалятся все данные: контакт, оплаты (${rub(r.paid)}), правки, сроки и заметки.`))return;
   $('vdlg').close();try{await drop(r.id);toast(`«${r.name}» удалён`,()=>put(r))}catch(x){oops(x)}});
 $('v-new').addEventListener('click',()=>{const r=vr();if(!r)return;$('vdlg').close();open(null);newFor=r.id;
   $('dt').textContent='Новая работа';$('f-name').value=r.name;setCts(r.contact||'');$('f-sup').value=r.sup||'';
@@ -1979,7 +1986,7 @@ $('fmbody').addEventListener('click',async e=>{const b=e.target.closest('button'
   if(b.dataset.fmpin){const un=fUn(),id=b.dataset.fmpin;un.has(id)?un.delete(id):un.add(id);try{await saveSettings({...CFG,fUnpin:[...un]})}catch(x){oops(x)}fmAfter();return}
   if(RO){toast('Сейчас только просмотр');return}
   if(b.dataset.fmmv){const [i,d]=b.dataset.fmmv.split('|').map(Number),j=i+d;if(j<0||j>=folders.length)return;folders.forEach((f,k)=>f.pos=k);const a={...folders[i],pos:j},c={...folders[j],pos:i};try{await putFolder(a);await putFolder(c);folders.sort((x,y)=>x.pos-y.pos)}catch(x){oops(x)}fmAfter();return}
-  if(b.dataset.fmdel){const f=folders.find(x=>x.id===b.dataset.fmdel);if(f&&confirm(`Удалить папку «${f.name}»? Студенты перейдут в «Без папки».`)){try{await dropFolder(f.id);toast('Папка удалена')}catch(x){oops(x)}fmAfter()}}});
+  if(b.dataset.fmdel){const f=folders.find(x=>x.id===b.dataset.fmdel);if(f&&await ask(`Удалить папку «${f.name}»? Студенты перейдут в «Без папки».`)){try{await dropFolder(f.id);toast('Папка удалена')}catch(x){oops(x)}fmAfter()}}});
 $('fmbody').addEventListener('change',async e=>{const el=e.target.closest('[data-fmren]');if(!el)return;const f=folders.find(x=>x.id===el.dataset.fmren),n=el.value.trim();if(!f)return;if(!n){el.value=f.name;return}if(n!==f.name){try{await putFolder({...f,name:n});toast('Папка переименована')}catch(x){oops(x)}fmAfter()}});
 $('folders').addEventListener('click',e=>{
   const ed=e.target.closest('[data-fedit]');if(ed){openFolder(folders.find(f=>f.id===ed.dataset.fedit));return}
@@ -2161,11 +2168,11 @@ $('nfrm').addEventListener('submit',async e=>{e.preventDefault();if(nImgs.some(u
  try{if(v.pinned){const u=await sb.from('news').update({pinned:false}).eq('pinned',true).neq('id',nEdit??-1);if(u.error)throw u.error}
   const r=nEdit?await sb.from('news').update(v).eq('id',nEdit):await sb.from('news').insert(v);if(r.error)throw r.error;
   nNew=[];nDrop(nRm.map(nPath));nRm=[];toast(nEdit?'Новость сохранена — на сайте обновится сразу':'Новость опубликована на сайте');nForm(null);await nLoad()}catch(x){/images/i.test(x.message||'')?toast('Для картинок нужно выполнить SQL для картинок (колонка images)'):oops(x)}finally{$('n-save').disabled=false}});
-$('n-del').addEventListener('click',async()=>{if(!nEdit||!confirm('Удалить эту новость с сайта?'))return;const imgs=NEWS.find(n=>n.id===nEdit)?.images||[];const {error}=await sb.from('news').delete().eq('id',nEdit);if(error)return oops(error);nDrop([...imgs,...nNew].map(nPath));nNew=[];toast('Новость удалена');nForm(null);nLoad()});
+$('n-del').addEventListener('click',async()=>{if(!nEdit||!await ask('Удалить эту новость с сайта?'))return;const imgs=NEWS.find(n=>n.id===nEdit)?.images||[];const {error}=await sb.from('news').delete().eq('id',nEdit);if(error)return oops(error);nDrop([...imgs,...nNew].map(nPath));nNew=[];toast('Новость удалена');nForm(null);nLoad()});
 
 let CFDIRTY=false;
 // закрыть настройки: если есть несохранённые изменения — спросить
-function cfClose(){if(CFDIRTY&&!confirm('Есть несохранённые изменения. Закрыть без сохранения?'))return;CFDIRTY=false;$('cfdlg').close()}
+async function cfClose(){if(CFDIRTY&&!await ask('Есть несохранённые изменения. Закрыть без сохранения?'))return;CFDIRTY=false;$('cfdlg').close()}
 $('cf-cancel').addEventListener('click',cfClose);$('cf-x').addEventListener('click',cfClose);
 $('cfdlg').addEventListener('cancel',e=>{if(CFDIRTY){e.preventDefault();cfClose()}});
 $('cfbody').addEventListener('input',()=>CFDIRTY=true);$('cfbody').addEventListener('change',e=>{if(!e.target.closest('[data-fren]'))CFDIRTY=true});
@@ -2191,10 +2198,10 @@ $('cfdlg').addEventListener('click',async e=>{
   const up=e.target.closest('[data-cup]'),dn=e.target.closest('[data-cdn]'),del=e.target.closest('[data-cdel]');
   if((up||dn)&&L){const i=+(up||dn).dataset[up?'cup':'cdn'],j=up?i-1:i+1;if(j>=0&&j<L.length){[L[i],L[j]]=[L[j],L[i]];renderCf()}return}
   if(del&&L){const i=+del.dataset.cdel,it=L[i];
-    if(cfTab==='kinds'){const n=rows.filter(r=>r.kind===it.id).length;if(n&&!confirm(`У ${n} студ. этот тип работы. После удаления у них будет написано «Другое». Удалить?`))return}
-    if(cfTab==='statuses'){const n=rows.filter(r=>r.status===it.id).length;if(n&&!confirm(`У ${n} студ. этот статус. Они станут «В работе». Удалить?`))return}
+    if(cfTab==='kinds'){const n=rows.filter(r=>r.kind===it.id).length;if(n&&!await ask(`У ${n} студ. этот тип работы. После удаления у них будет написано «Другое». Удалить?`))return}
+    if(cfTab==='statuses'){const n=rows.filter(r=>r.status===it.id).length;if(n&&!await ask(`У ${n} студ. этот статус. Они станут «В работе». Удалить?`))return}
     L.splice(i,1);renderCf();return}
-  const fd=e.target.closest('[data-fdel]');if(fd){const f=folders.find(x=>x.id===fd.dataset.fdel);if(f&&confirm(`Удалить папку «${f.name}»? Студенты перейдут в «Без папки».`)){try{await dropFolder(f.id);renderCf();toast('Папка удалена')}catch(x){oops(x)}}return}
+  const fd=e.target.closest('[data-fdel]');if(fd){const f=folders.find(x=>x.id===fd.dataset.fdel);if(f&&await ask(`Удалить папку «${f.name}»? Студенты перейдут в «Без папки».`)){try{await dropFolder(f.id);renderCf();toast('Папка удалена')}catch(x){oops(x)}}return}
   const fu=e.target.closest('[data-fup]'),fdn=e.target.closest('[data-fdn]');if(fu||fdn){const i=+(fu?fu.dataset.fup:fdn.dataset.fdn),j=fu?i-1:i+1;if(j<0||j>=folders.length)return;
     const a={...folders[i],pos:j},b={...folders[j],pos:i};try{folders.forEach((f,k)=>f.pos=k);await putFolder({...a});await putFolder({...b});folders.sort((x,y)=>x.pos-y.pos);renderCf()}catch(x){oops(x)}return}
   if(e.target.closest('[data-fnew]')){fromForm=false;openFolder();$('fdlg').addEventListener('close',()=>setTimeout(()=>{if($('cfdlg').open)renderCf()},300),{once:true})}
@@ -2227,7 +2234,7 @@ $('cfdlg').addEventListener('change',async e=>{const el=e.target;
     if(!el.checked&&n)toast(`Сейчас в этом статусе ${n} студ. — у них он останется, пока не смените`);
     K.off=el.checked?K.off.filter(x=>x!==id):[...K.off,id];if(!el.checked)SOPEN.delete(id);
     {const d=el.closest('details'),kn=(SD.kinds.find(k=>k.id===SK)||{}).name||'';if(d){d.classList.toggle('soff',!el.checked);if(!el.checked)d.open=false;const sm=d.querySelector('summary small');if(sm)sm.textContent=el.checked?(K.s[id]&&K.s[id].lb||''):`не используется у «${kn}»`}}return}
-  if(el.dataset.skcopy!=null&&el.value){const fr=SD.stud.k[el.value],nm=(SD.kinds.find(k=>k.id===el.value)||{}).name;if(fr&&confirm(`Заменить настройки этого типа настройками «${nm}»?`)){SD.stud.k[SK]=cloneJ(fr);renderCf();toast(`Скопировано из «${nm}»`)}else el.value='';return}
+  if(el.dataset.skcopy!=null&&el.value){const fr=SD.stud.k[el.value],nm=(SD.kinds.find(k=>k.id===el.value)||{}).name;if(fr&&await ask(`Заменить настройки этого типа настройками «${nm}»?`)){SD.stud.k[SK]=cloneJ(fr);renderCf();toast(`Скопировано из «${nm}»`)}else el.value='';return}
   if(el.dataset.fren){const f=folders.find(x=>x.id===el.dataset.fren),n=el.value.trim();if(f&&n&&n!==f.name){try{await putFolder({...f,name:n});toast('Папка переименована')}catch(x){oops(x)}}}});
 $('cffrm').addEventListener('submit',async e=>{e.preventDefault();
   SD.kinds=SD.kinds.filter(k=>k.name.trim()).map(k=>({...k,name:k.name.trim()}));
@@ -2491,7 +2498,7 @@ $('audlg').addEventListener('click',e=>{const b=e.target.closest('[data-am]');if
 async function auSet(m){
   try{if(m==='all'){const W=stId('work',/^в работе$/i),P=stId('prep',/защит/i),L=rows.filter(r=>!isArc(r)&&r.deadline&&((r.status===W&&!r.fixes.some(x=>x.auto===true&&!x.done))||(P&&r.status===P&&!r.fixes.some(x=>x.auto==='def'&&!x.done))));
       const hot=L.filter(r=>(pd(r.deadline)-Date.now())/864e5<7).length;
-      if(!confirm(L.length?`Добавить авто-правку («Написать работу» или «Речь/преза») до срока сдачи ${L.length} ${L.length%10===1&&L.length%100!==11?'студенту':'студентам'} в статусах «В работе» и «Готовится к защите»?${hot?`\n\n${hot} из них сразу попадут в «Срочные»: срок сдачи уже прошёл или наступит в ближайшие 7 дней.`:''}\n\nДальше правила будут работать для всех. Отменить можно здесь же.`:'Сейчас в «В работе» нет студентов без такой правки. Включить правила для всех студентов?'))return;
+      if(!await ask(L.length?`Добавить авто-правку («Написать работу» или «Речь/преза») до срока сдачи ${L.length} ${L.length%10===1&&L.length%100!==11?'студенту':'студентам'} в статусах «В работе» и «Готовится к защите»?${hot?`\n\n${hot} из них сразу попадут в «Срочные»: срок сдачи уже прошёл или наступит в ближайшие 7 дней.`:''}\n\nДальше правила будут работать для всех. Отменить можно здесь же.`:'Сейчас в «В работе» нет студентов без такой правки. Включить правила для всех студентов?'))return;
       await saveSettings({...CFG,autoFix:'all'});auSync();let n=0;for(const r of L){const x=rows.find(y=>y.id===r.id);if(!x)continue;const dp=P&&x.status===P;try{await put({...x,fixes:[...x.fixes,{id:uid(),text:dp?'Речь/преза':'Написать работу',d:ymd(new Date()),done:false,due:x.deadline,auto:dp?'def':true}]});n++}catch(e){console.warn(e)}}
       AUTOMSG='';toast(n?`Готово: правка добавлена ${n} ${n%10===1&&n%100!==11?'студенту':'студентам'}`:'Готово: правила работают для всех студентов')}
     else if(m==='new'){await saveSettings({...CFG,autoFix:'new',autoFrom:autoMode()==='new'?(CFG.autoFrom||AUTO_FROM):Date.now()});toast('Готово: только для новых студентов')}
@@ -2501,7 +2508,7 @@ function auSync(){auShow();if($('cfdlg').open&&cfTab==='auto'){SD.autoFix=CFG.au
 // откат «Для всех студентов»: авто-правки у студентов, добавленных до автоматизаций (их ставит только этот режим)
 const auStale=()=>rows.filter(r=>!(+r.created>=AUTO_FROM)&&(r.fixes||[]).some(x=>x.auto&&!x.done));
 async function auUndo(){const L=auStale();if(!L.length)return;
-  if(!confirm(`Убрать авто-правки «Написать работу» и «Речь/преза» у ${L.length} ${L.length%10===1&&L.length%100!==11?'студента':'студентов'} и вернуть режим «Только для новых»? Ваши собственные правки и статусы не изменятся.`))return;
+  if(!await ask(`Убрать авто-правки «Написать работу» и «Речь/преза» у ${L.length} ${L.length%10===1&&L.length%100!==11?'студента':'студентов'} и вернуть режим «Только для новых»? Ваши собственные правки и статусы не изменятся.`))return;
   try{await saveSettings({...CFG,autoFix:'new',autoFrom:+CFG.autoFrom&&+CFG.autoFrom<=AUTO_FROM?+CFG.autoFrom:AUTO_FROM});auSync();let n=0,bad=0;
     for(const r of L){const x=rows.find(y=>y.id===r.id);if(!x)continue;try{await put({...x,fixes:x.fixes.filter(f=>!(f.auto&&!f.done))});n++}catch(e){bad++;console.warn(e)}}
     AUTOMSG='';auSync();toast(bad?`Убрала у ${n}, не получилось у ${bad} — нажмите ещё раз`:`Готово: авто-правки убраны у ${n} ${n%10===1&&n%100!==11?'студента':'студентов'}`)}catch(x){auSync();oops(x)}}
@@ -2540,11 +2547,11 @@ async function tLoad(){$('terr').hidden=true;$('tlist').innerHTML='<p class="sm"
  TM=data||[];tRender()}
 async function tDo(p,i){try{const r=await p;if(r.error)throw r.error;TM[i].until=r.data;tRender();toast(r.data?`${TM[i].email}: доступ до ${dRu(r.data)}`:`${TM[i].email}: доступ закрыт`)}catch(e){toast(errText(e))}}
 $('x-team').addEventListener('click',()=>{$('tdlg').showModal();tLoad()});
-$('tlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+$('tlist').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.more){const m=$('tm'+b.dataset.more);m.hidden=!m.hidden;return}
  if(b.dataset.ext){const i=+b.dataset.ext,m=b.dataset.sel?+$('tmn'+i).value:+b.dataset.m;tDo(sb.rpc('extend_access',{uid:TM[i].id,months:m}),i)}
  if(b.dataset.set){const i=+b.dataset.set,d=$('tmd'+i).value;if(!d){toast('Выберите дату');return}tDo(sb.rpc('set_access',{uid:TM[i].id,d}),i)}
- if(b.dataset.close){const i=+b.dataset.close;if(!confirm(`Закрыть доступ для ${TM[i].email}? Данные коллеги сохранятся, но менять их будет нельзя.`))return;tDo(sb.rpc('set_access',{uid:TM[i].id,d:null}),i)}});
+ if(b.dataset.close){const i=+b.dataset.close;if(!await ask(`Закрыть доступ для ${TM[i].email}? Данные коллеги сохранятся, но менять их будет нельзя.`))return;tDo(sb.rpc('set_access',{uid:TM[i].id,d:null}),i)}});
 function enter(session){
   const u=session?.user||null;
   if(u&&needPass){user=u;$('np-title').textContent=needPass==='invite'?'Добро пожаловать!':'Новый пароль';show('pass');return}
