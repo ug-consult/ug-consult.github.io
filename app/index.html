@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261220231713">
+<meta name="build" content="20261220231730">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -410,7 +410,7 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .noanim *,.noanim *::before,.noanim *::after{animation:none!important}.noanim #grain{display:none}
 .msgs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
 #cfdlg{width:min(760px,calc(100vw - 24px))}
-.cftabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.cftabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.cftabs .chip .cfi{width:17px;height:17px;flex:none;margin-right:9px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.85}.cftabs .chip{display:flex;align-items:center}.cftabs .chip[aria-pressed=true] .cfi{opacity:1}
 #cfdlg{width:min(1180px,calc(100vw - 24px));height:min(920px,calc(100dvh - 24px));max-height:calc(100dvh - 24px);overflow:hidden}
 .hsw{display:flex;align-items:center;gap:12px;cursor:pointer;margin:0;min-width:0}.hsw span{display:flex;flex-direction:column;line-height:1.25}.hsw b{font-size:15px}.hsw small{font-size:12.5px;color:var(--mut)}
 .hsw input.sw{appearance:none;-webkit-appearance:none;flex:none;width:56px!important;height:32px!important;min-height:0!important;border-radius:999px;background:rgba(127,127,127,.35)!important;border:1px solid var(--line2);position:relative;cursor:pointer;transition:background .2s;margin:0;padding:0}
@@ -2022,12 +2022,23 @@ $('ff-cancel').addEventListener('click',()=>$('fdlg').close());
 // ---------- окно настроек ----------
 let SD=null,cfTab='kinds';
 let CFANIM=false;
+// значки вкладок настроек
+const CFI={kinds:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>',
+  statuses:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+  fixes:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+  msgs:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+  folders:'<path d="M3 6h6l2 2h10v11H3z"/>',
+  stud:'<path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6V16c1.6 1.6 3.4 2.3 5.5 2.3s3.9-.7 5.5-2.3v-4.4"/>',
+  look:'<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1-1.6-1-2.7 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10" cy="7" r="1.1"/><circle cx="14.5" cy="7" r="1.1"/>',
+  auto:'<path d="M13 3 5 13h6l-1 8 8-10h-6z"/>',
+  ntf:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  other:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>'};
 const CFT=[['kinds','Типы работ'],['statuses','Статусы'],['fixes','Шаблоны правок'],['msgs','Сообщения'],['folders','Папки'],['stud','Для студентов'],['look','Оформление'],['auto','Автоматизации'],['ntf','Уведомления'],['other','Прочее']];
 const cfList=()=>cfTab==='kinds'?SD.kinds:cfTab==='statuses'?SD.statuses:cfTab==='fixes'?SD.fixTpl:cfTab==='msgs'?SD.msgTpl:null;
 const cfBtns=(i,del=true)=>`<div class="cfb"><button type="button" data-cup="${i}" aria-label="Выше" title="Выше">↑</button><button type="button" data-cdn="${i}" aria-label="Ниже" title="Ниже">↓</button>${del?`<button type="button" data-cdel="${i}" aria-label="Удалить" title="Удалить">×</button>`:'<span style="width:40px"></span>'}</div>`;
 function renderCf(){
   if(!STON&&cfTab==='stud')cfTab='kinds';
-  $('cftabs').innerHTML=CFT.filter(([k])=>STON||k!=='stud').map(([k,t])=>`<button type="button" class="chip" data-cft="${k}" aria-pressed="${cfTab===k}">${t}${(k==='stud'||k==='look')&&nwOn(k)?'<i class="nw">new</i>':''}</button>`).join('');
+  $('cftabs').innerHTML=CFT.filter(([k])=>STON||k!=='stud').map(([k,t])=>`<button type="button" class="chip" data-cft="${k}" aria-pressed="${cfTab===k}">${CFI[k]?`<svg class="cfi" viewBox="0 0 24 24" aria-hidden="true">${CFI[k]}</svg>`:''}${t}${(k==='stud'||k==='look')&&nwOn(k)?'<i class="nw">new</i>':''}</button>`).join('');
   let h='';
   if(cfTab==='kinds')h=`<div class="cfhelp cfnote">Цена подставится сама при выборе типа — её можно изменить у студента. Срок сдачи любой работы попадает в «Срочные» заранее (сколько дней — во вкладке «Прочее»).<br>☑ <b>Длинная работа</b> — после «✓ Отправлено» студент остаётся в работе со статусом «Ждём ответ».<br>☐ Без галочки — студент сразу уходит в архив (если нет долга и открытых правок).<br>📁 <b>Папка</b> — при выборе этого типа в анкете студент сам попадёт в эту папку. «Любая» — папку выбираете сами.</div>`+SD.kinds.map((k,i)=>`<div class="cfrow"><div class="cff cfk"><input data-i="${i}" data-f="name" value="${esc(k.name)}" placeholder="Название" aria-label="Название типа"><input class="cfp" type="number" min="0" inputmode="numeric" data-i="${i}" data-f="price" value="${+k.price||''}" placeholder="Цена, ₽" aria-label="Цена по умолчанию"><label class="cfchk" title="После «✓ Отправлено» остаётся в работе («Ждём ответ»), а не уходит в архив"><input type="checkbox" data-i="${i}" data-f="big"${k.big?' checked':''}>Длинная работа</label><label class="cfkf" title="Новый студент с этим типом сам попадёт в эту папку"><svg aria-hidden="true"><use href="#i-folder"/></svg><select data-i="${i}" data-f="folder" aria-label="Папка для этого типа"><option value="">Папка: любая</option>${folders.map(f=>`<option value="${esc(f.id)}"${k.folder===f.id?' selected':''}>${esc(f.name)}</option>`).join('')}</select></label></div>${cfBtns(i)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить тип работы</button>`;
   if(cfTab==='statuses')h=`<p class="cfhelp">«Начало», «В работе», «Сдано» и «Отмена / отчисление» удалить нельзя: «Начало» ставится новому студенту само, «Сдано» и «Отмена / отчисление» переносят студента в архив. Цвет — кружок слева.</p>`+SD.statuses.map((s,i)=>`<div class="cfrow"><div class="cff"><input type="color" data-i="${i}" data-f="color" value="${esc(s.color)}" aria-label="Цвет"><input data-i="${i}" data-f="name" value="${esc(s.name)}" placeholder="Название" aria-label="Название статуса"></div>${cfBtns(i,s.id!=='work'&&!ARC.has(s.id)&&!s.start)}</div>`).join('')+`<button type="button" data-cadd>+ Добавить статус</button>`;
