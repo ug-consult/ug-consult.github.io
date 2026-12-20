@@ -348,15 +348,15 @@ function sitter(on){if(!on||!NY.on){if(SIT){SIT.stop=1;SIT.V.remove();SIT=null}r
     still();const h=body.getBoundingClientRect().height,x0=X,y0=Y,q0=br(),gy=T?T.getBoundingClientRect().top+scrollY:q0.b+50;
     // толчок: откидывается назад, ножки вверх
     mode('flail');say('Бля..');
-    await phase(220,k=>place(x0+4*k,y0-5*Math.sin(Math.PI*k),{r:-35*k}));
+    await phase(220,k=>place(x0,y0-5*Math.sin(Math.PI*k),{r:-35*k}));
     // летит вверх ногами, за строкой поиска
     const yEnd=gy-h*.92,fd=Math.max(420,Math.sqrt(Math.max(0,yEnd-y0)/1.4)*60);
-    await phase(fd,k=>{const e=k*k;place(x0+4+6*k,y0+(yEnd-y0)*e,{r:-35-145*Math.min(1,k*1.6)});clip(1)});
+    await phase(fd,k=>{const e=k*k;place(x0,y0+(yEnd-y0)*e,{r:-35-145*Math.min(1,k*1.6)});clip(1)});
     clip(0);mode('');puff(X,gy,8);
     // удар головой и заваливается на спину
     await phase(200,k=>place(X,yEnd,{r:180,sy:1-.18*Math.sin(Math.PI*k)}));
     sayE.style.top='66px';
-    await phase(420,k=>{const e=1-(1-k)*(1-k);place(X-6*e,yEnd+(gy-yEnd)*e,{r:180+88*e})});
+    await phase(420,k=>{const e=1-(1-k)*(1-k);place(x0+h*.5*e,yEnd+(gy-yEnd)*e,{r:180+88*e})});
     mode('sad');await phase(1600,k=>place(X,gy,{r:268+Math.sin(k*Math.PI*3)*3}));
     say('');sayE.style.top='';mode('');await phase(400,k=>place(X,gy,{r:268+92*k,sy:1-.12*Math.sin(Math.PI*k)}));
     mode('dizzy');await phase(500,k=>place(X,gy,{r:Math.sin(k*Math.PI*4)*7}));
