@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261220231242">
+<meta name="build" content="20261220231514">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -196,7 +196,7 @@ tbody tr:last-child td{border-bottom:0}
 .ug{margin-bottom:18px}
 .ugh{display:flex;gap:10px;align-items:center;font-family:var(--serif);font-size:18px;margin:0 0 8px;color:var(--ink)}
 .ugh span{font-family:PT Sans,system-ui,sans-serif;font-size:13px;color:var(--mut);font-weight:500}
-.ugh.p{color:var(--gold)}.ugh.l{color:var(--acc2)}.ugh.t{color:var(--warn)}.ugh.f{color:var(--gold2)}
+.ugh.p{color:var(--gold)}.ugt{all:unset;display:flex;gap:10px;align-items:center;cursor:pointer;color:inherit;font:inherit;border-radius:8px;padding:2px 6px 2px 0}.ugt:focus-visible{outline:2px solid var(--gold)}.ugt svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}.ug.fold .ugt svg{transform:rotate(-90deg)}.ug.fold>.tbl{display:none}.ug.fold{margin-bottom:6px}.ugt:hover span{color:var(--ink)}.ugh.l{color:var(--acc2)}.ugh.t{color:var(--warn)}.ugh.f{color:var(--gold2)}
 .tbl.ul{margin-top:0}
 .ui{display:grid;grid-template-columns:auto minmax(0,.9fr) minmax(0,1.3fr) 236px;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line2);cursor:pointer}
 .ui:last-child{border-bottom:0}
@@ -1058,7 +1058,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 <script src="../vendor/supabase-js-2.119.2.js"></script>
 <script src="../config.js?v=2"></script>
 <script src="../stud.js?v=6"></script>
-<script src="../ny.js?v=25" data-cab data-behind="header.hero" data-count="#h-sub" data-gnome=".srch" data-gnome-mob=".kpi.pay" data-front=".tbl,.srch,#folders,#tabs,#chips" data-snowin="main.band"></script>
+<script src="../ny.js?v=26" data-cab data-behind="header.hero" data-count="#h-sub" data-gnome=".srch" data-gnome-mob=".kpi.pay" data-front=".tbl,.srch,#folders,#tabs,#chips" data-snowin="main.band"></script>
 <script>
 {
 const CFG_KEY='students.cfg';
@@ -1477,7 +1477,8 @@ function renderUrgent(scope){
   const dn=e=>e.d?days(e.d):null,srt=l=>l.sort((a,b)=>(a.d||'9999').localeCompare(b.d||'9999'));
   const g=[['l','Просрочено',ev.filter(e=>e.d&&dn(e)<0)],['t','Сегодня и завтра',ev.filter(e=>e.d&&dn(e)>=0&&dn(e)<=1)],['p',esc((ev.find(e=>e.pdf)||{}).text||'ПДФ'),ev.filter(e=>e.pdf)],['w',UD()===7?'На этой неделе':`В ближайшие ${UD()} дн.`,ev.filter(e=>e.d&&dn(e)>1&&dn(e)<=UD())],['f','Правки позже',ev.filter(e=>e.d&&dn(e)>UD())],['f','Правки без срока',ev.filter(e=>!e.d&&!e.pdf)]];
   const mo=d=>pd(d).toLocaleDateString('ru-RU',{month:'short'}).replace('.','');
-  $('ubox').innerHTML=g.filter(x=>x[2].length).map(([c,t,l])=>`<div class="ug"><h3 class="ugh ${c}">${t}<span>${l.length}</span></h3><div class="tbl ul">${srt(l).map(e=>`<div class="ui" data-id="${esc(e.r.id)}" tabindex="0"><span class="udate">${e.d?`<b>${pd(e.d).getDate()}</b><small>${esc(mo(e.d))}</small>`:'<b>—</b>'}</span><div><div class="nm">${esc(e.r.name)}${ktag(e.r)}</div>${links(e.r.contact)?`<div class="qa uqa">${links(e.r.contact)}</div>`:''}<div class="what${e.fixall||e.pdf?' fx':''}">${esc(e.text)}</div></div><div class="udesc">${e.fixall?(e.sub?`<div class="sm">${esc(e.sub)}</div>`:''):udesc(e)}</div><div class="ur">${e.d?dlab(e.d):''}${e.pdf?`<button data-pdfok="${esc(e.r.id)}" title="ПДФ собран — статус станет «Готовится к защите», студент останется в работе">✓ ПДФ собран</button>`:e.fixall?`<button data-fall="${esc(e.r.id)}">✓ Закрыть все правки</button>`:e.step?(e.pay&&days(e.d)<=0?`<button data-pmove="${esc(e.r.id)}" title="Перенести срок оплаты на неделю">+7 дней</button>`:'')+`<button data-sdone="${esc(e.r.id)}" data-sid="${esc(e.id)}">✓ Готово</button>`:e.work?`<span class="ubt"><button data-sent="${esc(e.r.id)}" title="${BIG(e.r.kind)?'Работа отправлена студенту — статус «Ждём ответ», строка уйдёт из срочных':'Работа сдана — студент уйдёт в архив (если нет долга и открытых правок)'}">✓ Отправлено</button><button data-wdone="${esc(e.r.id)}" title="Работа полностью сдана — студент уйдёт в архив">✓ Сдано</button></span>`:''}</div></div>`).join('')}</div></div>`).join('');
+  const UK=['l','t','p','w','fl','fn'];g.forEach((x,i)=>x[3]=UK[i]);
+  $('ubox').innerHTML=g.filter(x=>x[2].length).map(([c,t,l,k])=>`<div class="ug${UFOLD.has(k)?' fold':''}" data-ug="${k}"><h3 class="ugh ${c}"><button type="button" class="ugt" aria-expanded="${!UFOLD.has(k)}" title="${UFOLD.has(k)?'Развернуть':'Свернуть'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>${t}<span>${l.length}</span></button></h3><div class="tbl ul">${srt(l).map(e=>`<div class="ui" data-id="${esc(e.r.id)}" tabindex="0"><span class="udate">${e.d?`<b>${pd(e.d).getDate()}</b><small>${esc(mo(e.d))}</small>`:'<b>—</b>'}</span><div><div class="nm">${esc(e.r.name)}${ktag(e.r)}</div>${links(e.r.contact)?`<div class="qa uqa">${links(e.r.contact)}</div>`:''}<div class="what${e.fixall||e.pdf?' fx':''}">${esc(e.text)}</div></div><div class="udesc">${e.fixall?(e.sub?`<div class="sm">${esc(e.sub)}</div>`:''):udesc(e)}</div><div class="ur">${e.d?dlab(e.d):''}${e.pdf?`<button data-pdfok="${esc(e.r.id)}" title="ПДФ собран — статус станет «Готовится к защите», студент останется в работе">✓ ПДФ собран</button>`:e.fixall?`<button data-fall="${esc(e.r.id)}">✓ Закрыть все правки</button>`:e.step?(e.pay&&days(e.d)<=0?`<button data-pmove="${esc(e.r.id)}" title="Перенести срок оплаты на неделю">+7 дней</button>`:'')+`<button data-sdone="${esc(e.r.id)}" data-sid="${esc(e.id)}">✓ Готово</button>`:e.work?`<span class="ubt"><button data-sent="${esc(e.r.id)}" title="${BIG(e.r.kind)?'Работа отправлена студенту — статус «Ждём ответ», строка уйдёт из срочных':'Работа сдана — студент уйдёт в архив (если нет долга и открытых правок)'}">✓ Отправлено</button><button data-wdone="${esc(e.r.id)}" title="Работа полностью сдана — студент уйдёт в архив">✓ Сдано</button></span>`:''}</div></div>`).join('')}</div></div>`).join('');
 }
 // ── Уведомления: движения по реферальной программе. Собираются из приглашений (refs) и первых оплат друзей ──
 const nOn=k=>CFG[k]!==false&&(STON||(k!=='ntfRef'&&k!=='ntfVisit'))&&(COLON||k!=='ntfAccess'||!ISOWN),ntfOn=()=>nOn('ntfRef');
@@ -1631,6 +1632,11 @@ async function stepDone(id,sid,v=true){
   const r=rows.find(x=>x.id===id);if(!r)return;const prev={...r};
   try{await put({...r,steps:r.steps.map(x=>x.id===sid?{...x,done:v}:x),fixes:r.fixes.map(x=>x.id===sid?{...x,done:v}:x)});if(v)toast('Отмечено как сделано',()=>put(prev))}catch(x){oops(x)}
 }
+// «Срочные»: группы сворачиваются, выбор запоминается на этом устройстве
+const UFOLD=new Set((()=>{try{return JSON.parse(localStorage.getItem('ugFold')||'[]')}catch{return[]}})());
+$('ubox').addEventListener('click',e=>{const b=e.target.closest('.ugt');if(!b)return;e.stopPropagation();const g=b.closest('.ug'),k=g.dataset.ug;
+  if(UFOLD.has(k))UFOLD.delete(k);else UFOLD.add(k);try{localStorage.setItem('ugFold',JSON.stringify([...UFOLD]))}catch{}
+  const f=UFOLD.has(k);g.classList.toggle('fold',f);b.setAttribute('aria-expanded',!f);b.title=f?'Развернуть':'Свернуть'},true);
 for(const bx of ['ubox','pbox']){
   $(bx).addEventListener('click',e=>{
     const mp=e.target.closest('[data-pmove]');if(mp){movePay(mp.dataset.pmove);return}

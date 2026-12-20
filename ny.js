@@ -340,7 +340,7 @@ function sitter(on){if(!on||!NY.on){if(SIT){SIT.stop=1;SIT.V.remove();SIT=null}r
   // бьётся о «Просрочено», ругается, встаёт и забирается обратно перед строкой
   const fall=async()=>{if(!S.sat||S.busy)return;S.busy=1;clearTimeout(S.hush);
     if(RM){say('Бля..');await wait(1600);say('');S.busy=0;return}
-    const box=inp.closest('.srch')||inp,T=document.querySelector('#pg-urgent .ug .tbl');
+    const box=inp.closest('.srch')||inp,T=document.querySelector('#pg-urgent .ug:not(.fold) .tbl');
     const br=()=>{const r=box.getBoundingClientRect();return{l:r.left+scrollX,t:r.top+scrollY,r:r.right+scrollX,b:r.bottom+scrollY}};
     // прячем часть гномика, которая за строкой поиска
     const clip=on=>{if(!on){V.style.clipPath='';return}const q=br(),ox=X-50,oy=Y-96,L=q.l-ox,Tp=q.t-oy,Rr=q.r-ox,B=q.b-oy;
