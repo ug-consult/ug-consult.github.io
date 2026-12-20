@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261220234300">
+<meta name="build" content="20261220234819">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -453,7 +453,6 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .scab{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:16px}
 .scab h3{margin:0 0 10px}.sccode{letter-spacing:.08em;color:var(--ink)}.scsee{border-radius:12px;padding:12px 14px;background:rgba(127,127,127,.08);margin-bottom:12px}
 .scsee b{display:block;font-size:16px}.scbtn{display:flex;flex-wrap:wrap;gap:8px}.scpay{margin-top:14px}.scmsg{margin-top:16px;display:grid;gap:8px}.scmsg textarea{width:100%;min-height:76px;resize:vertical}
-.cfo .urgi{grid-column:1/-1;margin:8px 0 0}.urgi p.sm{margin:0 0 6px;opacity:.75}.uist{display:flex;flex-wrap:wrap;gap:8px}.uist .chip{display:inline-flex;align-items:center;gap:7px;cursor:pointer;margin:0!important;font-size:14px!important;min-height:34px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;color:var(--ink)!important}.uist .chip input{display:none}.uist .chip i{width:9px;height:9px;border-radius:50%}.uist .chip.on{text-decoration:line-through;opacity:.6;border-color:rgba(230,110,110,.7)}.uist+p.sm{margin-top:10px!important}
 .sst{border:1px solid var(--line2);border-radius:14px;padding:12px;margin-bottom:10px}.sst .hd{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:6px}.sst .hd i{width:10px;height:10px;border-radius:50%;flex:none}
 .sst label{display:block;font-size:13px;color:var(--mut);margin:6px 0 2px}.sst input,.sst textarea{width:100%}
 .hdw{padding:24px}.hdw h2{margin:0 0 8px}
@@ -1459,12 +1458,7 @@ function render(){
 function fixItem(r){const o=r.fixes.filter(x=>!x.done);if(!o.length||isArc(r))return null;
   const dd=o.map(x=>x.due).filter(Boolean).sort();const t=o.map(x=>x.text).filter(Boolean);
   return{r,fixall:true,n:o.length,d:dd[0]||null,text:`Правки: ${o.length}`,sub:t.slice(0,2).join(' · ')+(t.length>2?` и ещё ${t.length-2}`:'')}}
-// что показывать в «Срочных» (Настройки → Прочее)
-const URGI={work:true,step:true,pay:true,fix:true,fixLate:true,fixNone:true,auto:true,pdf:true};
-const uI=C=>{const I={...URGI,...((C||CFG).urgInc||{})};I.hst=Array.isArray(I.hst)?I.hst.filter(Boolean):[];return I};
-function urgent(scope){const I=uI(),hs=new Set(I.hst);scope=scope.filter(r=>!hs.has(r.status));
-  const fx=scope.map(r=>fixItem(I.auto?r:{...r,fixes:r.fixes.filter(x=>!x.auto)})).filter(e=>e&&(!e.d?I.fixNone:days(e.d)>UD()?I.fixLate:I.fix));
-  return[...scope.flatMap(events).filter(e=>!e.fix&&(e.work?I.work:e.pay?I.pay:I.step)&&days(e.d)<=(e.work?BD():UD())),...fx,...(I.pdf?scope.filter(isPdf).map(r=>({r,pdf:true,d:null,text:SN[r.status][1]})):[])]}
+function urgent(scope){return[...scope.flatMap(events).filter(e=>!e.fix&&days(e.d)<=(e.work?BD():UD())),...scope.map(fixItem).filter(e=>e&&(!e.d||days(e.d)<=UD())),...scope.filter(isPdf).map(r=>({r,pdf:true,d:null,text:SN[r.status][1]}))]}
 // что сделать: тема, открытые правки, заметка
 function udesc(e){const r=e.r;let h=r.topic?`<div class="sm">${esc(r.topic)}</div>`:'';
   if(e.work){const o=r.fixes.filter(x=>!x.done).map(x=>x.text).filter(Boolean);
@@ -2098,19 +2092,7 @@ function renderCf(){
     <label>Порядок студентов в списке<select data-os="sort">${SORTS.map(([k,t])=>`<option value="${k}"${(SD.sort||'new')===k?' selected':''}>${t}</option>`).join('')}</select></label>
     <label>Срок сдачи работы попадает в срочные за<select data-o="bigDays">${[1,2,3,5,7,10,14].map(n=>`<option value="${n}"${+(SD.bigDays||3)===n?' selected':''}>${n} ${n===1?'день':n<5?'дня':'дней'}</option>`).join('')}</select></label>
     <label>Метка «нет движения» через<select data-o="staleDays">${[[7,'7 дней'],[14,'14 дней'],[21,'21 день'],[30,'30 дней'],[0,'не показывать']].map(([n,t])=>`<option value="${n}"${+SD.staleDays===n?' selected':''}>${t}</option>`).join('')}</select></label>
-    <label>Напоминать о резервной копии<select data-o="backupDays">${[[7,'раз в неделю'],[14,'раз в 2 недели'],[30,'раз в месяц'],[0,'никогда']].map(([n,t])=>`<option value="${n}"${+SD.backupDays===n?' selected':''}>${t}</option>`).join('')}</select></label></div>
-    ${(()=>{const I=uI(SD),sw=(k,t,d)=>`<label class="swr"><span class="swt"><b>${t}</b><small>${d}</small></span><input type="checkbox" class="sw" data-ui="${k}"${I[k]?' checked':''}></label>`;
-      return`<div class="sst urgi"><div class="hd">Что показывать в «Срочных»</div><p class="sm">Выключите то, что сбивает с толку. Счётчик срочных наверху считает так же.</p>
-      ${sw('work','Срок сдачи работы',`за ${BD()} ${BD()===1?'день':BD()<5?'дня':'дней'} до срока и просроченный (срок — выше, «Срок сдачи работы попадает в срочные за»)`)}
-      ${sw('step','Этапы','этапы с датой из карточки студента')}
-      ${sw('pay','Оплаты','платежи с датой, пока есть долг')}
-      ${sw('fix','Правки со сроком на ближайшие дни',`срок правки в пределах «Сколько дней считать срочным» или уже прошёл`)}
-      ${sw('fixLate','Правки со сроком позже','группа «Правки позже»')}
-      ${sw('fixNone','Правки без срока','группа «Правки без срока»')}
-      ${sw('auto','Авто-правки','«Написать работу» и «Речь/преза», которые добавляют «Автоматизации»')}
-      ${sw('pdf','Сбор ПДФ','студенты в статусе со словом «ПДФ»')}
-      <div class="hd" style="margin-top:14px">Не показывать студентов в статусах</div><div class="uist">${(SD.statuses||[]).map(x=>`<label class="chip${I.hst.includes(x.id)?' on':''}"><input type="checkbox" data-uist="${esc(x.id)}"${I.hst.includes(x.id)?' checked':''}><i style="background:${esc(x.color||'#999')}"></i>${esc(x.name)}</label>`).join('')}</div>
-      <p class="sm">Например, «Ждём ответ»: мяч на стороне студента, вам делать нечего.</p></div>`})()}`;
+    <label>Напоминать о резервной копии<select data-o="backupDays">${[[7,'раз в неделю'],[14,'раз в 2 недели'],[30,'раз в месяц'],[0,'никогда']].map(([n,t])=>`<option value="${n}"${+SD.backupDays===n?' selected':''}>${t}</option>`).join('')}</select></label></div>`;
   if(cfTab==='look')h=`<div class="cfo cfl">
     <label>Заголовок сайта<input data-os="title" value="${esc(SD.title||'')}" placeholder="Учёт студентов" maxlength="40"></label>
     <div class="cfph"><div style="font-size:13px;font-weight:600;margin-bottom:8px">Фото вместо эмблемы</div><div class="cfphr"><img class="cfphi" src="${esc(SD.photo||'emblem.jpg')}" alt=""><div><label class="b sm cfphb">Загрузить фото<input type="file" accept="image/*" id="cf-photo" hidden></label>${SD.photo?'<button type="button" class="sm ghost" id="cf-photo-rm">Вернуть эмблему</button>':''}<p class="sm" style="margin:6px 0 0">Фото обрежется в круг. Лучше квадратное, лицо по центру.</p></div></div></div>
@@ -2261,8 +2243,6 @@ $('cfdlg').addEventListener('input',e=>{const el=e.target,L=cfList();
   if(el.dataset.dyp){SD.dayInc={...dyI(SD),[el.dataset.dyp]:+el.value};dyRe();return}
   if(el.dataset.dyst){const I=dyI(SD);I.st[+el.dataset.dyst]=el.value;SD.dayInc=I;dyRe();return}
   if(el.dataset.os==='dayEmpty'){SD.dayEmpty=el.value;dyRe();return}
-  if(el.dataset.ui){SD.urgInc={...uI(SD),[el.dataset.ui]:el.checked};return}
-  if(el.dataset.uist!=null){const I=uI(SD),id=el.dataset.uist;I.hst=el.checked?[...new Set([...I.hst,id])]:I.hst.filter(x=>x!==id);SD.urgInc=I;el.closest('.chip').classList.toggle('on',el.checked);return}
   if(el.dataset.b){SD[el.dataset.b]=el.checked;if(el.dataset.b==='fixDueOn'){const d=$('au-fd');if(d)d.hidden=!el.checked}if(el.dataset.b==='ntfDay'){const d=document.querySelector('.dyset');if(d)d.hidden=!el.checked}return}
   if(el.dataset.a){SD.anim[el.dataset.a]=el.checked;return}
   if(el.dataset.i!==undefined&&L){const i=+el.dataset.i,f=el.dataset.f;if(cfTab==='fixes')L[i]=el.value;else L[i][f]=f==='big'?el.checked:f==='price'?(+el.value||0):el.value}});
