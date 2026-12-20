@@ -336,25 +336,45 @@ function sitter(on){if(!on||!NY.on){if(SIT){SIT.stop=1;SIT.V.remove();SIT=null}r
   const dangle=now=>{const t=now/1000,w=Math.sin(t*2*Math.PI/.95);[[-1,w],[1,-w]].forEach(([sd,v],i)=>{const th=v*26*Math.PI/180,kick=Math.max(0,v)*2.4,Ln=9-kick,hx=sd*2.4;leg(i,hx,-5,hx+sd*.6-Math.sin(th)*Ln*.35,-5+Math.cos(th)*Ln,v*18)});
     AL.setAttribute('transform','rotate(-88 -2 -15)');AR.setAttribute('transform','rotate(88 2 -15)');place(X,Y,{r:Math.sin(t*1.3)*2.5})};
   const sit=()=>{const e=edge();F=1;mode('');still();S.sat=1;S.busy=0;place(e.x,e.y+7.5);const loop=now=>{if(S.stop||S.busy||!V.isConnected)return;dangle(now);requestAnimationFrame(loop)};requestAnimationFrame(loop)};
-  // нажали на сидящего гномика: падает на «Просрочено», ругается, встаёт и забирается обратно
+  // нажали на сидящего гномика: его будто толкнули — летит вверх ногами за строкой поиска,
+  // бьётся о «Просрочено», ругается, встаёт и забирается обратно перед строкой
   const fall=async()=>{if(!S.sat||S.busy)return;S.busy=1;clearTimeout(S.hush);
     if(RM){say('Бля..');await wait(1600);say('');S.busy=0;return}
-    const e=edge(),T=document.querySelector('#pg-urgent .ug .tbl'),gy=T?T.getBoundingClientRect().top+scrollY:e.y+80,x0=X,y0=Y;
-    still();mode('flail');say('Бля..');
-    await phase(160,k=>place(x0,y0-6*Math.sin(Math.PI*k),{r:-10*k}));
-    const fd=Math.max(300,Math.sqrt(Math.max(0,gy-y0)/1.4)*55);
-    await phase(fd,k=>place(x0+10*k,y0+(gy-y0)*k*k,{r:-10-60*k}));
-    mode('');puff(X,Y,8);sayE.style.top='66px';
-    await phase(240,k=>place(X,gy,{r:-70-18*Math.sin(Math.PI*k/2),sy:1-.25*Math.sin(Math.PI*k)}));
-    mode('sad');await phase(1700,k=>place(X,gy,{r:-88+Math.sin(k*Math.PI*3)*3}));
-    say('');sayE.style.top='';mode('');await phase(380,k=>place(X,gy,{r:-88*(1-k),sy:1-.12*Math.sin(Math.PI*k)}));
+    const box=inp.closest('.srch')||inp,T=document.querySelector('#pg-urgent .ug .tbl');
+    const br=()=>{const r=box.getBoundingClientRect();return{l:r.left+scrollX,t:r.top+scrollY,r:r.right+scrollX,b:r.bottom+scrollY}};
+    // прячем часть гномика, которая за строкой поиска
+    const clip=on=>{if(!on){V.style.clipPath='';return}const q=br(),ox=X-50,oy=Y-96,L=q.l-ox,Tp=q.t-oy,Rr=q.r-ox,B=q.b-oy;
+      V.style.clipPath=`polygon(evenodd,-2000px -2000px,2000px -2000px,2000px 2000px,-2000px 2000px,-2000px -2000px,${L}px ${Tp}px,${Rr}px ${Tp}px,${Rr}px ${B}px,${L}px ${B}px,${L}px ${Tp}px)`};
+    still();const h=body.getBoundingClientRect().height,x0=X,y0=Y,q0=br(),gy=T?T.getBoundingClientRect().top+scrollY:q0.b+50;
+    // толчок: откидывается назад, ножки вверх
+    mode('flail');say('Бля..');
+    await phase(220,k=>place(x0+4*k,y0-5*Math.sin(Math.PI*k),{r:-35*k}));
+    // летит вверх ногами, за строкой поиска
+    const yEnd=gy-h*.92,fd=Math.max(420,Math.sqrt(Math.max(0,yEnd-y0)/1.4)*60);
+    await phase(fd,k=>{const e=k*k;place(x0+4+6*k,y0+(yEnd-y0)*e,{r:-35-145*Math.min(1,k*1.6)});clip(1)});
+    clip(0);mode('');puff(X,gy,8);
+    // удар головой и заваливается на спину
+    await phase(200,k=>place(X,yEnd,{r:180,sy:1-.18*Math.sin(Math.PI*k)}));
+    sayE.style.top='66px';
+    await phase(420,k=>{const e=1-(1-k)*(1-k);place(X-6*e,yEnd+(gy-yEnd)*e,{r:180+88*e})});
+    mode('sad');await phase(1600,k=>place(X,gy,{r:268+Math.sin(k*Math.PI*3)*3}));
+    say('');sayE.style.top='';mode('');await phase(400,k=>place(X,gy,{r:268+92*k,sy:1-.12*Math.sin(Math.PI*k)}));
     mode('dizzy');await phase(500,k=>place(X,gy,{r:Math.sin(k*Math.PI*4)*7}));
-    // бежит под край и карабкается вверх
-    const e2=edge(),a=X,d=Math.abs(e2.x-a);F=e2.x<a?-1:1;mode('jsrun');
-    if(d>3)await phase(Math.max(320,d*7),k=>{const up=gait(d*k,38,8);place(a+(e2.x-a)*k,gy-up,{r:F*6})});
-    still();F=1;mode('grip kick');const ty=edge().y;
-    await phase(Math.max(900,(gy-ty)*9),k=>{const c=edge();place(c.x+Math.sin(k*Math.PI*6)*2,gy+(ty-gy)*k-Math.abs(Math.sin(k*Math.PI*5))*3,{r:Math.sin(k*Math.PI*6)*6})});
-    mode('');await phase(260,k=>{const c=edge();place(c.x,c.y-5*Math.sin(Math.PI*k)+7.5*k)});
+    // подходит под край строки
+    const e1=edge(),a=X,d=Math.abs(e1.x-a);F=e1.x<a?-1:1;mode('jsrun');
+    if(d>3)await phase(Math.max(320,d*7),k=>{const up=gait(d*k,38,8);place(a+(e1.x-a)*k,gy-up,{r:F*6})});
+    still();F=1;mode('');
+    // приседает и подпрыгивает, хватается за верхний край
+    await phase(220,k=>place(edge().x,gy,{sy:1-.18*Math.sin(Math.PI*k/2),sx:1+.06*Math.sin(Math.PI*k/2)}));
+    mode('grip');place(edge().x,edge().y);const hc=V.querySelector('.aL circle').getBoundingClientRect(),top=edge().y,hang=top+(top-(hc.top+hc.height/2+scrollY))-1;
+    await phase(380,k=>{const e=1-(1-k)*(1-k);place(edge().x,gy+(hang-gy)*e,{sy:1+.08*Math.sin(Math.PI*k)})});
+    // висит и дрыгает ножками
+    mode('grip kick');await phase(900,k=>place(edge().x,hang,{r:Math.sin(k*Math.PI*4)*7}));
+    // подтягивается
+    await phase(700,k=>{const e=k<.5?2*k*k:1-2*(1-k)*(1-k);place(edge().x,hang+(top-hang)*e,{r:Math.sin(k*Math.PI*6)*4})});
+    // выпрямляется на краю и садится
+    mode('');still();await phase(240,k=>place(edge().x,top-4*Math.sin(Math.PI*k)));
+    await phase(260,k=>place(edge().x,top+7.5*k,{sy:1-.1*Math.sin(Math.PI*k)}));
     sit()};
   V.querySelector('svg').style.pointerEvents='none';body.style.pointerEvents='visiblePainted';body.style.cursor='pointer';
   body.addEventListener('click',e=>{e.stopPropagation();fall()});
