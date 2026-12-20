@@ -247,10 +247,12 @@ const GNOME_FIG=`<g class="legs"><line x1="-2.5" y1="-6" x2="-3.6" y2="-1" strok
  <g class="aL"><path d="M-2,-15 L-9,-22" stroke="#2f6b4a" stroke-width="2.4" stroke-linecap="round"/><circle cx="-9.4" cy="-22.6" r="1.5" fill="#f2c9a5"/></g><g class="aR"><path d="M2,-15 L9,-22" stroke="#2f6b4a" stroke-width="2.4" stroke-linecap="round"/><circle cx="9.4" cy="-22.6" r="1.5" fill="#f2c9a5"/></g>
  <path d="M-6,-19 Q-7,-9.5 0,-7.5 Q7,-9.5 6,-19 Z" fill="#f4f1eb"/><circle cx="0" cy="-21" r="4.4" fill="#f2c9a5"/><circle cx="0" cy="-20.2" r="1.6" fill="#e3907f"/>
  <path d="M-6.4,-21.5 Q-5,-33 4,-39 Q2.4,-31 6.4,-21.5 Z" fill="#c8372d"/><rect x="-6.8" y="-23.2" width="13.6" height="2.6" rx="1.3" fill="#f4f1eb"/><circle cx="4" cy="-39" r="1.9" fill="#f4f1eb"/>`;
-function welcome(id){if(!NY.on)return;const q=`[data-id="${window.CSS.escape(String(id))}"]`,row=document.querySelector('#box tr'+q)||document.querySelector(q),home=document.querySelector('.ny-gn');
+function welcome(id){if(!NY.on)return;let q=`[data-id="${window.CSS.escape(String(id))}"]`,row=document.querySelector('#box tr'+q)||document.querySelector(q),home=document.querySelector('.ny-gn');
   if(!row||!row.offsetParent){home&&home._cheer&&home._cheer();return}
   const old=document.querySelector('.ny-visit');old&&old.remove();
-  const tgt=()=>{const nm=row.querySelector('.nm')||row,rr=row.getBoundingClientRect();const x=Math.min(rr.right-70,Math.max(rr.left+60,(nm.querySelector('.sup')||nm).getBoundingClientRect().right+28));return{x:x+scrollX,y:rr.top+scrollY+rr.height/2}};
+  // список перерисовывается — каждый раз ищем строку заново
+  const cur=()=>{const r=document.querySelector('#box tr'+q)||document.querySelector(q);if(r&&r.offsetParent)row=r;return row};
+  const tgt=()=>{const row=cur(),nm=row.querySelector('.nm')||row,rr=row.getBoundingClientRect();const x=Math.min(rr.right-70,Math.max(rr.left+60,(nm.querySelector('.sup')||nm).getBoundingClientRect().right+28));return{x:x+scrollX,y:rr.top+scrollY+rr.height/2}};
   const V=document.createElement('div');V.className='ny-visit';V.setAttribute('aria-hidden','true');
   V.innerHTML=`<svg viewBox="-30 -60 60 66"><g class="fx"></g><g class="vb"><g class="body">${GNOME_FIG}</g></g></svg><div class="ny-say"></div>`;
   const sayE=V.querySelector('.ny-say'),fx=V.querySelector('.fx'),body=V.querySelector('.body'),NS='http://www.w3.org/2000/svg';
@@ -272,7 +274,7 @@ function welcome(id){if(!NY.on)return;const q=`[data-id="${window.CSS.escape(Str
   const wait=d=>new Promise(r=>setTimeout(r,d));
   const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
   const follow=y=>{const vy=y-scrollY;if(vy<110||vy>innerHeight-50)scrollTo({top:y-innerHeight*.5,behavior:'auto'})};
-  const party=async()=>{mode('joy');F=1;say('Новый студент! 🎉');row.classList.add('ny-new');place(X,Y);pop();setTimeout(pop,750);setTimeout(pop,1500);await wait(3000);row.classList.remove('ny-new')};
+  const party=async()=>{mode('joy');F=1;say('Новый студент! 🎉');cur().classList.add('ny-new');place(X,Y);pop();setTimeout(pop,750);setTimeout(pop,1500);await wait(3000);cur().classList.remove('ny-new')};
   const bye=async()=>{mode('joy');say('Пока! 👋');await wait(1100);say('');mode('');await phase(320,k=>place(X,Y,{sx:1-k,sy:1-k}));puff(X,Y-20,6);V.remove();home&&home._away&&home._away(false)};
   const w=home&&home.offsetParent&&home._where?home._where():null,mob=innerWidth<760;
   const ledgeE=mob?document.querySelector('.kpi.pay'):document.querySelector('.srch input'),tbl=document.querySelector('.tbl')||row.closest('table');
