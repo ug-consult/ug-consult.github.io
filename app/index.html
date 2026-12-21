@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261221002145">
+<meta name="build" content="20261221002350">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -455,6 +455,7 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .scsee b{display:block;font-size:16px}.scbtn{display:flex;flex-wrap:wrap;gap:8px}.scpay{margin-top:14px}.scmsg{margin-top:16px;display:grid;gap:8px}.scmsg textarea{width:100%;min-height:76px;resize:vertical}
 .nocnt{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px dashed var(--line2);font:500 12px/1.6 "PT Sans",system-ui,sans-serif;color:var(--muted,#9a9a9a);vertical-align:2px;white-space:nowrap}
 @media(min-width:701px){.ui .udesc:empty{display:none}.ui:has(>.udesc:empty)>div:nth-child(2){grid-column:2/4}}
+.qb{all:unset;display:inline-grid;place-items:center;width:18px;height:18px;margin-left:8px;border-radius:50%;border:1px solid var(--line2);font:700 11px/1 "PT Sans",system-ui,sans-serif;color:var(--muted,#9a9a9a);cursor:pointer;vertical-align:1px}.qb:hover,.qb:focus-visible,.swt.qo .qb{color:var(--gold);border-color:var(--gold)}.swt .qx{display:none}.swt.qo .qx{display:block}
 .cfo .urgs{grid-column:1/-1;margin:8px 0 0}
 .sst{border:1px solid var(--line2);border-radius:14px;padding:12px;margin-bottom:10px}.sst .hd{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:6px}.sst .hd i{width:10px;height:10px;border-radius:50%;flex:none}
 .sst label{display:block;font-size:13px;color:var(--mut);margin:6px 0 2px}.sst input,.sst textarea{width:100%}
@@ -2101,11 +2102,11 @@ function renderCf(){
     <label>Метка «нет движения» через<select data-o="staleDays">${[[7,'7 дней'],[14,'14 дней'],[21,'21 день'],[30,'30 дней'],[0,'не показывать']].map(([n,t])=>`<option value="${n}"${+SD.staleDays===n?' selected':''}>${t}</option>`).join('')}</select></label>
     <label>Напоминать о резервной копии<select data-o="backupDays">${[[7,'раз в неделю'],[14,'раз в 2 недели'],[30,'раз в месяц'],[0,'никогда']].map(([n,t])=>`<option value="${n}"${+SD.backupDays===n?' selected':''}>${t}</option>`).join('')}</select></label>
     <div class="sst urgs"><div class="hd">Срочные</div>
-      <label class="swr"><span class="swt"><b>Считать «Написать работу» у длинных работ</b><small>Видна в «Срочных» всегда. Тумблер решает, входит ли в число на карточке сверху</small></span><input type="checkbox" class="sw" data-b="autoBigCnt"${SD.autoBigCnt===true?' checked':''}></label>
-      <label class="swr"><span class="swt"><b>Считать «Речь/презу» у длинных работ</b><small>Видна в «Срочных» всегда. Тумблер решает, входит ли в число на карточке сверху</small></span><input type="checkbox" class="sw" data-b="defBigCnt"${SD.defBigCnt===true?' checked':''}></label>
-      <label class="swr"><span class="swt"><b>Считать короткие работы со сроком больше недели</b><small>«Написать работу» и «Речь/преза» у коротких работ, если до срока больше ${UD()} дней. Видны в «Срочных» всегда. Тумблер решает, входят ли в число на карточке сверху</small></span><input type="checkbox" class="sw" data-b="shortFarCnt"${SD.shortFarCnt!==false?' checked':''}></label>
-      <label class="swr"><span class="swt"><b>Считать сбор ПДФ в числе срочных</b><small>Группа ПДФ видна в «Срочных» всегда. Тумблер решает, входит ли она в число на карточке сверху</small></span><input type="checkbox" class="sw" data-b="pdfCnt"${SD.pdfCnt===true?' checked':''}></label>
-      <p class="sm" style="opacity:.7;margin:6px 0 0">Длинная работа — с отметкой «Длинная работа» в «Типы работ», остальные короткие.</p></div></div>`;
+      <label class="swr"><span class="swt"><b>Считать «Написать работу» у длинных работ<button type="button" class="qb" aria-label="Пояснение" title="Пояснение">?</button></b><small class="qx">Видна в «Срочных» всегда. Тумблер решает, входит ли в число на карточке сверху. Длинная работа — с отметкой «Длинная работа» в «Типы работ»</small></span><input type="checkbox" class="sw" data-b="autoBigCnt"${SD.autoBigCnt===true?' checked':''}></label>
+      <label class="swr"><span class="swt"><b>Считать «Речь/презу» у длинных работ<button type="button" class="qb" aria-label="Пояснение" title="Пояснение">?</button></b><small class="qx">Видна в «Срочных» всегда. Тумблер решает, входит ли в число на карточке сверху. Длинная работа — с отметкой «Длинная работа» в «Типы работ»</small></span><input type="checkbox" class="sw" data-b="defBigCnt"${SD.defBigCnt===true?' checked':''}></label>
+      <label class="swr"><span class="swt"><b>Считать короткие работы со сроком больше недели<button type="button" class="qb" aria-label="Пояснение" title="Пояснение">?</button></b><small class="qx">«Написать работу» и «Речь/преза» у коротких работ, если до срока больше ${UD()} дней. Видны в «Срочных» всегда. Тумблер решает, входят ли в число на карточке сверху. Короткие — без отметки «Длинная работа» в «Типы работ»</small></span><input type="checkbox" class="sw" data-b="shortFarCnt"${SD.shortFarCnt!==false?' checked':''}></label>
+      <label class="swr"><span class="swt"><b>Считать сбор ПДФ в числе срочных<button type="button" class="qb" aria-label="Пояснение" title="Пояснение">?</button></b><small class="qx">Группа ПДФ видна в «Срочных» всегда. Тумблер решает, входит ли она в число на карточке сверху</small></span><input type="checkbox" class="sw" data-b="pdfCnt"${SD.pdfCnt===true?' checked':''}></label>
+      </div></div>`;
   if(cfTab==='look')h=`<div class="cfo cfl">
     <label>Заголовок сайта<input data-os="title" value="${esc(SD.title||'')}" placeholder="Учёт студентов" maxlength="40"></label>
     <div class="cfph"><div style="font-size:13px;font-weight:600;margin-bottom:8px">Фото вместо эмблемы</div><div class="cfphr"><img class="cfphi" src="${esc(SD.photo||'emblem.jpg')}" alt=""><div><label class="b sm cfphb">Загрузить фото<input type="file" accept="image/*" id="cf-photo" hidden></label>${SD.photo?'<button type="button" class="sm ghost" id="cf-photo-rm">Вернуть эмблему</button>':''}<p class="sm" style="margin:6px 0 0">Фото обрежется в круг. Лучше квадратное, лицо по центру.</p></div></div></div>
@@ -2241,6 +2242,7 @@ $('cfdlg').addEventListener('change',async e=>{if(e.target.id!=='cf-photo')retur
 $('cfdlg').addEventListener('click',e=>{if(e.target.id==='cf-photo-rm'){SD.photo='';renderCf()}});
 $('cfbody').addEventListener('click',e=>{const a=e.target.closest('[data-dyadd]'),r=e.target.closest('[data-dyrm]');if(!a&&!r)return;const I=dyI(SD);
   if(a){const used=new Set(I.st),f=(SD.statuses||[]).find(x=>!used.has(x.id))||(SD.statuses||[])[0];if(f)I.st.push(f.id)}else I.st.splice(+r.dataset.dyrm,1);SD.dayInc=I;CFDIRTY=true;renderCf()});
+$('cfbody').addEventListener('click',e=>{const q=e.target.closest('.qb');if(!q)return;e.preventDefault();e.stopPropagation();q.closest('.swt').classList.toggle('qo')},true);
 $('cfbody').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.sopen!=null){if(d.open)SOPEN.add(d.dataset.sopen);else SOPEN.delete(d.dataset.sopen)}},true);
 $('cfhint').addEventListener('change',e=>{localStorage.setItem('cfHints',e.target.checked?'1':'0');$('cfdlg').classList.toggle('nohints',!e.target.checked)});
 $('cfdlg').addEventListener('input',e=>{const el=e.target,L=cfList();
