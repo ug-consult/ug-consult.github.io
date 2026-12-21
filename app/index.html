@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261221002350">
+<meta name="build" content="20261221002633">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -455,7 +455,7 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .scsee b{display:block;font-size:16px}.scbtn{display:flex;flex-wrap:wrap;gap:8px}.scpay{margin-top:14px}.scmsg{margin-top:16px;display:grid;gap:8px}.scmsg textarea{width:100%;min-height:76px;resize:vertical}
 .nocnt{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px dashed var(--line2);font:500 12px/1.6 "PT Sans",system-ui,sans-serif;color:var(--muted,#9a9a9a);vertical-align:2px;white-space:nowrap}
 @media(min-width:701px){.ui .udesc:empty{display:none}.ui:has(>.udesc:empty)>div:nth-child(2){grid-column:2/4}}
-.qb{all:unset;display:inline-grid;place-items:center;width:18px;height:18px;margin-left:8px;border-radius:50%;border:1px solid var(--line2);font:700 11px/1 "PT Sans",system-ui,sans-serif;color:var(--muted,#9a9a9a);cursor:pointer;vertical-align:1px}.qb:hover,.qb:focus-visible,.swt.qo .qb{color:var(--gold);border-color:var(--gold)}.swt .qx{display:none}.swt.qo .qx{display:block}
+.qb{all:unset;display:inline-grid;place-items:center;width:18px;height:18px;margin-left:8px;border-radius:50%;border:1px solid var(--line2);font:700 11px/1 "PT Sans",system-ui,sans-serif;color:var(--muted,#9a9a9a);cursor:pointer;vertical-align:1px}.qb:hover,.qb:focus-visible,.swt.qo .qb{color:var(--gold);border-color:var(--gold)}.swt .qx,.qh .qx,.qh+.qx{display:none!important}.swt.qo .qx,.qh.qo .qx,.qh.qo+.qx{display:block!important}.qh.qo .qb{color:var(--gold);border-color:var(--gold)}
 .cfo .urgs{grid-column:1/-1;margin:8px 0 0}
 .sst{border:1px solid var(--line2);border-radius:14px;padding:12px;margin-bottom:10px}.sst .hd{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:6px}.sst .hd i{width:10px;height:10px;border-radius:50%;flex:none}
 .sst label{display:block;font-size:13px;color:var(--mut);margin:6px 0 2px}.sst input,.sst textarea{width:100%}
@@ -2044,6 +2044,8 @@ const CFI={kinds:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/
 const CFT=[['kinds','Типы работ'],['statuses','Статусы'],['fixes','Шаблоны правок'],['msgs','Сообщения'],['folders','Папки'],['stud','Для студентов'],['look','Оформление'],['auto','Автоматизации'],['ntf','Уведомления'],['other','Прочее']];
 const cfList=()=>cfTab==='kinds'?SD.kinds:cfTab==='statuses'?SD.statuses:cfTab==='fixes'?SD.fixTpl:cfTab==='msgs'?SD.msgTpl:null;
 const cfBtns=(i,del=true)=>`<div class="cfb"><button type="button" data-cup="${i}" aria-label="Выше" title="Выше">↑</button><button type="button" data-cdn="${i}" aria-label="Ниже" title="Ниже">↓</button>${del?`<button type="button" data-cdel="${i}" aria-label="Удалить" title="Удалить">×</button>`:'<span style="width:40px"></span>'}</div>`;
+// пояснения под кнопкой «?»: у заголовка (b) появляется «?», подпись (small) прячется
+function qbify(root){root.querySelectorAll('.swt,.aulnk span,.auundo>span').forEach(x=>{const b=x.querySelector(':scope>b'),m=x.querySelector(':scope>small');if(!b||!m)return;x.classList.add('qh');m.classList.add('qx');if(!b.querySelector('.qb'))b.insertAdjacentHTML('beforeend','<button type="button" class="qb" aria-label="Пояснение" title="Пояснение">?</button>')})}
 function renderCf(){
   if(!STON&&cfTab==='stud')cfTab='kinds';
   $('cftabs').innerHTML=CFT.filter(([k])=>STON||k!=='stud').map(([k,t])=>`<button type="button" class="chip" data-cft="${k}" aria-pressed="${cfTab===k}">${CFI[k]?`<svg class="cfi" viewBox="0 0 24 24" aria-hidden="true">${CFI[k]}</svg>`:''}${t}${(k==='stud'||k==='look')&&nwOn(k)?'<i class="nw">new</i>':''}</button>`).join('');
@@ -2081,14 +2083,14 @@ function renderCf(){
     <div class="sst"><div class="hd">На этом устройстве</div>${(st=>`<div class="npdev"><span class="swt"><b>${({on:'Включены',off:'Выключены',denied:'Запрещены в настройках браузера',ios:'Нужен значок на экране «Домой»',none:'Этот браузер не умеет'})[st]}</b><small>${({on:'Новые события приходят всплывающим уведомлением',off:'Нажмите «Включить» и разрешите уведомления',denied:'Кабинет не может спросить ещё раз — разрешить можно вручную',ios:'На iPhone уведомления работают только у кабинета, добавленного на экран «Домой»',none:'Откройте кабинет в Chrome, Edge или Safari'})[st]}</small></span><span class="b2">${st==='on'?'<button type="button" data-np="test">Проверить</button><button type="button" data-np="off">Выключить</button>':st==='off'?'<button type="button" class="pri" data-np="on">Включить</button>':'<button type="button" class="pri" data-np="help">Как включить</button>'}</span></div>`)(npState())}</div>`;
   if(cfTab==='auto'){const am=SD.autoFix==='all'||SD.autoFix==='off'?SD.autoFix:'new',sw=(k,t,d,on)=>`<label class="swr"><span class="swt"><b>${t}</b><small>${d}</small></span><input type="checkbox" class="sw" data-b="${k}"${on?' checked':''}></label>`;
     h=`<p class="cfhelp">Здесь всё, что кабинет делает сам, без ваших нажатий. Выключите то, что мешает. Изменения начинают работать после «Сохранить».</p>
-    <div class="sst"><div class="hd">Срок у новой правки</div>${sw('fixDueOn','Подставлять срок автоматически','Добавляете правку — срок уже стоит. Его можно поменять вручную',!!SD.fixDueOn)}
+    <div class="sst">${sw('fixDueOn','Подставлять срок автоматически','Добавляете правку — срок уже стоит. Его можно поменять вручную',!!SD.fixDueOn)}
       <div class="ausub" id="au-fd"${SD.fixDueOn?'':' hidden'}><label>Срок правки — через<select data-o="fixDueDays">${FXD.map(([n,t])=>`<option value="${n}"${+(SD.fixDueDays||7)===n?' selected':''}>${t}</option>`).join('')}</select></label><span class="sm" id="au-fdx">${fxEx(+(SD.fixDueDays||7))}</span></div></div>
-    <div class="sst"><div class="hd">Авто-правки и статусы</div><ol class="aul"><li><b>«В работе»</b> — сама появляется правка «Написать работу» со сроком сдачи. Перенесёте срок сдачи — сдвинется и правка.</li><li><b>Добавили правку</b> — статус сам становится «Правки» (кроме «Сдано»).</li><li><b>«Готовится к защите»</b> — сама появляется правка «Речь/преза» до срока сдачи.</li></ol>
+    <div class="sst"><div class="hd qh">Авто-правки и статусы<button type="button" class="qb" aria-label="Пояснение" title="Пояснение">?</button></div><div class="qx"><ol class="aul"><li><b>«В работе»</b> — сама появляется правка «Написать работу» со сроком сдачи. Перенесёте срок сдачи — сдвинется и правка.</li><li><b>Добавили правку</b> — статус сам становится «Правки» (кроме «Сдано»).</li><li><b>«Готовится к защите»</b> — сама появляется правка «Речь/преза» до срока сдачи.</li></ol><p class="sm">Срабатывает сразу, без «Сохранить». У каждого коллеги своя настройка.</p></div>
       <div class="aub cfam">${[['all','Для всех студентов','Действующим «В работе» и «Готовится к защите» сразу добавится правка'],['new','Только для новых','Уже добавленные студенты не меняются'],['off','Выключено','Правки и статусы только вручную']].map(([k,t,d])=>`<button type="button" class="hch${am===k?' on':''}" data-cam="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>
       ${(()=>{const n=RO?0:auStale().length;return n?`<div class="auundo"><span><b>Отменить «Для всех студентов»</b><small>У ${n} ${n%10===1&&n%100!==11?'студента':'студентов'} есть авто-правки, добавленные этим режимом. Уберу их и верну «Только для новых».</small></span><button type="button" class="sm" id="au-undo">Отменить</button></div>`:''})()}
-      <p class="sm">Срабатывает сразу, без «Сохранить». У каждого коллеги своя настройка.</p></div>
+      </div>
     <div class="sst"><div class="hd">ФИО</div>${sw('fioAuto','Фамилия первой','«Анна Иванова» → «Иванова Анна» при сохранении студента',!!SD.fioAuto)}</div>
-    <div class="sst"><div class="hd">Настраивается в других вкладках</div><div class="aulnk">
+    <div class="sst"><div class="hd qh">Настраивается в других вкладках<button type="button" class="qb" aria-label="Пояснение" title="Пояснение">?</button></div><p class="sm qx">Эти автоматизации включаются не здесь, а в своих вкладках. Кнопка справа откроет нужную.</p><div class="aulnk">
       <div><span><b>Цена по типу работы</b><small>выбрали тип — цена подставилась</small></span><button type="button" class="sm" data-cft="kinds">Типы работ</button></div>
       <div><span><b>Папка по типу работы</b><small>выбрали тип — студент попал в папку</small></span><button type="button" class="sm" data-cft="kinds">Типы работ</button></div>
       <div class="stonly"><span><b>«Что нужно от студента» по статусу</b><small>студент сам видит, что от него нужно на этом этапе</small></span><button type="button" class="sm" data-cft="stud">Для студентов</button></div>
@@ -2115,7 +2117,7 @@ function renderCf(){
     <label class="hsw nyt"><input type="checkbox" class="sw" data-b="ny"${SD.ny?' checked':''}><span><b>Новогодняя тема${nwOn('look')?'<i class="nw">new</i>':''}</b><small>Снежинки, живая гирлянда и ёлочные ветки с шарами — поверх тёмной или светлой темы.</small></span></label>
     <div><div style="font-size:13px;font-weight:600;margin-bottom:8px">Живой фон и искры</div><label class="cfchk"><input type="checkbox" data-a="pc"${SD.anim.pc?' checked':''}>на компьютере</label><label class="cfchk" style="margin-top:8px"><input type="checkbox" data-a="phone"${SD.anim.phone?' checked':''}>на телефоне (экономит батарею, если выключить)</label></div></div>`;
   {const tt=(CFT.find(x=>x[0]===cfTab)||[])[1]||'';h=`<h3 class="cfh">${esc(tt)}</h3>`+h}
-  if(!CFANIM)$('cfbody').classList.remove('cfanim');$('cfbody').innerHTML=h;if(CFANIM){CFANIM=false;const b=$('cfbody');b.classList.remove('cfanim');void b.offsetWidth;b.classList.add('cfanim')}
+  if(!CFANIM)$('cfbody').classList.remove('cfanim');$('cfbody').innerHTML=h;if(['auto','ntf','other'].includes(cfTab))qbify($('cfbody'));if(CFANIM){CFANIM=false;const b=$('cfbody');b.classList.remove('cfanim');void b.offsetWidth;b.classList.add('cfanim')}
 }
 // ── Автоматизации: срок новой правки ──
 const FXD=[[1,'1 день'],[2,'2 дня'],[3,'3 дня'],[5,'5 дней'],[7,'неделю'],[10,'10 дней'],[14,'2 недели'],[21,'3 недели'],[30,'месяц']];
@@ -2242,7 +2244,7 @@ $('cfdlg').addEventListener('change',async e=>{if(e.target.id!=='cf-photo')retur
 $('cfdlg').addEventListener('click',e=>{if(e.target.id==='cf-photo-rm'){SD.photo='';renderCf()}});
 $('cfbody').addEventListener('click',e=>{const a=e.target.closest('[data-dyadd]'),r=e.target.closest('[data-dyrm]');if(!a&&!r)return;const I=dyI(SD);
   if(a){const used=new Set(I.st),f=(SD.statuses||[]).find(x=>!used.has(x.id))||(SD.statuses||[])[0];if(f)I.st.push(f.id)}else I.st.splice(+r.dataset.dyrm,1);SD.dayInc=I;CFDIRTY=true;renderCf()});
-$('cfbody').addEventListener('click',e=>{const q=e.target.closest('.qb');if(!q)return;e.preventDefault();e.stopPropagation();q.closest('.swt').classList.toggle('qo')},true);
+$('cfbody').addEventListener('click',e=>{const q=e.target.closest('.qb');if(!q)return;e.preventDefault();e.stopPropagation();(q.closest('.qh')||q.closest('.swt')).classList.toggle('qo')},true);
 $('cfbody').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.sopen!=null){if(d.open)SOPEN.add(d.dataset.sopen);else SOPEN.delete(d.dataset.sopen)}},true);
 $('cfhint').addEventListener('change',e=>{localStorage.setItem('cfHints',e.target.checked?'1':'0');$('cfdlg').classList.toggle('nohints',!e.target.checked)});
 $('cfdlg').addEventListener('input',e=>{const el=e.target,L=cfList();
