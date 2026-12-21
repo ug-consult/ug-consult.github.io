@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261220235557">
+<meta name="build" content="20261221000330">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -453,6 +453,7 @@ button.gold,#mbtn{backdrop-filter:blur(10px)}
 .scab{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:16px}
 .scab h3{margin:0 0 10px}.sccode{letter-spacing:.08em;color:var(--ink)}.scsee{border-radius:12px;padding:12px 14px;background:rgba(127,127,127,.08);margin-bottom:12px}
 .scsee b{display:block;font-size:16px}.scbtn{display:flex;flex-wrap:wrap;gap:8px}.scpay{margin-top:14px}.scmsg{margin-top:16px;display:grid;gap:8px}.scmsg textarea{width:100%;min-height:76px;resize:vertical}
+.cfo .urgs{grid-column:1/-1;margin:8px 0 0}
 .sst{border:1px solid var(--line2);border-radius:14px;padding:12px;margin-bottom:10px}.sst .hd{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:6px}.sst .hd i{width:10px;height:10px;border-radius:50%;flex:none}
 .sst label{display:block;font-size:13px;color:var(--mut);margin:6px 0 2px}.sst input,.sst textarea{width:100%}
 .hdw{padding:24px}.hdw h2{margin:0 0 8px}
@@ -1411,9 +1412,9 @@ function render(){
   const scope=rows.filter(inFolder);
   const active=scope.filter(r=>!isArc(r));
   $('k1').textContent=active.length;
-  $('k2').textContent=new Set(urgent(scope).map(e=>e.r.id)).size;
+  $('k2').textContent=urgN(scope);
   $('k3').textContent=rub(scope.reduce((s,r)=>s+debtOf(r),0));
-  {const n=new Set(urgent(rows).map(e=>e.r.id)).size;document.title=(n?`(${n}) `:'')+(CFG.title||'Учёт студентов')}
+  {const n=urgN(rows);document.title=(n?`(${n}) `:'')+(CFG.title||'Учёт студентов')}
   for(const b of document.querySelectorAll('.kpi'))b.setAttribute('aria-pressed',b.dataset.page===page);
   $('pg-list').hidden=page!=='list';$('pg-urgent').hidden=page!=='urgent';$('pg-pay').hidden=page!=='pay';
   const fl=folder==='all'?'':folder==='none'?'Без папки · ':fname(folder)+' · ';
@@ -1458,7 +1459,9 @@ function render(){
 function fixItem(r){const o=r.fixes.filter(x=>!x.done);if(!o.length||isArc(r))return null;
   const dd=o.map(x=>x.due).filter(Boolean).sort();const t=o.map(x=>x.text).filter(Boolean);
   return{r,fixall:true,n:o.length,d:dd[0]||null,text:`Правки: ${o.length}`,sub:t.slice(0,2).join(' · ')+(t.length>2?` и ещё ${t.length-2}`:'')}}
-function urgent(scope){return[...scope.flatMap(events).filter(e=>!e.fix&&days(e.d)<=(e.work?BD():UD())),...scope.map(r=>fixItem({...r,fixes:r.fixes.filter(x=>!x.auto)})).filter(e=>e&&(!e.d||days(e.d)<=UD())).map(e=>(e.r=rows.find(x=>x.id===e.r.id)||e.r,e)),...scope.map(r=>{const e=fixItem({...r,fixes:r.fixes.filter(x=>x.auto)});if(!e)return null;const t=r.fixes.filter(x=>x.auto&&!x.done).map(x=>x.text).filter(Boolean);return{...e,r,auto:true,text:t.join(' · ')||'Авто-правка',sub:''}}).filter(Boolean),...scope.filter(isPdf).map(r=>({r,pdf:true,d:null,text:SN[r.status][1]}))]}
+// число срочных: сбор ПДФ не считается, если выключено в «Прочее»
+const urgN=scope=>new Set(urgent(scope).filter(e=>!e.pdf||CFG.pdfCnt===true).map(e=>e.r.id)).size;
+function urgent(scope){return[...scope.flatMap(events).filter(e=>!e.fix&&days(e.d)<=(e.work?BD():UD())),...scope.map(r=>fixItem({...r,fixes:r.fixes.filter(x=>!x.auto)})).filter(e=>e&&(!e.d||days(e.d)<=UD())).map(e=>(e.r=rows.find(x=>x.id===e.r.id)||e.r,e)),...scope.map(r=>{const e=fixItem({...r,fixes:r.fixes.filter(x=>x.auto)});if(!e)return null;const t=r.fixes.filter(x=>x.auto&&!x.done).map(x=>x.text).filter(Boolean);return{...e,r,auto:true,text:t.join(' · ')||'Авто-правка',sub:''}}).filter(e=>e&&(CFG.autoNear===false||!e.d||days(e.d)<=UD())),...scope.filter(isPdf).map(r=>({r,pdf:true,d:null,text:SN[r.status][1]}))]}
 // что сделать: тема, открытые правки, заметка
 function udesc(e){const r=e.r;let h=r.topic?`<div class="sm">${esc(r.topic)}</div>`:'';
   if(e.work){const o=r.fixes.filter(x=>!x.done).map(x=>x.text).filter(Boolean);
@@ -2092,7 +2095,10 @@ function renderCf(){
     <label>Порядок студентов в списке<select data-os="sort">${SORTS.map(([k,t])=>`<option value="${k}"${(SD.sort||'new')===k?' selected':''}>${t}</option>`).join('')}</select></label>
     <label>Срок сдачи работы попадает в срочные за<select data-o="bigDays">${[1,2,3,5,7,10,14].map(n=>`<option value="${n}"${+(SD.bigDays||3)===n?' selected':''}>${n} ${n===1?'день':n<5?'дня':'дней'}</option>`).join('')}</select></label>
     <label>Метка «нет движения» через<select data-o="staleDays">${[[7,'7 дней'],[14,'14 дней'],[21,'21 день'],[30,'30 дней'],[0,'не показывать']].map(([n,t])=>`<option value="${n}"${+SD.staleDays===n?' selected':''}>${t}</option>`).join('')}</select></label>
-    <label>Напоминать о резервной копии<select data-o="backupDays">${[[7,'раз в неделю'],[14,'раз в 2 недели'],[30,'раз в месяц'],[0,'никогда']].map(([n,t])=>`<option value="${n}"${+SD.backupDays===n?' selected':''}>${t}</option>`).join('')}</select></label></div>`;
+    <label>Напоминать о резервной копии<select data-o="backupDays">${[[7,'раз в неделю'],[14,'раз в 2 недели'],[30,'раз в месяц'],[0,'никогда']].map(([n,t])=>`<option value="${n}"${+SD.backupDays===n?' selected':''}>${t}</option>`).join('')}</select></label>
+    <div class="sst urgs"><div class="hd">Срочные</div>
+      <label class="swr"><span class="swt"><b>«Написать работу» и «Речь/преза» только за неделю до срока</b><small>Выключите, чтобы они были в «Срочных» всегда, даже если срок не скоро</small></span><input type="checkbox" class="sw" data-b="autoNear"${SD.autoNear!==false?' checked':''}></label>
+      <label class="swr"><span class="swt"><b>Считать сбор ПДФ в числе срочных</b><small>Группа ПДФ видна в «Срочных» всегда. Тумблер решает, входит ли она в число на карточке сверху</small></span><input type="checkbox" class="sw" data-b="pdfCnt"${SD.pdfCnt===true?' checked':''}></label></div></div>`;
   if(cfTab==='look')h=`<div class="cfo cfl">
     <label>Заголовок сайта<input data-os="title" value="${esc(SD.title||'')}" placeholder="Учёт студентов" maxlength="40"></label>
     <div class="cfph"><div style="font-size:13px;font-weight:600;margin-bottom:8px">Фото вместо эмблемы</div><div class="cfphr"><img class="cfphi" src="${esc(SD.photo||'emblem.jpg')}" alt=""><div><label class="b sm cfphb">Загрузить фото<input type="file" accept="image/*" id="cf-photo" hidden></label>${SD.photo?'<button type="button" class="sm ghost" id="cf-photo-rm">Вернуть эмблему</button>':''}<p class="sm" style="margin:6px 0 0">Фото обрежется в круг. Лучше квадратное, лицо по центру.</p></div></div></div>
