@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261221001333">
+<meta name="build" content="20261221001436">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>try{if(localStorage.getItem('stTheme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <script>
@@ -1461,7 +1461,7 @@ function fixItem(r){const o=r.fixes.filter(x=>!x.done);if(!o.length||isArc(r))re
   return{r,fixall:true,n:o.length,d:dd[0]||null,text:`Правки: ${o.length}`,sub:t.slice(0,2).join(' · ')+(t.length>2?` и ещё ${t.length-2}`:'')}}
 // число срочных: сбор ПДФ не считается, если выключено в «Прочее»
 // авто-правки длинных работ не считаются, если включено «Не считать авто-правки длинных работ»
-const urgN=scope=>new Set(urgent(scope).filter(e=>(!e.pdf||CFG.pdfCnt===true)&&!(e.auto&&BIG(e.r.kind)&&CFG.autoBigCnt!==true)).map(e=>e.r.id)).size;
+const urgN=scope=>new Set(urgent(scope).filter(e=>(!e.pdf||CFG.pdfCnt===true)&&!(e.auto&&BIG(e.r.kind)&&(e.auto==='def'?CFG.defBigCnt!==true:CFG.autoBigCnt!==true))).map(e=>e.r.id)).size;
 function urgent(scope){return[...scope.flatMap(events).filter(e=>!e.fix&&days(e.d)<=(e.work?BD():UD())),...scope.map(r=>fixItem({...r,fixes:r.fixes.filter(x=>!x.auto)})).filter(e=>e&&(!e.d||days(e.d)<=UD())).map(e=>(e.r=rows.find(x=>x.id===e.r.id)||e.r,e)),...scope.flatMap(r=>[[true,'Написать работу'],['def','Речь/преза']].map(([a,t0])=>{const e=fixItem({...r,fixes:r.fixes.filter(x=>a===true?x.auto&&x.auto!=='def':x.auto==='def')});if(!e)return null;const t=r.fixes.filter(x=>!x.done&&(a===true?x.auto&&x.auto!=='def':x.auto==='def')).map(x=>x.text).filter(Boolean);return{...e,r,auto:a,text:t.join(' · ')||t0,sub:''}})).filter(Boolean),...scope.filter(isPdf).map(r=>({r,pdf:true,d:null,text:SN[r.status][1]}))]}
 // что сделать: тема, открытые правки, заметка
 function udesc(e){const r=e.r;let h=r.topic?`<div class="sm">${esc(r.topic)}</div>`:'';
@@ -2098,7 +2098,9 @@ function renderCf(){
     <label>Метка «нет движения» через<select data-o="staleDays">${[[7,'7 дней'],[14,'14 дней'],[21,'21 день'],[30,'30 дней'],[0,'не показывать']].map(([n,t])=>`<option value="${n}"${+SD.staleDays===n?' selected':''}>${t}</option>`).join('')}</select></label>
     <label>Напоминать о резервной копии<select data-o="backupDays">${[[7,'раз в неделю'],[14,'раз в 2 недели'],[30,'раз в месяц'],[0,'никогда']].map(([n,t])=>`<option value="${n}"${+SD.backupDays===n?' selected':''}>${t}</option>`).join('')}</select></label>
     <div class="sst urgs"><div class="hd">Срочные</div>
-      <label class="swr"><span class="swt"><b>Считать «Написать работу» и «Речь/преза» у длинных работ</b><small>Они всегда видны в «Срочных». Тумблер решает, входят ли в число на карточке сверху студенты с длинной работой (отметка «Длинная работа» в «Типы работ»). Короткие считаются всегда</small></span><input type="checkbox" class="sw" data-b="autoBigCnt"${SD.autoBigCnt===true?' checked':''}></label>
+      <label class="swr"><span class="swt"><b>Считать «Написать работу» у длинных работ</b><small>Видна в «Срочных» всегда. Тумблер решает, входит ли в число на карточке сверху. У коротких работ считается всегда</small></span><input type="checkbox" class="sw" data-b="autoBigCnt"${SD.autoBigCnt===true?' checked':''}></label>
+      <label class="swr"><span class="swt"><b>Считать «Речь/презу» у длинных работ</b><small>Видна в «Срочных» всегда. Тумблер решает, входит ли в число на карточке сверху. У коротких работ считается всегда</small></span><input type="checkbox" class="sw" data-b="defBigCnt"${SD.defBigCnt===true?' checked':''}></label>
+      <p class="sm" style="opacity:.7;margin:6px 0 0">Длинная работа — с отметкой «Длинная работа» в «Типы работ».</p>
       <label class="swr"><span class="swt"><b>Считать сбор ПДФ в числе срочных</b><small>Группа ПДФ видна в «Срочных» всегда. Тумблер решает, входит ли она в число на карточке сверху</small></span><input type="checkbox" class="sw" data-b="pdfCnt"${SD.pdfCnt===true?' checked':''}></label></div></div>`;
   if(cfTab==='look')h=`<div class="cfo cfl">
     <label>Заголовок сайта<input data-os="title" value="${esc(SD.title||'')}" placeholder="Учёт студентов" maxlength="40"></label>
